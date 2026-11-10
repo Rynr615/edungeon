@@ -1,56 +1,136 @@
 // mobile/app/(tabs)/profile.tsx
-import React from "react";
-import { View, Text, ScrollView, TouchableOpacity } from "react-native";
+import React, { useCallback, useState } from "react";
+import {
+  View,
+  Text,
+  ScrollView,
+  RefreshControl,
+  ActivityIndicator,
+  Alert,
+} from "react-native";
+import { useRouter, useFocusEffect } from "expo-router";
 import { useAuth } from "../../context/AuthContext";
-import { Card } from "../../components/ui/Card";
-import { Icon } from "../../components/ui/Icon";
+import { profileService } from "../../services/profileService";
+import { UserProfile } from "../../types/profile";
+import { ProfileHeader } from "../../components/profile/ProfileHeader";
+import { StatOverviewCard } from "../../components/profile/StatOverviewCard";
+import { KoleksiCard } from "../../components/profile/KoleksiCard";
+import { ProfileMenuActions } from "../../components/profile/ProfileMenuActions";
 
 export default function ProfileScreen() {
-  const { userProfile, logoutUser } = useAuth();
+  const router = useRouter();
+  const { userProfile: authProfile, logoutUser, fetchProfile } = useAuth();
+
+  const [profile, setProfile] = useState<UserProfile | null>(authProfile);
+  const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+
+  React.useEffect(() => {
+    if (authProfile) {
+      setProfile(authProfile);
+    }
+  }, [authProfile]);
+
+  const loadData = useCallback(async () => {
+    try {
+      setLoading(true);
+      const res = await profileService.getProfile();
+      setProfile(res);
+    } catch (err) {
+      console.warn("[ProfileScreen] Could not refresh profile from server:", err);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadData();
+    }, [loadData])
+  );
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await fetchProfile();
+    await loadData();
+  }, [fetchProfile, loadData]);
+
+  const handleLogout = () => {
+    Alert.alert(
+      "Log out",
+      "Are you sure you want to log out of your account?",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Log out",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              await logoutUser();
+            } catch (err: any) {
+              Alert.alert("Error", err.message || "Failed to log out");
+            }
+          },
+        },
+      ]
+    );
+  };
 
   return (
-    <View className="flex-1 bg-background">
-      <ScrollView className="flex-1 px-6 pt-12">
-        <View className="items-center mb-6">
-          <View className="w-20 h-20 rounded-full bg-primary/20 items-center justify-center border-2 border-primary mb-3">
-            <Icon name="UserIcon" variant="solid" size={40} color="#2563eb" />
-          </View>
-          <Text className="text-text font-bold text-xl">{userProfile?.nama || "Pahlawan"}</Text>
-          <Text className="text-subtext text-sm">@{userProfile?.username || "pahlawan"}</Text>
-          <Text className="text-primary font-semibold text-xs mt-1">{userProfile?.kelas || "Kelas X"}</Text>
+    <View className="flex-1 bg-white">
+      <ScrollView
+        className="flex-1 px-6 pt-12"
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor="#38bdf8"
+            colors={["#38bdf8"]}
+          />
+        }
+      >
+        {/* Screen Title: Profile (DM Sans font as specified) */}
+        <View className="flex-row items-center justify-between mb-5">
+          <Text
+            style={{ fontFamily: "DMSans_700Bold" }}
+            className="text-2xl text-gray-900 tracking-tight"
+          >
+            Profile
+          </Text>
+          {loading && !refreshing && (
+            <ActivityIndicator size="small" color="#38bdf8" />
+          )}
         </View>
 
-        <Text className="text-text font-bold text-base mb-3">Statistik Permainan</Text>
-        <View className="flex-row flex-wrap justify-between mb-6">
-          <Card className="w-[48%] mb-3 items-center">
-            <Icon name="ShieldExclamationIcon" variant="solid" size={24} color="#ef4444" />
-            <Text className="text-text font-bold text-lg mt-1">0</Text>
-            <Text className="text-subtext text-xs">Monster Dikalahkan</Text>
-          </Card>
-          <Card className="w-[48%] mb-3 items-center">
-            <Icon name="TrophyIcon" variant="solid" size={24} color="#a855f7" />
-            <Text className="text-text font-bold text-lg mt-1">0</Text>
-            <Text className="text-subtext text-xs">Boss Dikalahkan</Text>
-          </Card>
-          <Card className="w-[48%] items-center">
-            <Icon name="AcademicCapIcon" variant="solid" size={24} color="#22c55e" />
-            <Text className="text-text font-bold text-lg mt-1">0%</Text>
-            <Text className="text-subtext text-xs">Akurasi Jawaban</Text>
-          </Card>
-          <Card className="w-[48%] items-center">
-            <Icon name="StarIcon" variant="solid" size={24} color="#eab308" />
-            <Text className="text-text font-bold text-lg mt-1">{userProfile?.total_exp || 0}</Text>
-            <Text className="text-subtext text-xs">Total EXP</Text>
-          </Card>
-        </View>
+        {/* 1. Header: Avatar, Name, Level, Gear & 30% Progress Bar */}
+        <ProfileHeader
+          profile={profile}
+          onPressSettings={() => router.push("/profile/settings" as any)}
+          onPressEdit={() => router.push("/profile/edit" as any)}
+        />
 
-        <TouchableOpacity
-          className="bg-danger/20 border border-danger p-4 rounded-xl flex-row items-center justify-center mb-12"
-          onPress={logoutUser}
-        >
-          <Icon name="ArrowRightOnRectangleIcon" variant="outline" size={20} color="#ef4444" />
-          <Text className="text-danger font-bold text-base ml-2">Keluar / Log Out</Text>
-        </TouchableOpacity>
+        {/* 2. Statistik: 2x2 Grid */}
+        <StatOverviewCard
+          monsterCount={profile?.monster_dikalahkan ?? 0}
+          bossCount={profile?.boss_dikalahkan ?? 0}
+          accuracy={profile?.akurasi ?? 0}
+          highestStage={profile?.highest_stage || "1-1"}
+        />
+
+        {/* 3. Koleksi Card: 3 Cards (ATK+2, HP+15, DEF+4) & 4 Badge Circles */}
+        <KoleksiCard
+          onPressCard={(c) => router.push("/profile/cards" as any)}
+          onPressBadge={(b) => router.push("/profile/badges" as any)}
+        />
+
+        {/* 4. Action List: Edit Profile, Settings, Log out */}
+        <ProfileMenuActions
+          onPressEditProfile={() => router.push("/profile/edit" as any)}
+          onPressSettings={() => router.push("/profile/settings" as any)}
+          onPressLogout={handleLogout}
+        />
       </ScrollView>
     </View>
   );

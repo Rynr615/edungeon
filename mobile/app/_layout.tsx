@@ -39,14 +39,67 @@ function RootLayoutNav() {
       <Stack.Screen name="(auth)/register" />
       <Stack.Screen name="(auth)/onboarding" />
       <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="profile/edit" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="profile/leaderboard" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="profile/settings" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="profile/badges" options={{ animation: "slide_from_right" }} />
+      <Stack.Screen name="profile/cards" options={{ animation: "slide_from_right" }} />
     </Stack>
   );
 }
 
+import { useFonts } from "expo-font";
+import {
+  SourceCodePro_400Regular,
+  SourceCodePro_500Medium,
+  SourceCodePro_600SemiBold,
+  SourceCodePro_700Bold,
+  SourceCodePro_800ExtraBold,
+} from "@expo-google-fonts/source-code-pro";
+import {
+  DMSans_400Regular,
+  DMSans_500Medium,
+  DMSans_700Bold,
+} from "@expo-google-fonts/dm-sans";
+import {
+  Poppins_400Regular,
+  Poppins_500Medium,
+  Poppins_600SemiBold,
+  Poppins_700Bold,
+  Poppins_800ExtraBold,
+} from "@expo-google-fonts/poppins";
+import { AudioProvider } from "../context/AudioContext";
+
 export default function RootLayout() {
+  const [fontsLoaded] = useFonts({
+    SourceCodePro_400Regular,
+    SourceCodePro_500Medium,
+    SourceCodePro_600SemiBold,
+    SourceCodePro_700Bold,
+    SourceCodePro_800ExtraBold,
+    DMSans_400Regular,
+    DMSans_500Medium,
+    DMSans_700Bold,
+    Poppins_400Regular,
+    Poppins_500Medium,
+    Poppins_600SemiBold,
+    Poppins_700Bold,
+    Poppins_800ExtraBold,
+  });
+
+  if (!fontsLoaded) {
+    return (
+      <View className="flex-1 bg-white justify-center items-center">
+        <ActivityIndicator size="large" color="#111827" />
+      </View>
+    );
+  }
+
   return (
     <AuthProvider>
-      <RootLayoutNav />
+      <AudioProvider>
+        <RootLayoutNav />
+      </AudioProvider>
     </AuthProvider>
   );
 }

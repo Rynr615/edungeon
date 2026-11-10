@@ -9,14 +9,7 @@ import {
 } from "firebase/auth";
 import { auth } from "../services/firebase";
 
-interface UserProfile {
-  id_user: string;
-  nama: string;
-  username: string;
-  email: string;
-  kelas: string;
-  total_exp: number;
-}
+import { UserProfile } from "../types/profile";
 
 interface AuthContextType {
   user: User | null;

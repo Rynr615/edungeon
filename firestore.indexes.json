@@ -1,0 +1,20 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "tb_progres_siswa",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "id_user", "order": "ASCENDING" },
+        { "fieldPath": "modul_tamat", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "tb_user",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "total_exp", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

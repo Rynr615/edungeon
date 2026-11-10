@@ -10,6 +10,7 @@ import "./config/firebase.js";
 import userRoutes from "./routes/userRoutes.js";
 import profileRoutes from "./routes/profileRoutes.js";
 import battleRoutes from "./routes/battleRoutes.js";
+import moduleRoutes from "./routes/moduleRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -23,6 +24,7 @@ app.use(express.urlencoded({ limit: "10mb", extended: true }));
 app.use("/api/user", userRoutes);
 app.use("/api/profile", profileRoutes);
 app.use("/api/battle", battleRoutes);
+app.use("/api/modules", moduleRoutes);
 
 // Endpoint Health Check
 app.get("/api/health", (req: Request, res: Response) => {

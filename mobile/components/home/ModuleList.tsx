@@ -55,7 +55,7 @@ export const ModuleList: React.FC<ModuleListProps> = ({
             <Icon name="AcademicCapIcon" size={16} color="#38bdf8" />
           </View>
           <Text className="text-primary font-bold text-xs uppercase tracking-wider">
-            Matematika Wajib • 5 Modul
+            Matematika Wajib • {matematikaModules.length} Modul
           </Text>
         </View>
 
@@ -79,7 +79,7 @@ export const ModuleList: React.FC<ModuleListProps> = ({
               subBabCount={subBabs.length}
               estimatedMinutes={modul.estimasi_menit || 30}
               status={status}
-              progressPercent={progressPercent}
+              progressPercent={status === "selesai" ? 100 : progressPercent}
               prerequisiteTitle={prevModule?.nama_modul}
               onPress={() => onSelectModule(modul.id_modul || modul.id)}
               onLockedPress={() => handleLockedPress(modul, prevModule?.nama_modul)}

@@ -1,15 +1,17 @@
+import { CardEmblem } from "./CardEmblem";
 import React from "react";
 import { View, Text } from "react-native";
 import { BuffCard } from "../../types/battle";
 import { s } from "./styles";
 export function ActiveBuffBar({ card }: { card: BuffCard | null }) {
-  if (!card) return null;
   return (
-    <View style={[s.panel, { backgroundColor: "#fff4ca", padding: 12 }]}>
+    <View style={[s.panel, { backgroundColor: "#faf1db", padding: 12 }]}>
+      {card && <CardEmblem heroClass={card.heroClass} />}
+      <Text accessibilityRole="header" style={s.label}>KARTU BUFF</Text>
       <Text style={[s.text, { fontWeight: "700" }]}>
-        {card.id} · {card.name}
+        {card ? card.name : "Slot kartu kosong"}
       </Text>
-      <Text style={s.muted}>{card.description}</Text>
+      <Text style={s.muted}>{card ? card.description : "Kalahkan mid-boss Stage 5 untuk memilih satu kartu."}</Text>
     </View>
   );
 }

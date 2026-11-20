@@ -1,5 +1,5 @@
 // mobile/context/AuthContext.tsx
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import {
   onAuthStateChanged,
   User,
@@ -15,6 +15,7 @@ interface AuthContextType {
   user: User | null;
   userProfile: UserProfile | null;
   loading: boolean;
+  profileError: string;
   isNewUser: boolean;
   idToken: string | null;
   loginEmail: (email: string, pass: string) => Promise<void>;
@@ -35,36 +36,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isNewUser, setIsNewUser] = useState(false);
   const [idToken, setIdToken] = useState<string | null>(null);
 
-  const fetchProfile = async () => {
-    if (!auth.currentUser) return;
+  const [profileError, setProfileError] = useState("");
+  const fetchProfile = useCallback(async () => {
+    const account = auth.currentUser;
+    if (!account) return;
     try {
-      const token = await auth.currentUser.getIdToken(true);
+      const token = await account.getIdToken();
+      if (auth.currentUser !== account) return;
       setIdToken(token);
-
       const res = await fetch(`${API_BASE_URL}/api/user/profile`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const result = await res.json();
-
-      if (result.status === "success") {
-        if (result.is_new_user) {
-          setIsNewUser(true);
-          setUserProfile(null);
-        } else {
-          setIsNewUser(false);
-          setUserProfile(result.data);
-        }
-      }
-    } catch (err: any) {
-      
-      console.error("[AuthContext] Error fetchProfile:", err);
-      console.log("=== DEBUG FIREBASE AUTH ERROR ===");
-      console.log("Error Code:", err?.code);
-      console.log("Error Message:", err?.message);
-      console.log("Error CustomData:", err?.customData);
-      console.log("Full Error:", JSON.stringify(err, null, 2));
+      if (auth.currentUser !== account) return;
+      if (!res.ok || result.status !== "success") throw new Error("profile");
+      setProfileError("");
+      setIsNewUser(Boolean(result.is_new_user));
+      setUserProfile(result.is_new_user ? null : result.data);
+    } catch (error) {
+      if (auth.currentUser !== account) return;
+      const quota = error && typeof error === "object" && "code" in error &&
+        error.code === "auth/quota-exceeded";
+      setProfileError(quota ? "Kuota autentikasi Firebase tercapai. Coba lagi nanti."
+        : "Profil belum dapat dimuat. Periksa koneksi lalu coba lagi.");
     }
-  };
+  }, []);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser: User | null) => {
@@ -74,13 +70,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       } else {
         setUserProfile(null);
         setIdToken(null);
+        setProfileError("");
         setIsNewUser(false);
       }
       setLoading(false);
     });
 
     return unsubscribe;
-  }, []);
+  }, [fetchProfile]);
 
   const loginEmail = async (email: string, pass: string) => {
     setLoading(true);
@@ -123,6 +120,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         user,
         userProfile,
         loading,
+        profileError,
         isNewUser,
         idToken,
         loginEmail,

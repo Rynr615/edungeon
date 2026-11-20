@@ -34,11 +34,11 @@ export function StageNode({
         alignItems: "center",
         justifyContent: "center",
         elevation: 3,
-        opacity: locked ? 0.55 : 1,
+        opacity: locked && !completed ? 0.8 : 1,
       }}
     >
       <Text style={[s.text, { fontWeight: "800", fontSize: 20 }]}>
-        {completed ? "✓" : `1-${stage}`}
+        {completed ? `✓ ${stage}` : stage}
       </Text>
       {stage % 5 === 0 && (
         <Text style={{ fontSize: 8, color: colors.ink }}>

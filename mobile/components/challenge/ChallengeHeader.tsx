@@ -8,15 +8,14 @@ import { s } from "./styles";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 export function ChallengeHeader({ back = false }: { back?: boolean }) {
-  const { userProfile, fetchProfile } = useAuth();
+  const { userProfile } = useAuth();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   useFocusEffect(
     useCallback(() => {
       StatusBar.setStyle("dark");
-      void fetchProfile();
       return () => StatusBar.setStyle("auto");
-    }, [fetchProfile])
+    }, [])
   );
   return (
     <View
@@ -40,7 +39,7 @@ export function ChallengeHeader({ back = false }: { back?: boolean }) {
       ) : (
         <View>
           <Text style={s.text}>
-            Hello, {userProfile?.nama?.split(" ")[0] || "Petualang"}
+            Halo, {userProfile?.nama?.split(" ")[0] || "Petualang"}
           </Text>
           <Text style={s.label}>{userProfile?.kelas || "Edungeon"}</Text>
         </View>

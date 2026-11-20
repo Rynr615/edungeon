@@ -21,15 +21,10 @@ export default function ProfileScreen() {
   const router = useRouter();
   const { userProfile: authProfile, logoutUser, fetchProfile } = useAuth();
 
-  const [profile, setProfile] = useState<UserProfile | null>(authProfile);
+  const [details, setProfile] = useState<UserProfile | null>(null);
+  const profile = details ?? authProfile;
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-
-  React.useEffect(() => {
-    if (authProfile) {
-      setProfile(authProfile);
-    }
-  }, [authProfile]);
 
   const loadData = useCallback(async () => {
     try {
@@ -58,12 +53,12 @@ export default function ProfileScreen() {
 
   const handleLogout = () => {
     Alert.alert(
-      "Log out",
-      "Are you sure you want to log out of your account?",
+      "Keluar",
+      "Keluar dari akun Edungeon?",
       [
-        { text: "Cancel", style: "cancel" },
+        { text: "Batal", style: "cancel" },
         {
-          text: "Log out",
+          text: "Keluar",
           style: "destructive",
           onPress: async () => {
             try {
@@ -97,7 +92,7 @@ export default function ProfileScreen() {
             style={{ fontFamily: "DMSans_700Bold" }}
             className="text-2xl text-gray-900 tracking-tight"
           >
-            Profile
+            Profil
           </Text>
           {loading && !refreshing && (
             <ActivityIndicator size="small" color="#38bdf8" />
@@ -121,8 +116,8 @@ export default function ProfileScreen() {
 
         {/* 3. Koleksi Card: 3 Cards (ATK+2, HP+15, DEF+4) & 4 Badge Circles */}
         <KoleksiCard
-          onPressCard={(c) => router.push("/profile/cards" as any)}
-          onPressBadge={(b) => router.push("/profile/badges" as any)}
+          onPressCard={() => router.push("/profile/cards" as any)}
+          onPressBadge={() => router.push("/profile/badges" as any)}
         />
 
         {/* 4. Action List: Edit Profile, Settings, Log out */}

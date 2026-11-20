@@ -1,11 +1,9 @@
 // mobile/app/(tabs)/index.tsx
 import React from "react";
-import { View, ScrollView, RefreshControl } from "react-native";
+import { Text, View, ScrollView, RefreshControl } from "react-native";
 import { useRouter } from "expo-router";
 import { Header } from "../../components/ui/Header";
-import { UserGreetingBar } from "../../components/home/UserGreetingBar";
 import { ContinueLearningCard } from "../../components/home/ContinueLearningCard";
-import { CurriculumSummaryCard } from "../../components/home/CurriculumSummaryCard";
 import { ModuleList } from "../../components/home/ModuleList";
 import { ScreenSkeleton } from "../../components/home/ScreenSkeleton";
 import { ErrorState } from "../../components/home/ErrorState";
@@ -21,9 +19,7 @@ export default function HomeScreen() {
     error,
     completedCount,
     totalModules,
-    totalProgressPercentage,
     lastLearned,
-    userProfile,
     refreshModules,
     retry,
   } = useModules();
@@ -68,26 +64,17 @@ export default function HomeScreen() {
             />
           }
         >
-          {/* 1. Bar Sapaan & Status Gamifikasi Siswa */}
-          <UserGreetingBar
-            name={userProfile?.nama || "Petualang"}
-            studentClass={userProfile?.kelas || "Kelas X"}
-            level={Math.floor((userProfile?.total_exp || 0) / 100) + 1}
-            totalExp={userProfile?.total_exp || 0}
-          />
-
           {/* 2. Kartu Aksi Utama: Lanjutkan Petualangan Belajar */}
           <ContinueLearningCard
             lastLearned={lastLearned}
             onResume={handleResumeLearning}
           />
 
-          {/* 3. Ringkasan Progres Kurikulum */}
-          <CurriculumSummaryCard
-            completedCount={completedCount}
-            totalModules={totalModules}
-            progressPercentage={totalProgressPercentage}
-          />
+          {totalModules > 0 && (
+            <Text className="text-text-muted text-sm mb-2">
+              {completedCount} dari {totalModules} modul selesai
+            </Text>
+          )}
 
           {/* 4. Daftar Kurikulum Modul (Roadmap Spine) */}
           {modules.length === 0 ? (

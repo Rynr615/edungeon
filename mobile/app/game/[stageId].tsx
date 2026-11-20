@@ -19,9 +19,12 @@ import { SkillActionPanel } from "../../components/challenge/SkillActionPanel";
 import { CardDraftModal } from "../../components/challenge/CardDraftModal";
 import { ActiveBuffBar } from "../../components/challenge/ActiveBuffBar";
 import { s } from "../../components/challenge/styles";
-import { Sprite } from "../../components/challenge/Sprite";
+import { useBattleSound } from "../../hooks/useBattleSound";
+
 export default function BattleScreen() {
   const router = useRouter();
+  const play = useBattleSound();
+  const lastScene = useRef("");
   const [run, setRun] = useState<Run | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
   const [selected, setSelected] = useState<Option | null>(null);
@@ -92,6 +95,9 @@ export default function BattleScreen() {
         if (mounted.current) {
           setRun(data.run);
           setResult(data.result);
+          if (data.run.status !== "draft") {
+            play(data.result.correct ? "correct" : run.shield > 0 && !data.result.retry ? "shield" : "wrong");
+          }
         }
       } catch (e) {
         if (mounted.current) setError((e as Error).message);
@@ -100,7 +106,7 @@ export default function BattleScreen() {
         if (mounted.current) setBusy(false);
       }
     },
-    [run, question, result, loading],
+    [run, question, result, loading, play],
   );
   useEffect(() => {
     if (!question || result || loading) return;
@@ -125,6 +131,14 @@ export default function BattleScreen() {
     });
     return () => sub.remove();
   }, [load]);
+  useEffect(() => {
+    if (!run) return;
+    const scene = run.id + (run.status === "draft" ? "/draft" : "/battle");
+    if (scene === lastScene.current) return;
+    if (run.status === "draft") play("draft");
+    else if (!lastScene.current.startsWith(run.id + "/")) play("enter");
+    lastScene.current = scene;
+  }, [run, play]);
   async function skill(id: "mage" | "arcane" | "aim") {
     if (gate.current || !run || !question) return;
     gate.current = true;
@@ -132,6 +146,7 @@ export default function BattleScreen() {
     setError("");
     try {
       const next = await battleService.useSkill(run.id, question.nonce, id);
+      play("skill");
       setRun(next);
       setQuestion({
         ...question,
@@ -154,6 +169,7 @@ export default function BattleScreen() {
     setError("");
     try {
       await battleService.selectBuffCard(run.id, id);
+      play("choose");
       await load();
     } catch (e) {
       setError((e as Error).message);
@@ -183,7 +199,6 @@ export default function BattleScreen() {
               </View>
               <Text style={s.text}>{run.streak} streak</Text>
             </View>
-            <ActiveBuffBar card={run.activeCard} />
             {question && (
               <>
                 <QuestionBox text={question.text} seconds={seconds} />
@@ -243,10 +258,8 @@ export default function BattleScreen() {
                 </Pressable>
               )
             )}
-            <View style={{ alignItems: "center" }}>
-              <Sprite hero={run.heroClass} size={112} />
-            </View>
             <CharacterView run={run} />
+            <ActiveBuffBar card={run.activeCard} />
             <CardDraftModal
               cards={run.status === "draft" ? run.offers : []}
               busy={busy}

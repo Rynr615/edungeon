@@ -1,17 +1,18 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
   ScrollView,
   Pressable,
   ActivityIndicator,
+  ImageBackground,
   Alert,
 } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { battleService } from "../../services/battleService";
 import { BattleModule, Run } from "../../types/battle";
 import { ChallengeHeader } from "../../components/challenge/ChallengeHeader";
-import { StageMap } from "../../components/challenge/StageMap";
+import { MAP_STEP, StageMap } from "../../components/challenge/StageMap";
 import { CharacterView } from "../../components/challenge/CharacterView";
 import { s } from "../../components/challenge/styles";
 export default function ChallengeScreen() {
@@ -22,6 +23,8 @@ export default function ChallengeScreen() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const scroll = useRef<ScrollView>(null);
+  const [viewport, setViewport] = useState(0);
+  const [contentHeight, setContentHeight] = useState(0);
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -50,6 +53,12 @@ export default function ChallengeScreen() {
   );
   const module = modules.find((m) => m.id === selected);
   const active = run?.moduleId === selected ? run : null;
+  const stage = active?.stage ?? 1;
+  useEffect(() => {
+    if (!viewport || !contentHeight || !module || loading) return;
+    const center = 24 + 12 + (10 - stage) * MAP_STEP + 75 / 2;
+    scroll.current?.scrollTo({ y: Math.max(0, center - viewport / 2), animated: false });
+  }, [stage, selected, viewport, contentHeight, module, loading]);
   const open = () => {
     if (active && ["active", "draft"].includes(active.status))
       router.push(`/game/${active.stage}`);
@@ -89,10 +98,11 @@ export default function ChallengeScreen() {
           ))}
         </ScrollView>
         {module && (
-          <View style={[s.panel, s.row]}>
+          <ImageBackground source={require("../../assets/challenge/arena/hall.png")} resizeMode="cover"
+            style={[s.panel, s.row, { overflow: "hidden", backgroundColor: "#302c40", borderRadius: 12 }]}>
             <View style={{ flex: 1 }}>
-              <Text style={s.text}>Stage {active?.stage || 1} Section:</Text>
-              <Text style={s.text}>{module.name}</Text>
+              <Text style={[s.label, {color: "#ffda93"}]}>STAGE {active?.stage || 1} / 10</Text>
+              <Text style={[s.text, {color: "white", fontWeight: "700"}]}>{module.name}</Text>
             </View>
             <View style={s.pill}>
               <Text style={{ color: "white", fontFamily: "monospace" }}>
@@ -102,15 +112,14 @@ export default function ChallengeScreen() {
                 %
               </Text>
             </View>
-          </View>
+          </ImageBackground>
         )}
       </View>
       <ScrollView
         ref={scroll}
         contentContainerStyle={s.content}
-        onContentSizeChange={() =>
-          scroll.current?.scrollToEnd({ animated: false })
-        }
+        onLayout={event => setViewport(event.nativeEvent.layout.height)}
+        onContentSizeChange={(_, height) => setContentHeight(height)}
       >
         {loading && <ActivityIndicator color="#1b1410" />}
         {!!error && (

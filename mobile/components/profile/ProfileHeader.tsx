@@ -27,7 +27,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       profile.avatar.startsWith("file:"));
 
   return (
-    <View className="mb-4">
+    <View className="mb-5 p-4 rounded-2xl" style={{ backgroundColor: "#f5efdf" }}>
       {/* Top Row: Avatar, Name & Level, Settings Gear */}
       <View className="flex-row items-center justify-between mb-4">
         {/* Left: Avatar & Identity */}
@@ -45,7 +45,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 resizeMode="cover"
               />
             ) : (
-              <Icon name="UserIcon" variant="solid" size={34} color="#1e293b" />
+              <Image source={require("../../assets/challenge/arena/knight.png")} style={{ width: 42, height: 42 }} resizeMode="contain" />
             )}
           </TouchableOpacity>
 
@@ -69,7 +69,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
             onPress={onPressSettings}
             activeOpacity={0.7}
             className="w-10 h-10 rounded-full border border-gray-300 bg-white items-center justify-center shadow-xs ml-2"
-            accessibilityLabel="Settings"
+            accessibilityLabel="Pengaturan"
           >
             <Icon name="Cog6ToothIcon" variant="solid" size={20} color="#111827" />
           </TouchableOpacity>
@@ -78,12 +78,12 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
       {/* EXP Percentage & Progress Bar */}
       <View className="w-full">
-        <Text className="font-mono font-bold text-sky-500 text-xs ml-4 mb-1">
-          {expPercentage}%
+        <Text className="font-mono font-bold text-slate-700 text-xs ml-4 mb-1">
+          {expInLevel} / {nextLevelExp} EXP
         </Text>
-        <View className="h-3 w-full bg-blue-100 rounded-full overflow-hidden">
+        <View className="h-3 w-full bg-amber-100 rounded-full overflow-hidden">
           <View
-            className="h-full bg-sky-400 rounded-full"
+            className="h-full bg-amber-700 rounded-full"
             style={{ width: `${expPercentage}%` }}
           />
         </View>

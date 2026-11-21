@@ -15,21 +15,24 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
 }) => {
   return (
     <View className="py-12 px-6 items-center justify-center">
-      <View className="w-16 h-16 rounded-full bg-danger/10 border border-danger/30 items-center justify-center mb-4">
-        <Icon name="ExclamationTriangleIcon" variant="solid" size={32} color="#f43f5e" />
+      <View className="w-16 h-16 rounded-full bg-rose-50 border border-rose-200 items-center justify-center mb-4">
+        <Icon name="ExclamationTriangleIcon" variant="solid" size={32} color="#e11d48" />
       </View>
-      <Text className="text-text font-bold text-base text-center mb-2">
+      <Text
+        style={{ fontFamily: "DMSans_700Bold" }}
+        className="text-gray-900 text-lg text-center mb-1"
+      >
         {COPY.home.errorTitle}
       </Text>
-      <Text className="text-text-muted text-sm text-center leading-relaxed mb-6">
+      <Text className="font-mono text-gray-600 text-xs text-center leading-relaxed mb-6">
         {message}
       </Text>
       <TouchableOpacity
         onPress={onRetry}
-        className="bg-primary px-6 py-3 rounded-xl flex-row items-center justify-center"
+        className="bg-[#1b1410] px-6 py-3 rounded-xl flex-row items-center justify-center active:opacity-90"
       >
-        <Icon name="ArrowPathIcon" size={18} color="#0b1120" />
-        <Text className="text-background font-bold text-sm ml-2">
+        <Icon name="ArrowPathIcon" size={16} color="#ffffff" />
+        <Text className="font-mono text-white font-bold text-xs ml-2">
           {COPY.home.retryButton}
         </Text>
       </TouchableOpacity>

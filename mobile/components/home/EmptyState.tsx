@@ -17,21 +17,24 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <View className="py-12 px-6 items-center justify-center">
-      <View className="w-16 h-16 rounded-full bg-surface-alt border border-border items-center justify-center mb-4">
-        <Icon name="InboxIcon" size={32} color="#94a3b8" />
+      <View className="w-16 h-16 rounded-full bg-slate-100 border border-gray-200 items-center justify-center mb-4">
+        <Icon name="InboxIcon" size={32} color="#64748b" />
       </View>
-      <Text className="text-text font-bold text-base text-center mb-2">
+      <Text
+        style={{ fontFamily: "DMSans_700Bold" }}
+        className="text-gray-900 text-lg text-center mb-1"
+      >
         Perpustakaan Belum Terisi
       </Text>
-      <Text className="text-text-muted text-sm text-center leading-relaxed mb-6">
+      <Text className="font-mono text-gray-500 text-xs text-center leading-relaxed mb-6">
         {message}
       </Text>
       {onAction && (
         <TouchableOpacity
           onPress={onAction}
-          className="bg-primary/20 border border-primary px-6 py-2.5 rounded-xl"
+          className="bg-[#1b1410] px-6 py-2.5 rounded-xl active:opacity-90"
         >
-          <Text className="text-primary font-bold text-sm">{actionTitle}</Text>
+          <Text className="font-mono text-white font-bold text-xs">{actionTitle}</Text>
         </TouchableOpacity>
       )}
     </View>

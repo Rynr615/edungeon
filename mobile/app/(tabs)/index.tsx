@@ -33,7 +33,7 @@ export default function HomeScreen() {
   };
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1 bg-white">
       <Header />
 
       {loading ? (
@@ -45,7 +45,7 @@ export default function HomeScreen() {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={refreshModules}
-              tintColor="#38bdf8"
+              tintColor="#1b1410"
             />
           }
         >
@@ -54,13 +54,18 @@ export default function HomeScreen() {
       ) : (
         <ScrollView
           className="flex-1 px-5 pt-3"
-          contentContainerStyle={{ maxWidth: 768, width: "100%", alignSelf: "center" }}
+          contentContainerStyle={{
+            maxWidth: 768,
+            width: "100%",
+            alignSelf: "center",
+            paddingBottom: 36,
+          }}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
               onRefresh={refreshModules}
-              tintColor="#38bdf8"
+              tintColor="#1b1410"
             />
           }
         >
@@ -71,7 +76,7 @@ export default function HomeScreen() {
           />
 
           {totalModules > 0 && (
-            <Text className="text-text-muted text-sm mb-2">
+            <Text className="font-mono text-gray-500 text-xs mb-3 px-1 font-medium">
               {completedCount} dari {totalModules} modul selesai
             </Text>
           )}

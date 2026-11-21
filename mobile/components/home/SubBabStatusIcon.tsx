@@ -14,23 +14,23 @@ export const SubBabStatusIcon: React.FC<SubBabStatusIconProps> = ({
 }) => {
   if (status === "selesai") {
     return (
-      <View className="w-8 h-8 rounded-full bg-success/20 border border-success items-center justify-center">
-        <Icon name="CheckCircleIcon" variant="solid" size={18} color="#34d399" />
+      <View className="w-8 h-8 rounded-full bg-emerald-100 border border-emerald-300 items-center justify-center">
+        <Icon name="CheckCircleIcon" variant="solid" size={18} color="#059669" />
       </View>
     );
   }
 
   if (status === "aktif") {
     return (
-      <View className="w-8 h-8 rounded-full bg-primary/20 border-2 border-primary items-center justify-center">
-        <Text className="text-primary font-bold text-xs">{indexNumber}</Text>
+      <View className="w-8 h-8 rounded-full bg-amber-100 border-2 border-amber-500 items-center justify-center">
+        <Text className="font-mono text-amber-800 font-bold text-xs">{indexNumber}</Text>
       </View>
     );
   }
 
   return (
-    <View className="w-8 h-8 rounded-full bg-surface-alt border border-border items-center justify-center">
-      <Text className="text-text-muted font-medium text-xs">{indexNumber}</Text>
+    <View className="w-8 h-8 rounded-full bg-slate-100 border border-gray-300 items-center justify-center">
+      <Text className="font-mono text-gray-600 font-medium text-xs">{indexNumber}</Text>
     </View>
   );
 };

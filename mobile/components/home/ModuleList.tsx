@@ -39,11 +39,14 @@ export const ModuleList: React.FC<ModuleListProps> = ({
 
   return (
     <View className="mb-10">
-      <View className="mb-3">
-        <Text className="text-text font-bold text-lg">
+      <View className="mb-4">
+        <Text
+          style={{ fontFamily: "DMSans_700Bold" }}
+          className="text-gray-900 text-xl tracking-tight mb-0.5"
+        >
           {COPY.home.curriculumTitle}
         </Text>
-        <Text className="text-text-muted text-xs">
+        <Text className="font-mono text-gray-500 text-xs">
           {COPY.home.curriculumSubtitle}
         </Text>
       </View>
@@ -51,10 +54,10 @@ export const ModuleList: React.FC<ModuleListProps> = ({
       {/* Bagian Mata Pelajaran: Matematika Wajib Kelas X */}
       <View className="mb-6">
         <View className="flex-row items-center mb-3">
-          <View className="bg-primary/20 p-1.5 rounded-lg mr-2 border border-primary/30">
-            <Icon name="AcademicCapIcon" size={16} color="#38bdf8" />
+          <View className="bg-amber-100 p-1.5 rounded-lg mr-2 border border-amber-300">
+            <Icon name="AcademicCapIcon" size={16} color="#ca8a04" />
           </View>
-          <Text className="text-primary font-bold text-xs uppercase tracking-wider">
+          <Text className="font-mono text-amber-900 font-bold text-xs uppercase tracking-wider">
             Matematika Wajib • {matematikaModules.length} Modul
           </Text>
         </View>
@@ -91,10 +94,10 @@ export const ModuleList: React.FC<ModuleListProps> = ({
       {/* Bagian Mata Pelajaran: Informatika (Slot "Segera Hadir") */}
       <View className="mb-6">
         <View className="flex-row items-center mb-3">
-          <View className="bg-surface-alt p-1.5 rounded-lg mr-2 border border-border">
-            <Icon name="ComputerDesktopIcon" size={16} color="#94a3b8" />
+          <View className="bg-slate-100 p-1.5 rounded-lg mr-2 border border-gray-200">
+            <Icon name="ComputerDesktopIcon" size={16} color="#64748b" />
           </View>
-          <Text className="text-text-muted font-bold text-xs uppercase tracking-wider">
+          <Text className="font-mono text-gray-500 font-bold text-xs uppercase tracking-wider">
             Informatika Kelas X
           </Text>
         </View>
@@ -116,17 +119,17 @@ export const ModuleList: React.FC<ModuleListProps> = ({
             />
           ))
         ) : (
-          <View className="p-4 rounded-2xl bg-surface/40 border border-border/60 border-dashed flex-row items-center justify-between">
+          <View className="p-4 rounded-2xl bg-slate-50 border border-gray-300 border-dashed flex-row items-center justify-between">
             <View className="flex-1 mr-3">
-              <Text className="text-text-muted font-bold text-sm">
+              <Text className="font-mono text-gray-800 font-bold text-sm">
                 Berpikir Komputasional & Pemrograman
               </Text>
-              <Text className="text-text-muted/60 text-xs mt-0.5">
+              <Text className="font-mono text-gray-500 text-xs mt-0.5">
                 Akan terbuka setelah kurikulum matematika tuntas
               </Text>
             </View>
-            <View className="bg-surface-alt px-3 py-1.5 rounded-lg border border-border">
-              <Text className="text-text-muted text-xs font-bold">
+            <View className="bg-gray-200/80 px-3 py-1.5 rounded-lg border border-gray-300">
+              <Text className="font-mono text-gray-600 text-xs font-bold">
                 {COPY.home.status.comingSoon}
               </Text>
             </View>

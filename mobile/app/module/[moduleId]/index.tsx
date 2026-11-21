@@ -37,9 +37,9 @@ export default function ModuleOverviewScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-background justify-center items-center">
-        <ActivityIndicator size="large" color="#38bdf8" />
-        <Text className="text-text-muted text-xs mt-3">
+      <View className="flex-1 bg-white justify-center items-center">
+        <ActivityIndicator size="large" color="#1b1410" />
+        <Text className="font-mono text-gray-500 text-xs mt-3">
           Mempersiapkan silabus petualangan...
         </Text>
       </View>
@@ -48,7 +48,7 @@ export default function ModuleOverviewScreen() {
 
   if (error || !modul) {
     return (
-      <View className="flex-1 bg-background">
+      <View className="flex-1 bg-white">
         <Header title="Detail Modul" showBackBtn={true} />
         <ErrorState message={error || "Modul tidak ditemukan"} onRetry={refetch} />
       </View>
@@ -77,7 +77,7 @@ export default function ModuleOverviewScreen() {
   };
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1 bg-white">
       <Header
         title={modul.nama_modul}
         showBackBtn={true}
@@ -103,10 +103,13 @@ export default function ModuleOverviewScreen() {
         {/* Silabus Daftar Sub-Bab */}
         <View className="mb-6">
           <View className="flex-row items-center justify-between mb-3">
-            <Text className="text-text font-bold text-base">
+            <Text
+              style={{ fontFamily: "DMSans_700Bold" }}
+              className="text-gray-900 text-lg"
+            >
               {COPY.module.overview.syllabusTitle}
             </Text>
-            <Text className="text-text-muted text-xs">
+            <Text className="font-mono text-gray-500 text-xs">
               {subBabSelesai.length} dari {subBabList.length} Selesai
             </Text>
           </View>
@@ -122,23 +125,27 @@ export default function ModuleOverviewScreen() {
                 onPress={() => handleSelectSubBab(sub.id_sub_bab)}
                 className={`p-4 rounded-2xl mb-3 flex-row items-center justify-between border ${
                   isDone
-                    ? "bg-surface border-success/30"
-                    : "bg-surface border-border"
+                    ? "bg-emerald-50/50 border-emerald-200"
+                    : "bg-white border-gray-200 shadow-xs"
                 }`}
               >
                 <View className="flex-row items-center flex-1 mr-3">
                   <SubBabStatusIcon status={status} indexNumber={idx + 1} />
                   <View className="ml-3 flex-1">
-                    <Text className="text-text font-bold text-sm" numberOfLines={1}>
+                    <Text
+                      style={{ fontFamily: "DMSans_700Bold" }}
+                      className="text-gray-900 text-sm"
+                      numberOfLines={1}
+                    >
                       {sub.judul}
                     </Text>
-                    <Text className="text-text-muted text-xs mt-0.5">
+                    <Text className="font-mono text-gray-500 text-xs mt-0.5">
                       ~{sub.estimasi_menit || 8} Menit • {sub.tujuan_pembelajaran || "Konsep Inti"}
                     </Text>
                   </View>
                 </View>
 
-                <Icon name="ArrowRightIcon" size={16} color="#94a3b8" />
+                <Icon name="ArrowRightIcon" size={16} color="#64748b" />
               </TouchableOpacity>
             );
           })}
@@ -148,18 +155,13 @@ export default function ModuleOverviewScreen() {
       </ScrollView>
 
       {/* Bar Bawah Menempel (Sticky CTA) */}
-      <View className="bg-surface border-t border-border p-4">
+      <View className="bg-white border-t border-gray-200 p-4">
         <TouchableOpacity
+          activeOpacity={0.8}
           onPress={handleStartOrResume}
-          className={`py-4 rounded-2xl items-center justify-center flex-row shadow-sm ${
-            isCompleted ? "bg-accent-gold" : "bg-primary"
-          }`}
+          className="bg-[#1b1410] py-4 rounded-2xl items-center justify-center flex-row shadow-xs active:opacity-90"
         >
-          <Text
-            className={`font-bold text-sm mr-2 ${
-              isCompleted ? "text-background" : "text-background"
-            }`}
-          >
+          <Text className="font-mono text-white font-bold text-sm mr-2">
             {isCompleted
               ? COPY.module.overview.challengeReadyButton
               : subBabSelesai.length === 0
@@ -170,7 +172,7 @@ export default function ModuleOverviewScreen() {
             name={isCompleted ? "SparklesIcon" : "PlayIcon"}
             variant="solid"
             size={18}
-            color="#0b1120"
+            color="#ffffff"
           />
         </TouchableOpacity>
       </View>
@@ -182,17 +184,20 @@ export default function ModuleOverviewScreen() {
         animationType="slide"
         onRequestClose={() => setFormulaModalVisible(false)}
       >
-        <View className="flex-1 bg-black/75 justify-end">
-          <View className="bg-surface border-t-2 border-border rounded-t-3xl p-5 max-h-[75%]">
+        <View className="flex-1 bg-black/60 justify-end">
+          <View className="bg-white border-t border-gray-200 rounded-t-3xl p-5 max-h-[75%] shadow-xl">
             <View className="flex-row items-center justify-between mb-4">
-              <Text className="text-text font-bold text-base">
+              <Text
+                style={{ fontFamily: "DMSans_700Bold" }}
+                className="text-gray-900 text-base"
+              >
                 📌 Kartu Rumus Kunci Bab
               </Text>
               <TouchableOpacity
                 onPress={() => setFormulaModalVisible(false)}
-                className="w-8 h-8 rounded-full bg-surface-alt items-center justify-center border border-border"
+                className="w-8 h-8 rounded-full bg-slate-100 items-center justify-center border border-gray-200"
               >
-                <Icon name="XMarkIcon" size={18} color="#94a3b8" />
+                <Icon name="XMarkIcon" size={18} color="#64748b" />
               </TouchableOpacity>
             </View>
 
@@ -200,9 +205,9 @@ export default function ModuleOverviewScreen() {
               {(modul.ringkasan_rumus || []).map((rumus, rIdx) => (
                 <View
                   key={rIdx}
-                  className="bg-formula-bg border border-formula-border p-3.5 rounded-xl mb-2.5"
+                  className="bg-amber-50 border border-amber-200 p-3.5 rounded-xl mb-2.5"
                 >
-                  <Text className="text-primary font-mono font-bold text-sm">
+                  <Text className="text-amber-900 font-mono font-bold text-sm">
                     {rumus}
                   </Text>
                 </View>

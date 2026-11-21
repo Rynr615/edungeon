@@ -27,39 +27,30 @@ export const ScreenSkeleton: React.FC = () => {
 
   return (
     <View className="px-5 pt-4 space-y-4">
-      {/* Skeleton Hero Greeting */}
-      <Animated.View
-        style={{ opacity }}
-        className="h-28 bg-surface rounded-2xl border border-border p-4 mb-4"
-      >
-        <View className="w-1/2 h-5 bg-surface-alt rounded mb-3" />
-        <View className="w-3/4 h-3 bg-surface-alt rounded mb-4" />
-        <View className="w-full h-3 bg-surface-alt rounded-full" />
-      </Animated.View>
-
       {/* Skeleton Continue Card */}
       <Animated.View
         style={{ opacity }}
-        className="h-32 bg-surface rounded-2xl border border-border p-4 mb-4"
+        className="h-36 bg-[#dde3ea] rounded-2xl p-4 mb-4"
       >
-        <View className="w-1/3 h-4 bg-surface-alt rounded mb-2" />
-        <View className="w-2/3 h-6 bg-surface-alt rounded mb-2" />
-        <View className="w-full h-3 bg-surface-alt rounded-full mt-3" />
+        <View className="w-1/3 h-4 bg-gray-300 rounded mb-3" />
+        <View className="w-2/3 h-6 bg-gray-300 rounded mb-2" />
+        <View className="w-1/2 h-3 bg-gray-300 rounded mb-4" />
+        <View className="w-full h-8 bg-gray-300 rounded-xl" />
       </Animated.View>
 
       {/* Skeleton Module Cards */}
-      {[1, 2, 3].map((key) => (
+      {[1, 2, 3].map((item) => (
         <Animated.View
-          key={key}
+          key={item}
           style={{ opacity }}
-          className="h-24 bg-surface rounded-2xl border border-border p-4 mb-3 flex-row items-center justify-between"
+          className="h-28 bg-white border border-gray-200 rounded-2xl p-4 mb-3"
         >
-          <View className="flex-1 mr-4">
-            <View className="w-1/4 h-3 bg-surface-alt rounded mb-2" />
-            <View className="w-3/4 h-5 bg-surface-alt rounded mb-2" />
-            <View className="w-1/2 h-3 bg-surface-alt rounded" />
+          <View className="flex-row justify-between mb-3">
+            <View className="w-1/3 h-3 bg-gray-200 rounded" />
+            <View className="w-16 h-4 bg-gray-200 rounded-lg" />
           </View>
-          <View className="w-20 h-9 bg-surface-alt rounded-xl" />
+          <View className="w-3/4 h-5 bg-gray-200 rounded mb-3" />
+          <View className="w-full h-2 bg-gray-200 rounded-full" />
         </Animated.View>
       ))}
     </View>

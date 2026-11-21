@@ -28,36 +28,41 @@ export const ModuleOverviewHeader: React.FC<ModuleOverviewHeaderProps> = ({
   return (
     <View className="mb-6">
       {/* Kartu Header Utama */}
-      <View className="bg-surface border border-border p-5 rounded-3xl mb-4 shadow-sm">
+      <View className="bg-[#dde3ea] border border-gray-300/60 p-5 rounded-3xl mb-4 shadow-xs">
         <View className="flex-row items-center justify-between mb-2">
-          <View className="bg-primary/20 px-2.5 py-1 rounded-lg border border-primary/30">
-            <Text className="text-primary font-bold text-xs uppercase tracking-wider">
+          <View className="bg-amber-100 px-2.5 py-1 rounded-lg border border-amber-300">
+            <Text className="font-mono text-amber-900 font-bold text-xs uppercase tracking-wider">
               {subject} • Kelas X
             </Text>
           </View>
           <View className="flex-row items-center">
-            <Icon name="ClockIcon" size={13} color="#94a3b8" />
-            <Text className="text-text-muted text-xs font-semibold ml-1">
+            <Icon name="ClockIcon" size={13} color="#64748b" />
+            <Text className="font-mono text-gray-600 text-xs font-semibold ml-1">
               ~{estimatedMinutes} Menit
             </Text>
           </View>
         </View>
 
-        <Text className="text-text font-bold text-2xl mb-3">{moduleTitle}</Text>
+        <Text
+          style={{ fontFamily: "DMSans_700Bold" }}
+          className="text-gray-900 text-2xl mb-3"
+        >
+          {moduleTitle}
+        </Text>
 
-        <View className="pt-3 border-t border-border/60">
+        <View className="pt-3 border-t border-gray-300/70">
           <View className="flex-row items-center justify-between mb-1.5">
-            <Text className="text-text-muted text-xs">
+            <Text className="font-mono text-gray-600 text-xs">
               Status Penyelesaian Materi
             </Text>
-            <Text className="text-accent-gold font-bold text-xs">
+            <Text className="font-mono text-amber-800 font-bold text-xs">
               {progressPercent}% Selesai
             </Text>
           </View>
           <ModuleProgressBar
             progress={progressPercent}
             showPercentText={false}
-            colorClass="bg-accent-gold"
+            colorClass="bg-amber-500"
             height={7}
           />
         </View>
@@ -65,17 +70,20 @@ export const ModuleOverviewHeader: React.FC<ModuleOverviewHeaderProps> = ({
 
       {/* Tujuan Pembelajaran */}
       {objectives && objectives.length > 0 && (
-        <View className="bg-surface border border-border p-4 rounded-2xl mb-4">
+        <View className="bg-white border border-gray-200 p-4 rounded-2xl mb-4 shadow-xs">
           <View className="flex-row items-center mb-2">
-            <Icon name="AcademicCapIcon" size={18} color="#38bdf8" />
-            <Text className="text-text font-bold text-sm ml-2">
+            <Icon name="AcademicCapIcon" size={18} color="#ca8a04" />
+            <Text
+              style={{ fontFamily: "DMSans_700Bold" }}
+              className="text-gray-900 text-sm ml-2"
+            >
               Tujuan Petualangan Belajar
             </Text>
           </View>
           {objectives.map((obj, i) => (
             <View key={i} className="flex-row items-start mt-1.5">
-              <Text className="text-primary font-bold text-xs mr-2">•</Text>
-              <Text className="text-text-muted text-xs flex-1 leading-relaxed">
+              <Text className="font-mono text-amber-600 font-bold text-xs mr-2">•</Text>
+              <Text className="font-mono text-gray-600 text-xs flex-1 leading-relaxed">
                 {obj}
               </Text>
             </View>
@@ -86,23 +94,24 @@ export const ModuleOverviewHeader: React.FC<ModuleOverviewHeaderProps> = ({
       {/* Tombol Cepat Kartu Rumus */}
       {ringkasanRumusCount > 0 && onOpenFormulaModal && (
         <TouchableOpacity
+          activeOpacity={0.8}
           onPress={onOpenFormulaModal}
-          className="bg-surface-alt/70 border border-primary/40 p-3.5 rounded-2xl flex-row items-center justify-between mb-4 active:opacity-80"
+          className="bg-white border border-amber-300/80 p-3.5 rounded-2xl flex-row items-center justify-between mb-4 shadow-xs active:opacity-90"
         >
           <View className="flex-row items-center flex-1 mr-3">
-            <View className="w-8 h-8 rounded-xl bg-primary/10 items-center justify-center mr-3 border border-primary/20">
-              <Icon name="DocumentTextIcon" size={16} color="#38bdf8" />
+            <View className="w-8 h-8 rounded-xl bg-amber-50 items-center justify-center mr-3 border border-amber-200">
+              <Icon name="DocumentTextIcon" size={16} color="#ca8a04" />
             </View>
             <View className="flex-1">
-              <Text className="text-text font-bold text-xs">
+              <Text className="font-mono text-gray-900 font-bold text-xs">
                 Kartu Rumus Kunci (Cheat Sheet)
               </Text>
-              <Text className="text-text-muted text-xs">
+              <Text className="font-mono text-gray-500 text-xs">
                 Tersedia {ringkasanRumusCount} formula penting bab ini
               </Text>
             </View>
           </View>
-          <Icon name="ArrowRightIcon" size={16} color="#38bdf8" />
+          <Icon name="ArrowRightIcon" size={16} color="#1b1410" />
         </TouchableOpacity>
       )}
     </View>

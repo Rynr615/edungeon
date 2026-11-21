@@ -3,17 +3,41 @@ import React, { useState } from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { ContohSoal } from "../../types/module";
 import { Icon } from "../ui/Icon";
+import { FontSizeLevel } from "./FontSizeAdjuster";
 
 interface StepExampleCardProps {
   example: ContohSoal;
   index: number;
+  fontSizeLevel?: FontSizeLevel;
 }
 
 export const StepExampleCard: React.FC<StepExampleCardProps> = ({
   example,
   index,
+  fontSizeLevel = "normal",
 }) => {
   const [expanded, setExpanded] = useState(true);
+
+  const soalStyle =
+    fontSizeLevel === "large"
+      ? { fontSize: 18, lineHeight: 28 }
+      : fontSizeLevel === "medium"
+      ? { fontSize: 16, lineHeight: 25 }
+      : { fontSize: 14, lineHeight: 22 };
+
+  const langkahStyle =
+    fontSizeLevel === "large"
+      ? { fontSize: 16, lineHeight: 25 }
+      : fontSizeLevel === "medium"
+      ? { fontSize: 15, lineHeight: 23 }
+      : { fontSize: 13, lineHeight: 20 };
+
+  const hasilStyle =
+    fontSizeLevel === "large"
+      ? { fontSize: 18 }
+      : fontSizeLevel === "medium"
+      ? { fontSize: 16 }
+      : { fontSize: 14 };
 
   return (
     <View className="bg-white border border-gray-200 rounded-2xl p-4 mb-4 shadow-xs">
@@ -47,7 +71,10 @@ export const StepExampleCard: React.FC<StepExampleCardProps> = ({
 
       {/* Pertanyaan Soal */}
       <View className="py-3">
-        <Text className="text-gray-800 font-semibold text-sm leading-relaxed">
+        <Text
+          className="text-gray-800 font-semibold leading-relaxed"
+          style={soalStyle}
+        >
           {example.soal}
         </Text>
       </View>
@@ -66,7 +93,10 @@ export const StepExampleCard: React.FC<StepExampleCardProps> = ({
                   {lIdx + 1}
                 </Text>
               </View>
-              <Text className="text-gray-700 text-xs flex-1 leading-relaxed">
+              <Text
+                className="text-gray-700 flex-1 leading-relaxed"
+                style={langkahStyle}
+              >
                 {langkah}
               </Text>
             </View>
@@ -77,7 +107,10 @@ export const StepExampleCard: React.FC<StepExampleCardProps> = ({
             <Text className="font-mono text-gray-600 text-xs font-semibold">
               Hasil Akhir:
             </Text>
-            <Text className="font-mono font-bold text-sm text-sky-900">
+            <Text
+              className="font-mono font-bold text-sky-900"
+              style={hasilStyle}
+            >
               {example.hasil_akhir}
             </Text>
           </View>

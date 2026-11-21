@@ -8,12 +8,14 @@ import { CalloutBox } from "./CalloutBox";
 import { FormulaBlock } from "./FormulaBlock";
 import { Icon } from "../ui/Icon";
 import { COPY } from "../../constants/copy";
+import { FontSizeLevel } from "./FontSizeAdjuster";
 
 interface LessonContentViewProps {
   subBabList: SubBab[];
   ringkasanRumus?: string[];
   onCompleteSubBab: (subBabId: string) => void;
   subBabSelesai: string[];
+  fontSizeLevel?: FontSizeLevel;
 }
 
 export const LessonContentView: React.FC<LessonContentViewProps> = ({
@@ -21,9 +23,37 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
   ringkasanRumus = [],
   onCompleteSubBab,
   subBabSelesai,
+  fontSizeLevel = "normal",
 }) => {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
   const [showExplanation, setShowExplanation] = useState<Record<string, boolean>>({});
+
+  const fontStyles = {
+    explanation:
+      fontSizeLevel === "large"
+        ? { fontSize: 23, lineHeight: 38 }
+        : fontSizeLevel === "medium"
+        ? { fontSize: 19, lineHeight: 32 }
+        : { fontSize: 16, lineHeight: 28 },
+    pertanyaan:
+      fontSizeLevel === "large"
+        ? { fontSize: 18, lineHeight: 28 }
+        : fontSizeLevel === "medium"
+        ? { fontSize: 16, lineHeight: 25 }
+        : { fontSize: 14, lineHeight: 22 },
+    opsi:
+      fontSizeLevel === "large"
+        ? { fontSize: 18 }
+        : fontSizeLevel === "medium"
+        ? { fontSize: 16 }
+        : { fontSize: 14 },
+    pembahasan:
+      fontSizeLevel === "large"
+        ? { fontSize: 16, lineHeight: 25 }
+        : fontSizeLevel === "medium"
+        ? { fontSize: 14, lineHeight: 22 }
+        : { fontSize: 12, lineHeight: 18 },
+  };
 
   const handleSelectOption = (latihanId: string, option: string) => {
     setSelectedAnswers((prev) => ({ ...prev, [latihanId]: option }));
@@ -60,12 +90,16 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
                 type="info"
                 title="Tujuan Pembelajaran"
                 content={sub.tujuan_pembelajaran}
+                fontSizeLevel={fontSizeLevel}
               />
             )}
 
-            {/* Teks Penjelasan Materi (Tipografi Nyaman, Line-Height 1.6x) */}
+            {/* Teks Penjelasan Materi (Tipografi Nyaman, Line-Height 1.6x - 1.75x) */}
             <View className="bg-white border border-gray-200 p-5 rounded-2xl mb-4 shadow-xs">
-              <Text className="text-gray-800 text-base leading-7 tracking-wide select-text">
+              <Text
+                className="text-gray-800 tracking-wide select-text"
+                style={fontStyles.explanation}
+              >
                 {sub.teks_penjelasan}
               </Text>
             </View>
@@ -74,6 +108,7 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
             <CalloutBox
               type="tip"
               content="Pahami konsep dasar sebelum menghafal formula. Uraikan setiap perkalian bertahap untuk mencegah salah hitung!"
+              fontSizeLevel={fontSizeLevel}
             />
 
             {/* Contoh Soal Berlangkah */}
@@ -90,6 +125,7 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
                     key={cIdx}
                     example={cs}
                     index={cIdx}
+                    fontSizeLevel={fontSizeLevel}
                   />
                 ))}
               </View>
@@ -130,7 +166,10 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
                       key={lat.id_latihan || lIdx}
                       className="bg-slate-50 border border-gray-200 p-4 rounded-xl mb-4"
                     >
-                      <Text className="text-gray-800 font-semibold text-sm leading-relaxed mb-3">
+                      <Text
+                        className="text-gray-800 font-semibold leading-relaxed mb-3"
+                        style={fontStyles.pertanyaan}
+                      >
                         {lIdx + 1}. {lat.pertanyaan}
                       </Text>
 
@@ -152,11 +191,12 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
                               }`}
                             >
                               <Text
-                                className={`text-sm ${
+                                className={
                                   isSelected
                                     ? "text-gray-900 font-bold"
                                     : "text-gray-700 font-medium"
-                                }`}
+                                }
+                                style={fontStyles.opsi}
                               >
                                 {opt}
                               </Text>
@@ -207,7 +247,10 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
                           {/* Kotak Teks Pembahasan */}
                           {isShowExp && (
                             <View className="bg-white p-3 rounded-xl border border-gray-200 mt-2">
-                              <Text className="text-gray-700 text-xs leading-relaxed">
+                              <Text
+                                className="text-gray-700 leading-relaxed"
+                                style={fontStyles.pembahasan}
+                              >
                                 {lat.pembahasan}
                               </Text>
                             </View>

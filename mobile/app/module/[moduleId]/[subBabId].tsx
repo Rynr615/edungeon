@@ -1,7 +1,8 @@
 // mobile/app/module/[moduleId]/[subBabId].tsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View, ScrollView, ActivityIndicator } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LessonHeader } from "../../../components/home/LessonHeader";
 import { TableOfContentsSheet } from "../../../components/home/TableOfContentsSheet";
 import { StickyNavigationFooter } from "../../../components/home/StickyNavigationFooter";
@@ -11,6 +12,8 @@ import { GlossaryModal } from "../../../components/home/GlossaryModal";
 import { ModuleCompletionModal } from "../../../components/home/ModuleCompletionModal";
 import { ErrorState } from "../../../components/home/ErrorState";
 import { useModuleProgress } from "../../../hooks/useModuleProgress";
+
+const FONT_SIZE_STORAGE_KEY = "@edungeon_reading_font_size";
 
 export default function SubBabReaderScreen() {
   const { moduleId, subBabId } = useLocalSearchParams<{
@@ -23,6 +26,25 @@ export default function SubBabReaderScreen() {
   const [glossaryVisible, setGlossaryVisible] = useState(false);
   const [completionModalVisible, setCompletionModalVisible] = useState(false);
   const [fontSizeLevel, setFontSizeLevel] = useState<FontSizeLevel>("normal");
+
+  useEffect(() => {
+    AsyncStorage.getItem(FONT_SIZE_STORAGE_KEY)
+      .then((saved) => {
+        if (saved === "normal" || saved === "medium" || saved === "large") {
+          setFontSizeLevel(saved);
+        }
+      })
+      .catch((err) => {
+        console.warn("[Reader] Gagal memuat preferensi ukuran font:", err);
+      });
+  }, []);
+
+  const handleFontSizeChange = (level: FontSizeLevel) => {
+    setFontSizeLevel(level);
+    AsyncStorage.setItem(FONT_SIZE_STORAGE_KEY, level).catch((err) => {
+      console.warn("[Reader] Gagal menyimpan preferensi ukuran font:", err);
+    });
+  };
 
   const {
     modul,
@@ -117,7 +139,7 @@ export default function SubBabReaderScreen() {
         {/* Kontrol Aksesibilitas: Pengatur Ukuran Huruf */}
         <FontSizeAdjuster
           fontSizeLevel={fontSizeLevel}
-          onChangeFontSize={setFontSizeLevel}
+          onChangeFontSize={handleFontSizeChange}
         />
 
         {/* Blok Konten Pembelajaran Lengkap */}
@@ -126,6 +148,7 @@ export default function SubBabReaderScreen() {
           ringkasanRumus={[]}
           onCompleteSubBab={completeSubBab}
           subBabSelesai={subBabSelesai}
+          fontSizeLevel={fontSizeLevel}
         />
 
         <View className="h-14" />

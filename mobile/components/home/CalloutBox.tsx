@@ -2,6 +2,7 @@
 import React from "react";
 import { View, Text } from "react-native";
 import { Icon } from "../ui/Icon";
+import { FontSizeLevel } from "./FontSizeAdjuster";
 
 export type CalloutType = "tip" | "warning" | "info";
 
@@ -10,6 +11,7 @@ interface CalloutBoxProps {
   title?: string;
   content: string;
   className?: string;
+  fontSizeLevel?: FontSizeLevel;
 }
 
 export const CalloutBox: React.FC<CalloutBoxProps> = ({
@@ -17,6 +19,7 @@ export const CalloutBox: React.FC<CalloutBoxProps> = ({
   title,
   content,
   className = "",
+  fontSizeLevel = "normal",
 }) => {
   const configs = {
     tip: {
@@ -50,6 +53,13 @@ export const CalloutBox: React.FC<CalloutBoxProps> = ({
 
   const config = configs[type];
 
+  const contentStyle =
+    fontSizeLevel === "large"
+      ? { fontSize: 16, lineHeight: 25 }
+      : fontSizeLevel === "medium"
+      ? { fontSize: 14, lineHeight: 22 }
+      : { fontSize: 12, lineHeight: 18 };
+
   return (
     <View
       className={`rounded-2xl p-4 mb-4 border border-l-4 ${config.borderColor} ${config.bgClass} ${config.borderBoxClass} ${className}`}
@@ -65,7 +75,10 @@ export const CalloutBox: React.FC<CalloutBoxProps> = ({
           {title || config.defaultTitle}
         </Text>
       </View>
-      <Text className="text-gray-700 text-xs leading-relaxed pl-6">
+      <Text
+        className="text-gray-700 leading-relaxed pl-6"
+        style={contentStyle}
+      >
         {content}
       </Text>
     </View>

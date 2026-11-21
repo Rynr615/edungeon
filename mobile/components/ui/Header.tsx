@@ -14,7 +14,7 @@ interface HeaderProps {
 }
 
 export function Header({
-  title = "Edungeon",
+  title,
   showBackBtn = false,
   rightElement,
 }: HeaderProps) {
@@ -36,9 +36,9 @@ export function Header({
         backgroundColor: "#ffffff",
       }}
     >
-      {/* Sisi Kiri: Judul Edungeon (Ukuran & Font DM Sans Bold seperti judul Profil) */}
-      <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
-        {showBackBtn && (
+      {/* Sisi Kiri: Format sama persis dengan ChallengeHeader jika di halaman Home (tanpa tombol kembali) */}
+      {showBackBtn ? (
+        <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
           <Pressable
             accessibilityLabel="Kembali"
             onPress={() => router.back()}
@@ -46,15 +46,37 @@ export function Header({
           >
             <Icon name="ChevronLeftIcon" color="#1b1410" size={24} />
           </Pressable>
-        )}
-        <Text
-          style={{ fontFamily: "DMSans_700Bold" }}
-          className="text-2xl text-gray-900 tracking-tight"
-          numberOfLines={1}
-        >
-          {title}
-        </Text>
-      </View>
+          <Text
+            style={{ fontFamily: "DMSans_700Bold" }}
+            className="text-2xl text-gray-900 tracking-tight"
+            numberOfLines={1}
+          >
+            {title}
+          </Text>
+        </View>
+      ) : (
+        <View>
+          <Text
+            style={{
+              fontFamily: "monospace",
+              fontSize: 14,
+              color: "#1b1410",
+              lineHeight: 21,
+            }}
+          >
+            Halo, {userProfile?.nama?.split(" ")[0] || "Petualang"}
+          </Text>
+          <Text
+            style={{
+              fontFamily: "monospace",
+              fontSize: 12,
+              color: "#626a73",
+            }}
+          >
+            {userProfile?.kelas || "Edungeon"}
+          </Text>
+        </View>
+      )}
 
       {/* Sisi Kanan: Sama persis dengan ChallengeHeader (Font Level & Ukuran Profil) */}
       {rightElement ? (

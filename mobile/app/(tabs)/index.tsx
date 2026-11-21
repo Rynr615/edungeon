@@ -34,7 +34,7 @@ export default function HomeScreen() {
 
   return (
     <View className="flex-1 bg-background">
-      <Header title="Edungeon" />
+      <Header />
 
       {loading ? (
         <ScreenSkeleton />

@@ -6,6 +6,7 @@ import { useRouter } from "expo-router";
 import { SvgUri } from "react-native-svg";
 import { useAuth } from "../../context/AuthContext";
 import { Icon } from "./Icon";
+import { s } from "../challenge/styles";
 
 interface HeaderProps {
   title?: string;
@@ -26,15 +27,15 @@ export function Header({
 
   return (
     <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-        paddingHorizontal: 24,
-        paddingTop: insets.top + 16,
-        paddingBottom: 16,
-        backgroundColor: "#ffffff",
-      }}
+      style={[
+        s.row,
+        {
+          paddingHorizontal: 24,
+          paddingTop: insets.top + 16,
+          paddingBottom: 16,
+          backgroundColor: "#ffffff",
+        },
+      ]}
     >
       {/* Sisi Kiri: Format sama persis dengan ChallengeHeader jika di halaman Home (tanpa tombol kembali) */}
       {showBackBtn ? (
@@ -56,42 +57,19 @@ export function Header({
         </View>
       ) : (
         <View>
-          <Text
-            style={{
-              fontFamily: "monospace",
-              fontSize: 14,
-              color: "#1b1410",
-              lineHeight: 21,
-            }}
-          >
+          <Text style={s.text}>
             Halo, {userProfile?.nama?.split(" ")[0] || "Petualang"}
           </Text>
-          <Text
-            style={{
-              fontFamily: "monospace",
-              fontSize: 12,
-              color: "#626a73",
-            }}
-          >
-            {userProfile?.kelas || "Edungeon"}
-          </Text>
+          <Text style={s.label}>{userProfile?.kelas || "Edungeon"}</Text>
         </View>
       )}
 
-      {/* Sisi Kanan: Sama persis dengan ChallengeHeader (Font Level & Ukuran Profil) */}
+      {/* Sisi Kanan: Sama persis 1-to-1 dengan ChallengeHeader */}
       {rightElement ? (
         <View>{rightElement}</View>
       ) : (
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Text
-            style={{
-              fontFamily: "monospace",
-              fontSize: 12,
-              color: "#626a73",
-            }}
-          >
-            Lvl {level}
-          </Text>
+        <View style={s.row}>
+          <Text style={s.label}>Lvl {level}</Text>
           <Pressable
             accessibilityLabel="Buka profil pengguna"
             onPress={() => router.push("/(tabs)/profile" as any)}

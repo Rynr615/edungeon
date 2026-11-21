@@ -177,24 +177,25 @@ export default function EditProfileScreen() {
 
   return (
     <View className="flex-1 bg-white">
-      <ScrollView className="flex-1 px-6 pt-12" showsVerticalScrollIndicator={false}>
-        {/* Top Header: Title & Back (DM Sans for Profile title) */}
-        <View className="flex-row items-center justify-between mb-2">
-          <Text
-            style={{ fontFamily: "DMSans_700Bold" }}
-            className="text-2xl text-gray-900 tracking-tight"
-          >
-            Profile
-          </Text>
-          <TouchableOpacity
-            onPress={() => router.back()}
-            className="p-1 rounded-full"
-            accessibilityLabel="Kembali"
-          >
-            <Icon name="ChevronLeftIcon" variant="outline" size={22} color="#111827" />
-          </TouchableOpacity>
-        </View>
+      {/* Top Header Bar: Sama persis dengan Settings & Leaderboard */}
+      <View className="pt-12 pb-4 px-6 flex-row items-center justify-between border-b border-gray-100 bg-white">
+        <TouchableOpacity
+          onPress={() => router.back()}
+          className="w-10 h-10 rounded-full bg-slate-50 items-center justify-center border border-gray-200"
+          accessibilityLabel="Kembali"
+        >
+          <Icon name="ChevronLeftIcon" variant="outline" size={20} color="#111827" />
+        </TouchableOpacity>
+        <Text
+          style={{ fontFamily: "DMSans_700Bold" }}
+          className="text-gray-900 text-xl tracking-tight text-center"
+        >
+          Profile
+        </Text>
+        <View className="w-10" />
+      </View>
 
+      <ScrollView className="flex-1 px-6 pt-4" showsVerticalScrollIndicator={false}>
         {/* Centered Identity: Avatar dengan Tombol Ganti Foto, Name, Level */}
         <View className="items-center my-3">
           <TouchableOpacity

@@ -11,12 +11,14 @@ import { s } from "../challenge/styles";
 interface HeaderProps {
   title?: string;
   showBackBtn?: boolean;
+  showProfile?: boolean;
   rightElement?: React.ReactNode;
 }
 
 export function Header({
   title,
   showBackBtn = false,
+  showProfile = !showBackBtn,
   rightElement,
 }: HeaderProps) {
   const router = useRouter();
@@ -43,13 +45,14 @@ export function Header({
           <Pressable
             accessibilityLabel="Kembali"
             onPress={() => router.back()}
-            style={{ paddingRight: 12 }}
+            style={{ paddingRight: 12, paddingVertical: 4 }}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
             <Icon name="ChevronLeftIcon" color="#1b1410" size={24} />
           </Pressable>
           <Text
             style={{ fontFamily: "DMSans_700Bold" }}
-            className="text-2xl text-gray-900 tracking-tight"
+            className="text-2xl text-gray-900 tracking-tight flex-1"
             numberOfLines={1}
           >
             {title}
@@ -64,10 +67,10 @@ export function Header({
         </View>
       )}
 
-      {/* Sisi Kanan: Sama persis 1-to-1 dengan ChallengeHeader */}
+      {/* Sisi Kanan: Sama persis 1-to-1 dengan ChallengeHeader pada Home, disembunyikan saat di dalam modul/detail */}
       {rightElement ? (
         <View>{rightElement}</View>
-      ) : (
+      ) : showProfile ? (
         <View style={s.row}>
           <Text style={s.label}>Lvl {level}</Text>
           <Pressable
@@ -100,7 +103,7 @@ export function Header({
             )}
           </Pressable>
         </View>
-      )}
+      ) : null}
     </View>
   );
 }

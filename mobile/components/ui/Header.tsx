@@ -60,8 +60,8 @@ export function Header({
         </View>
       ) : (
         <View>
-          <Text style={s.text}>Edungeon</Text>
-          <Text style={s.label}>
+          <Text style={s.label}>Edungeon</Text>
+          <Text style={[s.text, { fontWeight: "700" }]}>
             Halo, {userProfile?.nama?.split(" ")[0] || "Petualang"}
           </Text>
         </View>

@@ -25,6 +25,7 @@ export function ChallengeHeader({ back = false }: { back?: boolean }) {
           paddingHorizontal: 24,
           paddingTop: insets.top + 16,
           paddingBottom: 16,
+          backgroundColor: "#ffffff",
         },
       ]}
     >
@@ -38,10 +39,10 @@ export function ChallengeHeader({ back = false }: { back?: boolean }) {
         </Pressable>
       ) : (
         <View>
-          <Text style={s.text}>
+          <Text style={s.text}>Edungeon</Text>
+          <Text style={s.label}>
             Halo, {userProfile?.nama?.split(" ")[0] || "Petualang"}
           </Text>
-          <Text style={s.label}>{userProfile?.kelas || "Edungeon"}</Text>
         </View>
       )}
       <View style={s.row}>

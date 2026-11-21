@@ -27,7 +27,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       profile.avatar.startsWith("file:"));
 
   return (
-    <View className="mb-5 p-4 rounded-2xl" style={{ backgroundColor: "#f5efdf" }}>
+    <View className="bg-[#dde3ea] rounded-2xl p-4 mb-5">
       {/* Top Row: Avatar, Name & Level, Settings Gear */}
       <View className="flex-row items-center justify-between mb-4">
         {/* Left: Avatar & Identity */}
@@ -36,7 +36,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           <TouchableOpacity
             onPress={onPressEdit}
             activeOpacity={0.8}
-            className="w-16 h-16 rounded-full bg-slate-100 items-center justify-center mr-4 overflow-hidden border border-gray-200 shadow-xs"
+            className="w-16 h-16 rounded-full bg-white items-center justify-center mr-4 overflow-hidden border border-gray-300 shadow-xs"
           >
             {hasCustomPhoto ? (
               <Image
@@ -45,18 +45,25 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
                 resizeMode="cover"
               />
             ) : (
-              <Image source={require("../../assets/challenge/arena/knight.png")} style={{ width: 42, height: 42 }} resizeMode="contain" />
+              <Image
+                source={require("../../assets/challenge/arena/knight.png")}
+                style={{ width: 42, height: 42 }}
+                resizeMode="contain"
+              />
             )}
           </TouchableOpacity>
 
-          {/* Name & Level */}
+          {/* Name, Class & Level */}
           <View className="flex-1">
-            <Text className="font-mono text-gray-900 font-semibold text-sm" numberOfLines={1}>
+            <Text className="font-mono text-gray-900 font-bold text-base" numberOfLines={1}>
               {profile?.nama || "Pahlawan Edungeon"}
             </Text>
-            <View className="flex-row items-center mt-1">
-              <Icon name="StarIcon" variant="outline" size={15} color="#eab308" />
-              <Text className="font-mono text-gray-900 font-semibold text-xs ml-1.5">
+            <Text className="font-mono text-gray-600 text-xs mt-0.5">
+              {profile?.kelas || "Siswa Edungeon"} • @{profile?.username || "petualang"}
+            </Text>
+            <View className="flex-row items-center mt-1.5">
+              <Icon name="StarIcon" variant="solid" size={14} color="#eab308" />
+              <Text className="font-mono text-gray-900 font-bold text-xs ml-1">
                 Level {level}
               </Text>
             </View>
@@ -78,12 +85,17 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
 
       {/* EXP Percentage & Progress Bar */}
       <View className="w-full">
-        <Text className="font-mono font-bold text-slate-700 text-xs ml-4 mb-1">
-          {expInLevel} / {nextLevelExp} EXP
-        </Text>
-        <View className="h-3 w-full bg-amber-100 rounded-full overflow-hidden">
+        <View className="flex-row items-center justify-between mb-1 px-0.5">
+          <Text className="font-mono font-semibold text-slate-700 text-xs">
+            Progres Level {level}
+          </Text>
+          <Text className="font-mono font-bold text-slate-800 text-xs">
+            {expInLevel} / {nextLevelExp} EXP ({expPercentage}%)
+          </Text>
+        </View>
+        <View className="h-3 w-full bg-white/80 rounded-full overflow-hidden border border-gray-300/40">
           <View
-            className="h-full bg-amber-700 rounded-full"
+            className="h-full bg-slate-900 rounded-full"
             style={{ width: `${expPercentage}%` }}
           />
         </View>
@@ -91,3 +103,4 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
     </View>
   );
 };
+

@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { useRouter, useFocusEffect } from "expo-router";
 import { useAuth } from "../../context/AuthContext";
+import { useAudio } from "../../context/AudioContext";
 import { profileService } from "../../services/profileService";
 import { UserProfile } from "../../types/profile";
 import { ProfileHeader } from "../../components/profile/ProfileHeader";
@@ -20,6 +21,7 @@ import { ProfileMenuActions } from "../../components/profile/ProfileMenuActions"
 export default function ProfileScreen() {
   const router = useRouter();
   const { userProfile: authProfile, logoutUser, fetchProfile } = useAuth();
+  const { playSfx } = useAudio();
 
   const [details, setProfile] = useState<UserProfile | null>(null);
   const profile = details ?? authProfile;
@@ -52,6 +54,7 @@ export default function ProfileScreen() {
   }, [fetchProfile, loadData]);
 
   const handleLogout = () => {
+    playSfx("click");
     Alert.alert(
       "Keluar",
       "Keluar dari akun Edungeon?",
@@ -99,11 +102,17 @@ export default function ProfileScreen() {
           )}
         </View>
 
-        {/* 1. Header: Avatar, Name, Level, Gear & 30% Progress Bar */}
+        {/* 1. Header: Avatar, Name, Level, Gear & Progress Bar */}
         <ProfileHeader
           profile={profile}
-          onPressSettings={() => router.push("/profile/settings" as any)}
-          onPressEdit={() => router.push("/profile/edit" as any)}
+          onPressSettings={() => {
+            playSfx("click");
+            router.push("/profile/settings" as any);
+          }}
+          onPressEdit={() => {
+            playSfx("click");
+            router.push("/profile/edit" as any);
+          }}
         />
 
         {/* 2. Statistik: 2x2 Grid */}
@@ -116,14 +125,30 @@ export default function ProfileScreen() {
 
         {/* 3. Koleksi Card: 3 Cards (ATK+2, HP+15, DEF+4) & 4 Badge Circles */}
         <KoleksiCard
-          onPressCard={() => router.push("/profile/cards" as any)}
-          onPressBadge={() => router.push("/profile/badges" as any)}
+          onPressCard={() => {
+            playSfx("click");
+            router.push("/profile/cards" as any);
+          }}
+          onPressBadge={() => {
+            playSfx("click");
+            router.push("/profile/badges" as any);
+          }}
         />
 
-        {/* 4. Action List: Edit Profile, Settings, Log out */}
+        {/* 4. Action List: Edit Profile, Leaderboard, Settings, Log out */}
         <ProfileMenuActions
-          onPressEditProfile={() => router.push("/profile/edit" as any)}
-          onPressSettings={() => router.push("/profile/settings" as any)}
+          onPressEditProfile={() => {
+            playSfx("click");
+            router.push("/profile/edit" as any);
+          }}
+          onPressLeaderboard={() => {
+            playSfx("click");
+            router.push("/profile/leaderboard" as any);
+          }}
+          onPressSettings={() => {
+            playSfx("click");
+            router.push("/profile/settings" as any);
+          }}
           onPressLogout={handleLogout}
         />
       </ScrollView>

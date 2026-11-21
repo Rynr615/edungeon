@@ -15,10 +15,20 @@ export const KoleksiCard: React.FC<KoleksiCardProps> = ({
 }) => {
   return (
     <View className="bg-[#dde3ea] rounded-2xl p-4 mb-5">
-      {/* Label: Koleksi */}
-      <Text className="font-mono text-gray-800 text-xs font-semibold mb-3">
-        Koleksi
-      </Text>
+      {/* Header Label & Hint */}
+      <View className="flex-row items-center justify-between mb-3">
+        <Text className="font-mono text-gray-800 text-xs font-bold">
+          Koleksi Kartu & 15 Badge
+        </Text>
+        <TouchableOpacity
+          activeOpacity={0.7}
+          onPress={() => onPressCard && onPressCard("ALL")}
+        >
+          <Text className="font-mono text-indigo-600 text-[11px] font-bold">
+            Lihat Katalog →
+          </Text>
+        </TouchableOpacity>
+      </View>
 
       {/* Row 1: 3 White Cards (ATK+2, HP+15, DEF+4) */}
       <View className="flex-row justify-between mb-4">

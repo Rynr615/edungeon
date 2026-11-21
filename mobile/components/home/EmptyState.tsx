@@ -22,7 +22,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       </View>
       <Text
         style={{ fontFamily: "DMSans_700Bold" }}
-        className="text-gray-900 text-lg text-center mb-1"
+        className="text-gray-900 text-lg text-center mb-2"
       >
         Perpustakaan Belum Terisi
       </Text>
@@ -32,7 +32,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       {onAction && (
         <TouchableOpacity
           onPress={onAction}
-          className="bg-[#1b1410] px-6 py-2.5 rounded-xl active:opacity-90"
+          className="bg-[#1b1410] px-6 py-2.5 rounded-xl active:opacity-80"
         >
           <Text className="font-mono text-white font-bold text-xs">{actionTitle}</Text>
         </TouchableOpacity>

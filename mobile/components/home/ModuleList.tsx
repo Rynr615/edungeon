@@ -39,14 +39,14 @@ export const ModuleList: React.FC<ModuleListProps> = ({
 
   return (
     <View className="mb-10">
-      <View className="mb-4">
+      <View className="mb-3">
         <Text
           style={{ fontFamily: "DMSans_700Bold" }}
-          className="text-gray-900 text-xl tracking-tight mb-0.5"
+          className="text-gray-900 text-xl font-bold"
         >
           {COPY.home.curriculumTitle}
         </Text>
-        <Text className="font-mono text-gray-500 text-xs">
+        <Text className="font-mono text-gray-500 text-xs mt-0.5">
           {COPY.home.curriculumSubtitle}
         </Text>
       </View>
@@ -54,10 +54,10 @@ export const ModuleList: React.FC<ModuleListProps> = ({
       {/* Bagian Mata Pelajaran: Matematika Wajib Kelas X */}
       <View className="mb-6">
         <View className="flex-row items-center mb-3">
-          <View className="bg-amber-100 p-1.5 rounded-lg mr-2 border border-amber-300">
-            <Icon name="AcademicCapIcon" size={16} color="#ca8a04" />
+          <View className="bg-sky-100 p-1.5 rounded-lg mr-2 border border-sky-200">
+            <Icon name="AcademicCapIcon" size={16} color="#0284c7" />
           </View>
-          <Text className="font-mono text-amber-900 font-bold text-xs uppercase tracking-wider">
+          <Text className="font-mono text-sky-800 font-bold text-xs uppercase tracking-wider">
             Matematika Wajib • {matematikaModules.length} Modul
           </Text>
         </View>
@@ -119,17 +119,17 @@ export const ModuleList: React.FC<ModuleListProps> = ({
             />
           ))
         ) : (
-          <View className="p-4 rounded-2xl bg-slate-50 border border-gray-300 border-dashed flex-row items-center justify-between">
+          <View className="p-4 rounded-2xl bg-slate-50 border border-gray-200 border-dashed flex-row items-center justify-between">
             <View className="flex-1 mr-3">
-              <Text className="font-mono text-gray-800 font-bold text-sm">
+              <Text className="font-mono text-gray-700 font-bold text-sm">
                 Berpikir Komputasional & Pemrograman
               </Text>
               <Text className="font-mono text-gray-500 text-xs mt-0.5">
                 Akan terbuka setelah kurikulum matematika tuntas
               </Text>
             </View>
-            <View className="bg-gray-200/80 px-3 py-1.5 rounded-lg border border-gray-300">
-              <Text className="font-mono text-gray-600 text-xs font-bold">
+            <View className="bg-slate-100 px-3 py-1.5 rounded-lg border border-gray-200">
+              <Text className="font-mono text-gray-500 text-xs font-bold">
                 {COPY.home.status.comingSoon}
               </Text>
             </View>

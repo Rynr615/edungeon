@@ -54,36 +54,36 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
         isLocked
           ? "bg-slate-50 border-gray-200 opacity-60"
           : isCompleted
-          ? "bg-white border-emerald-300 shadow-xs"
+          ? "bg-white border-green-300 shadow-xs"
           : isInProgress
-          ? "bg-white border-amber-300 shadow-xs"
+          ? "bg-[#dde3ea] border-sky-400 shadow-xs"
           : "bg-white border-gray-200 shadow-xs"
       }`}
     >
       {/* Header Kartu: Kategori & Status Badge */}
       <View className="flex-row items-center justify-between mb-2">
-        <Text className="font-mono text-gray-500 font-semibold text-xs uppercase tracking-wide">
+        <Text className="font-mono text-sky-700 font-bold text-xs uppercase tracking-wide">
           Modul {index + 1} • {subject}
         </Text>
 
         {isLocked ? (
-          <View className="bg-gray-100 px-2.5 py-1 rounded-lg flex-row items-center border border-gray-200">
+          <View className="bg-slate-100 px-2.5 py-1 rounded-lg flex-row items-center border border-gray-200">
             <Icon name="LockClosedIcon" variant="solid" size={12} color="#64748b" />
             <Text className="font-mono text-gray-500 text-xs font-bold ml-1">
               {COPY.home.status.locked}
             </Text>
           </View>
         ) : isCompleted ? (
-          <View className="bg-emerald-50 px-2.5 py-1 rounded-lg flex-row items-center border border-emerald-200">
-            <Icon name="CheckCircleIcon" variant="solid" size={12} color="#059669" />
-            <Text className="font-mono text-emerald-700 text-xs font-bold ml-1">
+          <View className="bg-green-50 px-2.5 py-1 rounded-lg flex-row items-center border border-green-300">
+            <Icon name="CheckCircleIcon" variant="solid" size={12} color="#16a34a" />
+            <Text className="font-mono text-green-700 text-xs font-bold ml-1">
               {COPY.home.status.completed}
             </Text>
           </View>
         ) : isInProgress ? (
-          <View className="bg-amber-50 px-2.5 py-1 rounded-lg flex-row items-center border border-amber-200">
-            <View className="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5" />
-            <Text className="font-mono text-amber-800 text-xs font-bold">
+          <View className="bg-sky-100 px-2.5 py-1 rounded-lg flex-row items-center border border-sky-300">
+            <View className="w-1.5 h-1.5 rounded-full bg-sky-600 mr-1" />
+            <Text className="font-mono text-sky-800 text-xs font-bold">
               {COPY.home.status.inProgress}
             </Text>
           </View>
@@ -97,7 +97,7 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
         )}
       </View>
 
-      {/* Judul Modul */}
+      {/* Judul Modul (Font DM Sans Bold) */}
       <Text
         style={{ fontFamily: "DMSans_700Bold" }}
         className="text-gray-900 text-base mb-1.5"
@@ -127,15 +127,15 @@ export const ModuleCard: React.FC<ModuleCardProps> = ({
         <ModuleProgressBar
           progress={progressPercent}
           showPercentText={false}
-          colorClass={isCompleted ? "bg-emerald-500" : "bg-amber-500"}
+          colorClass={isCompleted ? "bg-green-600" : "bg-sky-600"}
           height={5}
         />
       )}
 
       {/* Catatan Prasyarat jika Terkunci */}
       {isLocked && prerequisiteTitle && (
-        <View className="pt-2 border-t border-gray-200/80 mt-1 flex-row items-center">
-          <Icon name="InformationCircleIcon" size={12} color="#94a3b8" />
+        <View className="pt-2 border-t border-gray-200 mt-1 flex-row items-center">
+          <Icon name="InformationCircleIcon" size={12} color="#64748b" />
           <Text className="font-mono text-gray-500 text-xs ml-1 italic" numberOfLines={1}>
             Prasyarat: Tamatkan {prerequisiteTitle}
           </Text>

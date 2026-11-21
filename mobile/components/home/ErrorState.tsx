@@ -20,18 +20,18 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       </View>
       <Text
         style={{ fontFamily: "DMSans_700Bold" }}
-        className="text-gray-900 text-lg text-center mb-1"
+        className="text-gray-900 text-lg text-center mb-2"
       >
         {COPY.home.errorTitle}
       </Text>
-      <Text className="font-mono text-gray-600 text-xs text-center leading-relaxed mb-6">
+      <Text className="font-mono text-gray-500 text-xs text-center leading-relaxed mb-6">
         {message}
       </Text>
       <TouchableOpacity
         onPress={onRetry}
-        className="bg-[#1b1410] px-6 py-3 rounded-xl flex-row items-center justify-center active:opacity-90"
+        className="bg-[#1b1410] px-6 py-3 rounded-xl flex-row items-center justify-center active:opacity-80"
       >
-        <Icon name="ArrowPathIcon" size={16} color="#ffffff" />
+        <Icon name="ArrowPathIcon" size={18} color="#ffffff" />
         <Text className="font-mono text-white font-bold text-xs ml-2">
           {COPY.home.retryButton}
         </Text>

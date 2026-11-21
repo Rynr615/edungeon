@@ -64,8 +64,8 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
             )}
 
             {/* Teks Penjelasan Materi (Tipografi Nyaman, Line-Height 1.6x) */}
-            <View className="bg-surface border border-border p-5 rounded-2xl mb-4 shadow-sm">
-              <Text className="text-text text-base leading-7 tracking-wide select-text">
+            <View className="bg-white border border-gray-200 p-5 rounded-2xl mb-4 shadow-xs">
+              <Text className="text-gray-800 text-base leading-7 tracking-wide select-text">
                 {sub.teks_penjelasan}
               </Text>
             </View>
@@ -79,7 +79,10 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
             {/* Contoh Soal Berlangkah */}
             {sub.contoh_soal && sub.contoh_soal.length > 0 && (
               <View className="mb-2">
-                <Text className="text-text font-bold text-base mb-3">
+                <Text
+                  style={{ fontFamily: "DMSans_700Bold" }}
+                  className="text-gray-900 text-base mb-3"
+                >
                   💡 {COPY.module.reader.stepExampleTitle}
                 </Text>
                 {sub.contoh_soal.map((cs: ContohSoal, cIdx: number) => (
@@ -103,14 +106,17 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
 
             {/* Latihan Formatif Mandiri (Bebas Stres, Tanpa Pengurangan HP) */}
             {sub.latihan_formatif && sub.latihan_formatif.length > 0 && (
-              <View className="bg-surface border border-border p-5 rounded-2xl mb-5 shadow-sm">
+              <View className="bg-white border border-gray-200 p-5 rounded-2xl mb-5 shadow-xs">
                 <View className="flex-row items-center mb-1">
-                  <Icon name="PencilSquareIcon" size={18} color="#38bdf8" />
-                  <Text className="text-text font-bold text-base ml-2">
+                  <Icon name="PencilSquareIcon" size={18} color="#0284c7" />
+                  <Text
+                    style={{ fontFamily: "DMSans_700Bold" }}
+                    className="text-gray-900 text-base ml-2"
+                  >
                     {COPY.module.reader.practiceTitle}
                   </Text>
                 </View>
-                <Text className="text-text-muted text-xs mb-4">
+                <Text className="font-mono text-gray-500 text-xs mb-4">
                   {COPY.module.reader.practiceNote}
                 </Text>
 
@@ -122,9 +128,9 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
                   return (
                     <View
                       key={lat.id_latihan || lIdx}
-                      className="bg-surface-alt/40 border border-border p-4 rounded-xl mb-4"
+                      className="bg-slate-50 border border-gray-200 p-4 rounded-xl mb-4"
                     >
-                      <Text className="text-text font-semibold text-sm leading-relaxed mb-3">
+                      <Text className="text-gray-800 font-semibold text-sm leading-relaxed mb-3">
                         {lIdx + 1}. {lat.pertanyaan}
                       </Text>
 
@@ -140,16 +146,16 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
                               className={`p-3.5 rounded-xl border flex-row items-center justify-between mb-2 ${
                                 isSelected
                                   ? isCorrect
-                                    ? "bg-success/20 border-success"
-                                    : "bg-danger/20 border-danger"
-                                  : "bg-surface border-border"
+                                    ? "bg-green-50 border-green-500"
+                                    : "bg-rose-50 border-rose-400"
+                                  : "bg-white border-gray-200"
                               }`}
                             >
                               <Text
                                 className={`text-sm ${
                                   isSelected
-                                    ? "text-text font-bold"
-                                    : "text-text-muted font-medium"
+                                    ? "text-gray-900 font-bold"
+                                    : "text-gray-700 font-medium"
                                 }`}
                               >
                                 {opt}
@@ -159,7 +165,7 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
                                   name={isCorrect ? "CheckCircleIcon" : "XMarkIcon"}
                                   variant="solid"
                                   size={18}
-                                  color={isCorrect ? "#34d399" : "#f87171"}
+                                  color={isCorrect ? "#16a34a" : "#dc2626"}
                                 />
                               )}
                             </TouchableOpacity>
@@ -169,10 +175,10 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
 
                       {/* Umpan Balik Instan */}
                       {userAnswer && (
-                        <View className="pt-2 border-t border-border/50">
+                        <View className="pt-2 border-t border-gray-200">
                           <Text
-                            className={`text-xs font-bold mb-2 ${
-                              isCorrect ? "text-success" : "text-danger"
+                            className={`font-mono text-xs font-bold mb-2 ${
+                              isCorrect ? "text-green-700" : "text-rose-600"
                             }`}
                           >
                             {isCorrect
@@ -183,9 +189,9 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
                           {/* Tombol Buka / Tutup Pembahasan */}
                           <TouchableOpacity
                             onPress={() => toggleExplanation(lat.id_latihan)}
-                            className="bg-surface-alt px-3 py-2 rounded-lg flex-row items-center self-start"
+                            className="bg-slate-100 px-3 py-2 rounded-lg flex-row items-center self-start border border-gray-200"
                           >
-                            <Text className="text-primary text-xs font-bold">
+                            <Text className="font-mono text-sky-800 text-xs font-bold">
                               {isShowExp
                                 ? COPY.module.reader.hideExplanation
                                 : COPY.module.reader.showExplanation}
@@ -193,15 +199,15 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
                             <Icon
                               name={isShowExp ? "ChevronUpIcon" : "ChevronDownIcon"}
                               size={14}
-                              color="#38bdf8"
+                              color="#0284c7"
                               className="ml-1"
                             />
                           </TouchableOpacity>
 
                           {/* Kotak Teks Pembahasan */}
                           {isShowExp && (
-                            <View className="bg-surface p-3 rounded-xl border border-border mt-2">
-                              <Text className="text-text/90 text-xs leading-relaxed">
+                            <View className="bg-white p-3 rounded-xl border border-gray-200 mt-2">
+                              <Text className="text-gray-700 text-xs leading-relaxed">
                                 {lat.pembahasan}
                               </Text>
                             </View>
@@ -216,9 +222,9 @@ export const LessonContentView: React.FC<LessonContentViewProps> = ({
 
             {/* Badge Konfirmasi Selesai jika Sudah Ditandai */}
             {isDone && (
-              <View className="bg-success/15 border border-success/40 p-3.5 rounded-2xl flex-row items-center justify-center mb-4">
-                <Icon name="CheckCircleIcon" variant="solid" size={18} color="#22c55e" />
-                <Text className="text-success font-bold text-xs ml-2">
+              <View className="bg-green-50 border border-green-300 p-3.5 rounded-2xl flex-row items-center justify-center mb-4">
+                <Icon name="CheckCircleIcon" variant="solid" size={18} color="#16a34a" />
+                <Text className="font-mono text-green-700 font-bold text-xs ml-2">
                   {COPY.module.reader.subBabDoneBadge}
                 </Text>
               </View>

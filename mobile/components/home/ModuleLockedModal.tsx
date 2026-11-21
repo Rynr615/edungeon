@@ -24,21 +24,21 @@ export const ModuleLockedModal: React.FC<ModuleLockedModalProps> = ({
       visible={visible}
       onRequestClose={onClose}
     >
-      <View className="flex-1 bg-black/60 justify-center items-center px-6">
+      <View className="flex-1 bg-black/50 justify-center items-center px-6">
         <View className="bg-white border border-gray-200 p-6 rounded-3xl w-full max-w-sm shadow-xl items-center">
           {/* Ikon Gembok Dungeon */}
           <View className="w-16 h-16 rounded-full bg-amber-50 border border-amber-200 items-center justify-center mb-4">
-            <Icon name="LockClosedIcon" variant="solid" size={30} color="#d97706" />
+            <Icon name="LockClosedIcon" variant="solid" size={32} color="#d97706" />
           </View>
 
           <Text
             style={{ fontFamily: "DMSans_700Bold" }}
-            className="text-gray-900 text-lg text-center mb-1"
+            className="text-gray-900 text-lg text-center mb-2"
           >
             {COPY.home.lockedModal.title}
           </Text>
 
-          <Text className="font-mono text-amber-800 font-bold text-xs text-center mb-3">
+          <Text className="font-mono text-sky-800 font-bold text-sm text-center mb-3">
             {moduleTitle}
           </Text>
 
@@ -47,9 +47,8 @@ export const ModuleLockedModal: React.FC<ModuleLockedModalProps> = ({
           </Text>
 
           <TouchableOpacity
-            activeOpacity={0.8}
             onPress={onClose}
-            className="w-full bg-[#1b1410] py-3.5 rounded-xl items-center justify-center active:opacity-90"
+            className="w-full bg-[#1b1410] py-3.5 rounded-xl items-center justify-center active:opacity-80"
           >
             <Text className="font-mono text-white font-bold text-xs">
               {COPY.home.lockedModal.actionButton}

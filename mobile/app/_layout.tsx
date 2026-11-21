@@ -49,8 +49,8 @@ function RootLayoutNav() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-background justify-center items-center">
-        <ActivityIndicator size="large" color="#2563eb" />
+      <View className="flex-1 bg-white justify-center items-center">
+        <ActivityIndicator size="large" color="#0284c7" />
       </View>
     );
   }

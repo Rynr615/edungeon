@@ -44,15 +44,15 @@ export default function SubBabReaderScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-background justify-center items-center">
-        <ActivityIndicator size="large" color="#38bdf8" />
+      <View className="flex-1 bg-white justify-center items-center">
+        <ActivityIndicator size="large" color="#0284c7" />
       </View>
     );
   }
 
   if (error || !modul || !currentSubBab) {
     return (
-      <View className="flex-1 bg-background">
+      <View className="flex-1 bg-white">
         <LessonHeader
           title="Reader Materi"
           progressPercent={0}
@@ -98,7 +98,7 @@ export default function SubBabReaderScreen() {
   };
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1 bg-white">
       {/* 1. Header Reader Sub-Bab */}
       <LessonHeader
         title={currentSubBab.judul}
@@ -110,7 +110,7 @@ export default function SubBabReaderScreen() {
 
       {/* 2. Konten Membaca Scrollable */}
       <ScrollView
-        className="flex-1 px-5 pt-3"
+        className="flex-1 px-5 pt-3 bg-white"
         contentContainerStyle={{ maxWidth: 768, width: "100%", alignSelf: "center" }}
         showsVerticalScrollIndicator={false}
       >

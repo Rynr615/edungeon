@@ -44,13 +44,13 @@ export const VideoPlayerCard: React.FC<VideoPlayerCardProps> = ({
 
   return (
     <View
-      className={`bg-surface border border-border rounded-2xl overflow-hidden mb-5 shadow-sm ${className}`}
+      className={`bg-white border border-gray-200 rounded-2xl overflow-hidden mb-5 shadow-xs ${className}`}
     >
       {/* Wadah Video Rasio 16:9 */}
-      <View className="h-44 bg-surface-alt items-center justify-center relative">
-        {/* Latar Belakang Desain Siluet Gelap */}
-        <View className="absolute inset-0 bg-primary/5 items-center justify-center">
-          <View className="w-16 h-16 rounded-full bg-red-600/90 items-center justify-center shadow-lg">
+      <View className="h-44 bg-slate-100 items-center justify-center relative">
+        {/* Latar Belakang Desain Siluet */}
+        <View className="absolute inset-0 bg-sky-50/50 items-center justify-center">
+          <View className="w-16 h-16 rounded-full bg-red-600 items-center justify-center shadow-md">
             <Icon name="PlayIcon" variant="solid" size={28} color="#ffffff" />
           </View>
         </View>
@@ -58,7 +58,7 @@ export const VideoPlayerCard: React.FC<VideoPlayerCardProps> = ({
         {/* Badge Durasi di Pojok Kanan Bawah */}
         <View className="absolute bottom-3 right-3 bg-black/80 px-2 py-1 rounded-md flex-row items-center">
           <Icon name="ClockIcon" size={11} color="#f8fafc" />
-          <Text className="text-white text-[10px] font-bold ml-1">
+          <Text className="text-white text-[10px] font-bold ml-1 font-mono">
             ~{durationMinutes} Menit
           </Text>
         </View>
@@ -68,11 +68,15 @@ export const VideoPlayerCard: React.FC<VideoPlayerCardProps> = ({
       <View className="p-4">
         <View className="flex-row items-center mb-1">
           <Icon name="VideoCameraIcon" size={14} color="#ef4444" />
-          <Text className="text-red-400 font-bold text-xs uppercase tracking-wider ml-1.5">
+          <Text className="font-mono text-red-600 font-bold text-xs uppercase tracking-wider ml-1.5">
             {COPY.module.reader.youtubeTitle}
           </Text>
         </View>
-        <Text className="text-text font-bold text-sm mb-3" numberOfLines={2}>
+        <Text
+          style={{ fontFamily: "DMSans_700Bold" }}
+          className="text-gray-900 font-bold text-sm mb-3"
+          numberOfLines={2}
+        >
           {title}
         </Text>
 
@@ -82,7 +86,7 @@ export const VideoPlayerCard: React.FC<VideoPlayerCardProps> = ({
           className="bg-red-600 py-3 rounded-xl flex-row items-center justify-center active:opacity-90"
         >
           <Icon name="PlayIcon" variant="solid" size={16} color="#ffffff" />
-          <Text className="text-white font-bold text-xs ml-2">
+          <Text className="font-mono text-white font-bold text-xs ml-2">
             {COPY.module.reader.youtubeButton}
           </Text>
         </TouchableOpacity>

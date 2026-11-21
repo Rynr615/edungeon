@@ -81,19 +81,22 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
       visible={visible}
       onRequestClose={onClose}
     >
-      <View className="flex-1 bg-black/75 justify-end">
-        <View className="bg-surface border-t-2 border-border rounded-t-3xl max-h-[85%] p-5 pb-8 shadow-2xl">
+      <View className="flex-1 bg-black/50 justify-end">
+        <View className="bg-white border-t-2 border-gray-200 rounded-t-3xl max-h-[85%] p-5 pb-8 shadow-2xl">
           {/* Header Glosarium */}
           <View className="flex-row items-center justify-between mb-4">
             <View className="flex-row items-center flex-1 mr-3">
-              <View className="w-8 h-8 rounded-xl bg-primary/20 items-center justify-center mr-2.5 border border-primary/30">
-                <Icon name="BookOpenIcon" size={18} color="#38bdf8" />
+              <View className="w-8 h-8 rounded-xl bg-sky-50 items-center justify-center mr-2.5 border border-sky-200">
+                <Icon name="BookOpenIcon" size={18} color="#0284c7" />
               </View>
               <View className="flex-1">
-                <Text className="text-text font-bold text-base">
+                <Text
+                  style={{ fontFamily: "DMSans_700Bold" }}
+                  className="text-gray-900 font-bold text-base"
+                >
                   Glosarium Matematika
                 </Text>
-                <Text className="text-text-muted text-xs">
+                <Text className="font-mono text-gray-500 text-xs">
                   Kamus istilah cepat & konsep penting
                 </Text>
               </View>
@@ -101,21 +104,21 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
 
             <TouchableOpacity
               onPress={onClose}
-              className="w-8 h-8 rounded-full bg-surface-alt items-center justify-center border border-border"
+              className="w-8 h-8 rounded-full bg-slate-100 items-center justify-center border border-gray-200"
             >
-              <Icon name="XMarkIcon" size={18} color="#94a3b8" />
+              <Icon name="XMarkIcon" size={18} color="#64748b" />
             </TouchableOpacity>
           </View>
 
           {/* Kotak Pencarian Istilah */}
-          <View className="bg-surface-alt border border-border rounded-xl px-3 py-2 flex-row items-center mb-4">
-            <Icon name="MagnifyingGlassIcon" size={16} color="#94a3b8" />
+          <View className="bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 flex-row items-center mb-4">
+            <Icon name="MagnifyingGlassIcon" size={16} color="#64748b" />
             <TextInput
               value={search}
               onChangeText={setSearch}
               placeholder="Cari istilah matematika..."
-              placeholderTextColor="#64748b"
-              className="flex-1 text-text text-xs ml-2 py-0"
+              placeholderTextColor="#94a3b8"
+              className="flex-1 text-gray-900 font-mono text-xs ml-2 py-0"
             />
           </View>
 
@@ -126,7 +129,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
           >
             {filteredTerms.length === 0 ? (
               <View className="py-8 items-center">
-                <Text className="text-text-muted text-xs">
+                <Text className="font-mono text-gray-500 text-xs">
                   Istilah "{search}" tidak ditemukan.
                 </Text>
               </View>
@@ -134,17 +137,20 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
               filteredTerms.map((t, idx) => (
                 <View
                   key={idx}
-                  className="bg-surface-alt/50 border border-border p-3.5 rounded-xl mb-2.5"
+                  className="bg-slate-50 border border-gray-200 p-3.5 rounded-xl mb-2.5"
                 >
-                  <Text className="text-primary font-bold text-sm mb-1">
+                  <Text
+                    style={{ fontFamily: "DMSans_700Bold" }}
+                    className="text-sky-900 font-bold text-sm mb-1"
+                  >
                     {t.istilah}
                   </Text>
-                  <Text className="text-text/90 text-xs leading-relaxed mb-2">
+                  <Text className="text-gray-700 text-xs leading-relaxed mb-2">
                     {t.definisi}
                   </Text>
                   {t.contoh && (
-                    <View className="bg-surface p-2 rounded-lg border border-border/60">
-                      <Text className="text-accent-gold font-mono text-[11px]">
+                    <View className="bg-white p-2 rounded-lg border border-gray-200">
+                      <Text className="font-mono text-amber-700 text-[11px]">
                         💡 Contoh: {t.contoh}
                       </Text>
                     </View>

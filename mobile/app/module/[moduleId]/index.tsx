@@ -38,7 +38,7 @@ export default function ModuleOverviewScreen() {
   if (loading) {
     return (
       <View className="flex-1 bg-white justify-center items-center">
-        <ActivityIndicator size="large" color="#1b1410" />
+        <ActivityIndicator size="large" color="#0284c7" />
         <Text className="font-mono text-gray-500 text-xs mt-3">
           Mempersiapkan silabus petualangan...
         </Text>
@@ -84,7 +84,7 @@ export default function ModuleOverviewScreen() {
       />
 
       <ScrollView
-        className="flex-1 px-5 pt-3"
+        className="flex-1 px-5 pt-3 bg-white"
         contentContainerStyle={{ maxWidth: 768, width: "100%", alignSelf: "center" }}
         showsVerticalScrollIndicator={false}
       >
@@ -105,7 +105,7 @@ export default function ModuleOverviewScreen() {
           <View className="flex-row items-center justify-between mb-3">
             <Text
               style={{ fontFamily: "DMSans_700Bold" }}
-              className="text-gray-900 text-lg"
+              className="text-gray-900 font-bold text-lg"
             >
               {COPY.module.overview.syllabusTitle}
             </Text>
@@ -125,7 +125,7 @@ export default function ModuleOverviewScreen() {
                 onPress={() => handleSelectSubBab(sub.id_sub_bab)}
                 className={`p-4 rounded-2xl mb-3 flex-row items-center justify-between border ${
                   isDone
-                    ? "bg-emerald-50/50 border-emerald-200"
+                    ? "bg-white border-green-300 shadow-xs"
                     : "bg-white border-gray-200 shadow-xs"
                 }`}
               >
@@ -134,7 +134,7 @@ export default function ModuleOverviewScreen() {
                   <View className="ml-3 flex-1">
                     <Text
                       style={{ fontFamily: "DMSans_700Bold" }}
-                      className="text-gray-900 text-sm"
+                      className="text-gray-900 font-bold text-sm"
                       numberOfLines={1}
                     >
                       {sub.judul}
@@ -157,9 +157,10 @@ export default function ModuleOverviewScreen() {
       {/* Bar Bawah Menempel (Sticky CTA) */}
       <View className="bg-white border-t border-gray-200 p-4">
         <TouchableOpacity
-          activeOpacity={0.8}
           onPress={handleStartOrResume}
-          className="bg-[#1b1410] py-4 rounded-2xl items-center justify-center flex-row shadow-xs active:opacity-90"
+          className={`py-4 rounded-2xl items-center justify-center flex-row shadow-xs active:opacity-80 ${
+            isCompleted ? "bg-[#1b1410]" : "bg-[#1b1410]"
+          }`}
         >
           <Text className="font-mono text-white font-bold text-sm mr-2">
             {isCompleted
@@ -184,12 +185,12 @@ export default function ModuleOverviewScreen() {
         animationType="slide"
         onRequestClose={() => setFormulaModalVisible(false)}
       >
-        <View className="flex-1 bg-black/60 justify-end">
-          <View className="bg-white border-t border-gray-200 rounded-t-3xl p-5 max-h-[75%] shadow-xl">
+        <View className="flex-1 bg-black/50 justify-end">
+          <View className="bg-white border-t-2 border-gray-200 rounded-t-3xl p-5 max-h-[75%]">
             <View className="flex-row items-center justify-between mb-4">
               <Text
                 style={{ fontFamily: "DMSans_700Bold" }}
-                className="text-gray-900 text-base"
+                className="text-gray-900 font-bold text-base"
               >
                 📌 Kartu Rumus Kunci Bab
               </Text>
@@ -205,9 +206,9 @@ export default function ModuleOverviewScreen() {
               {(modul.ringkasan_rumus || []).map((rumus, rIdx) => (
                 <View
                   key={rIdx}
-                  className="bg-amber-50 border border-amber-200 p-3.5 rounded-xl mb-2.5"
+                  className="bg-[#dde3ea] border border-gray-300 p-3.5 rounded-xl mb-2.5"
                 >
-                  <Text className="text-amber-900 font-mono font-bold text-sm">
+                  <Text className="text-gray-900 font-mono font-bold text-sm">
                     {rumus}
                   </Text>
                 </View>

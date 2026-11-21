@@ -40,12 +40,12 @@ export default function HomeScreen() {
         <ScreenSkeleton />
       ) : error ? (
         <ScrollView
-          className="flex-1"
+          className="flex-1 bg-white"
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
               onRefresh={refreshModules}
-              tintColor="#1b1410"
+              tintColor="#0284c7"
             />
           }
         >
@@ -53,19 +53,14 @@ export default function HomeScreen() {
         </ScrollView>
       ) : (
         <ScrollView
-          className="flex-1 px-5 pt-3"
-          contentContainerStyle={{
-            maxWidth: 768,
-            width: "100%",
-            alignSelf: "center",
-            paddingBottom: 36,
-          }}
+          className="flex-1 px-5 pt-3 bg-white"
+          contentContainerStyle={{ maxWidth: 768, width: "100%", alignSelf: "center" }}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
               onRefresh={refreshModules}
-              tintColor="#1b1410"
+              tintColor="#0284c7"
             />
           }
         >
@@ -76,7 +71,7 @@ export default function HomeScreen() {
           />
 
           {totalModules > 0 && (
-            <Text className="font-mono text-gray-500 text-xs mb-3 px-1 font-medium">
+            <Text className="font-mono text-gray-500 text-xs mb-3">
               {completedCount} dari {totalModules} modul selesai
             </Text>
           )}

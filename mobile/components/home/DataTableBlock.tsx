@@ -17,10 +17,15 @@ export const DataTableBlock: React.FC<DataTableBlockProps> = ({
 }) => {
   return (
     <View
-      className={`bg-surface border border-border rounded-2xl p-4 mb-4 shadow-sm ${className}`}
+      className={`bg-white border border-gray-200 rounded-2xl p-4 mb-4 shadow-xs ${className}`}
     >
       {title && (
-        <Text className="text-text font-bold text-sm mb-3">{title}</Text>
+        <Text
+          style={{ fontFamily: "DMSans_700Bold" }}
+          className="text-gray-900 font-bold text-sm mb-3"
+        >
+          {title}
+        </Text>
       )}
 
       {/* Kontainer Tabel dengan Scroll Horizontal Mandiri */}
@@ -29,12 +34,12 @@ export const DataTableBlock: React.FC<DataTableBlockProps> = ({
         showsHorizontalScrollIndicator={false}
         nestedScrollEnabled={true}
       >
-        <View className="rounded-xl overflow-hidden border border-border">
+        <View className="rounded-xl overflow-hidden border border-gray-200">
           {/* Header Baris */}
-          <View className="flex-row bg-surface-alt py-2.5 px-3 border-b border-border">
+          <View className="flex-row bg-slate-100 py-2.5 px-3 border-b border-gray-200">
             {headers.map((header, idx) => (
               <View key={idx} className="min-w-[100px] px-2">
-                <Text className="text-primary font-bold text-xs">
+                <Text className="font-mono text-sky-800 font-bold text-xs">
                   {header}
                 </Text>
               </View>
@@ -45,13 +50,13 @@ export const DataTableBlock: React.FC<DataTableBlockProps> = ({
           {rows.map((row, rIdx) => (
             <View
               key={rIdx}
-              className={`flex-row py-2.5 px-3 border-b border-border/50 ${
-                rIdx % 2 === 1 ? "bg-surface-alt/30" : "bg-surface"
+              className={`flex-row py-2.5 px-3 border-b border-gray-200/60 ${
+                rIdx % 2 === 1 ? "bg-slate-50" : "bg-white"
               }`}
             >
               {row.map((cell, cIdx) => (
                 <View key={cIdx} className="min-w-[100px] px-2">
-                  <Text className="text-text/90 text-xs font-mono">{cell}</Text>
+                  <Text className="text-gray-800 text-xs font-mono">{cell}</Text>
                 </View>
               ))}
             </View>

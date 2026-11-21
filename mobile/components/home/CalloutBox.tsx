@@ -21,30 +21,30 @@ export const CalloutBox: React.FC<CalloutBoxProps> = ({
   const configs = {
     tip: {
       defaultTitle: "Tips Cerdas Petualang",
-      borderColor: "border-l-callout-tip",
-      bgClass: "bg-callout-tip/10",
-      borderBoxClass: "border-callout-tip/25",
-      textColor: "text-primary",
+      borderColor: "border-l-sky-500",
+      bgClass: "bg-sky-50",
+      borderBoxClass: "border-sky-200",
+      textColor: "text-sky-800",
       iconName: "LightBulbIcon" as const,
-      iconColor: "#38bdf8",
+      iconColor: "#0284c7",
     },
     warning: {
       defaultTitle: "Hati-Hati! Kesalahan Umum",
-      borderColor: "border-l-callout-warn",
-      bgClass: "bg-callout-warn/10",
-      borderBoxClass: "border-callout-warn/25",
-      textColor: "text-warning",
+      borderColor: "border-l-amber-500",
+      bgClass: "bg-amber-50",
+      borderBoxClass: "border-amber-200",
+      textColor: "text-amber-800",
       iconName: "ExclamationTriangleIcon" as const,
-      iconColor: "#f59e0b",
+      iconColor: "#d97706",
     },
     info: {
       defaultTitle: "Konsep Kunci Penting",
-      borderColor: "border-l-callout-info",
-      bgClass: "bg-callout-info/10",
-      borderBoxClass: "border-callout-info/25",
-      textColor: "text-indigo-400",
+      borderColor: "border-l-indigo-500",
+      bgClass: "bg-indigo-50",
+      borderBoxClass: "border-indigo-200",
+      textColor: "text-indigo-800",
       iconName: "InformationCircleIcon" as const,
-      iconColor: "#818cf8",
+      iconColor: "#6366f1",
     },
   };
 
@@ -61,11 +61,11 @@ export const CalloutBox: React.FC<CalloutBoxProps> = ({
           size={16}
           color={config.iconColor}
         />
-        <Text className={`font-bold text-xs uppercase tracking-wider ml-2 ${config.textColor}`}>
+        <Text className={`font-mono font-bold text-xs uppercase tracking-wider ml-2 ${config.textColor}`}>
           {title || config.defaultTitle}
         </Text>
       </View>
-      <Text className="text-text/90 text-xs leading-relaxed pl-6">
+      <Text className="text-gray-700 text-xs leading-relaxed pl-6">
         {content}
       </Text>
     </View>

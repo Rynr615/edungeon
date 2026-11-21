@@ -20,11 +20,11 @@ export const Button: React.FC<ButtonProps> = ({
   className = "",
 }) => {
   const variantStyles = {
-    primary: "bg-primary text-text",
-    secondary: "bg-secondary text-text",
-    success: "bg-success text-text",
-    danger: "bg-danger text-text",
-    warning: "bg-warning text-background",
+    primary: "bg-[#1b1410]",
+    secondary: "bg-slate-100 border border-gray-200",
+    success: "bg-green-600",
+    danger: "bg-red-600",
+    warning: "bg-amber-600",
   };
 
   return (
@@ -38,7 +38,13 @@ export const Button: React.FC<ButtonProps> = ({
       {loading ? (
         <ActivityIndicator color="#ffffff" />
       ) : (
-        <Text className="font-bold text-base text-text">{title}</Text>
+        <Text
+          className={`font-mono font-bold text-sm ${
+            variant === "secondary" ? "text-gray-800" : "text-white"
+          }`}
+        >
+          {title}
+        </Text>
       )}
     </TouchableOpacity>
   );

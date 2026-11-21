@@ -28,10 +28,10 @@ export const ModuleOverviewHeader: React.FC<ModuleOverviewHeaderProps> = ({
   return (
     <View className="mb-6">
       {/* Kartu Header Utama */}
-      <View className="bg-[#dde3ea] border border-gray-300/60 p-5 rounded-3xl mb-4 shadow-xs">
+      <View className="bg-[#dde3ea] border border-gray-200/80 p-5 rounded-2xl mb-4 shadow-xs">
         <View className="flex-row items-center justify-between mb-2">
-          <View className="bg-amber-100 px-2.5 py-1 rounded-lg border border-amber-300">
-            <Text className="font-mono text-amber-900 font-bold text-xs uppercase tracking-wider">
+          <View className="bg-sky-100 px-2.5 py-1 rounded-lg border border-sky-200">
+            <Text className="font-mono text-sky-800 font-bold text-xs uppercase tracking-wider">
               {subject} • Kelas X
             </Text>
           </View>
@@ -50,19 +50,19 @@ export const ModuleOverviewHeader: React.FC<ModuleOverviewHeaderProps> = ({
           {moduleTitle}
         </Text>
 
-        <View className="pt-3 border-t border-gray-300/70">
+        <View className="pt-3 border-t border-gray-300/60">
           <View className="flex-row items-center justify-between mb-1.5">
             <Text className="font-mono text-gray-600 text-xs">
               Status Penyelesaian Materi
             </Text>
-            <Text className="font-mono text-amber-800 font-bold text-xs">
+            <Text className="font-mono text-amber-700 font-bold text-xs">
               {progressPercent}% Selesai
             </Text>
           </View>
           <ModuleProgressBar
             progress={progressPercent}
             showPercentText={false}
-            colorClass="bg-amber-500"
+            colorClass="bg-amber-600"
             height={7}
           />
         </View>
@@ -72,17 +72,17 @@ export const ModuleOverviewHeader: React.FC<ModuleOverviewHeaderProps> = ({
       {objectives && objectives.length > 0 && (
         <View className="bg-white border border-gray-200 p-4 rounded-2xl mb-4 shadow-xs">
           <View className="flex-row items-center mb-2">
-            <Icon name="AcademicCapIcon" size={18} color="#ca8a04" />
+            <Icon name="AcademicCapIcon" size={18} color="#0284c7" />
             <Text
               style={{ fontFamily: "DMSans_700Bold" }}
-              className="text-gray-900 text-sm ml-2"
+              className="text-gray-900 text-sm font-bold ml-2"
             >
               Tujuan Petualangan Belajar
             </Text>
           </View>
           {objectives.map((obj, i) => (
             <View key={i} className="flex-row items-start mt-1.5">
-              <Text className="font-mono text-amber-600 font-bold text-xs mr-2">•</Text>
+              <Text className="text-sky-600 font-bold text-xs mr-2">•</Text>
               <Text className="font-mono text-gray-600 text-xs flex-1 leading-relaxed">
                 {obj}
               </Text>
@@ -94,16 +94,18 @@ export const ModuleOverviewHeader: React.FC<ModuleOverviewHeaderProps> = ({
       {/* Tombol Cepat Kartu Rumus */}
       {ringkasanRumusCount > 0 && onOpenFormulaModal && (
         <TouchableOpacity
-          activeOpacity={0.8}
           onPress={onOpenFormulaModal}
-          className="bg-white border border-amber-300/80 p-3.5 rounded-2xl flex-row items-center justify-between mb-4 shadow-xs active:opacity-90"
+          className="bg-white border border-gray-200 p-3.5 rounded-2xl flex-row items-center justify-between mb-4 shadow-xs active:opacity-80"
         >
           <View className="flex-row items-center flex-1 mr-3">
-            <View className="w-8 h-8 rounded-xl bg-amber-50 items-center justify-center mr-3 border border-amber-200">
-              <Icon name="DocumentTextIcon" size={16} color="#ca8a04" />
+            <View className="w-8 h-8 rounded-xl bg-sky-50 items-center justify-center mr-3 border border-sky-100">
+              <Icon name="DocumentTextIcon" size={16} color="#0284c7" />
             </View>
             <View className="flex-1">
-              <Text className="font-mono text-gray-900 font-bold text-xs">
+              <Text
+                style={{ fontFamily: "DMSans_700Bold" }}
+                className="text-gray-900 text-xs font-bold"
+              >
                 Kartu Rumus Kunci (Cheat Sheet)
               </Text>
               <Text className="font-mono text-gray-500 text-xs">
@@ -111,7 +113,7 @@ export const ModuleOverviewHeader: React.FC<ModuleOverviewHeaderProps> = ({
               </Text>
             </View>
           </View>
-          <Icon name="ArrowRightIcon" size={16} color="#1b1410" />
+          <Icon name="ArrowRightIcon" size={16} color="#64748b" />
         </TouchableOpacity>
       )}
     </View>

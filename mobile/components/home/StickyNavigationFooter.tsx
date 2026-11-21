@@ -23,7 +23,7 @@ export const StickyNavigationFooter: React.FC<StickyNavigationFooterProps> = ({
   loading = false,
 }) => {
   return (
-    <SafeAreaView edges={["bottom"]} className="bg-surface border-t border-border">
+    <SafeAreaView edges={["bottom"]} className="bg-white border-t border-gray-200">
       <View className="flex-row items-center justify-between px-4 py-3 max-w-3xl w-full mx-auto">
         {/* Tombol Sub-Bab Sebelumnya */}
         {hasPrev ? (
@@ -32,10 +32,10 @@ export const StickyNavigationFooter: React.FC<StickyNavigationFooterProps> = ({
             accessibilityLabel="Kembali ke sub-bab sebelumnya"
             onPress={onPrev}
             disabled={loading}
-            className="flex-row items-center bg-surface-alt px-4 py-3.5 rounded-xl border border-border mr-2 min-h-[48px] active:opacity-75"
+            className="flex-row items-center bg-slate-100 px-4 py-3.5 rounded-xl border border-gray-200 mr-2 min-h-[48px] active:opacity-75"
           >
-            <Icon name="ArrowLeftIcon" size={16} color="#94a3b8" />
-            <Text className="text-text-muted font-bold text-xs ml-1.5">
+            <Icon name="ArrowLeftIcon" size={16} color="#64748b" />
+            <Text className="font-mono text-gray-700 font-bold text-xs ml-1.5">
               {COPY.module.reader.prevSubBab}
             </Text>
           </TouchableOpacity>
@@ -49,25 +49,25 @@ export const StickyNavigationFooter: React.FC<StickyNavigationFooterProps> = ({
           accessibilityLabel={!hasNext ? "Tuntaskan seluruh materi bab ini" : isCompleted ? "Lanjut ke sub-bab berikutnya" : "Tandai sub-bab selesai dan lanjutkan"}
           onPress={onNextOrComplete}
           disabled={loading}
-          className={`flex-1 flex-row items-center justify-center py-3.5 px-4 rounded-xl ml-2 shadow-sm min-h-[48px] active:opacity-80 ${
+          className={`flex-1 flex-row items-center justify-center py-3.5 px-4 rounded-xl ml-2 shadow-xs min-h-[48px] active:opacity-80 ${
             !hasNext
-              ? "bg-accent-gold"
+              ? "bg-[#1b1410]"
               : isCompleted
-              ? "bg-surface-alt border border-primary/50"
-              : "bg-primary"
+              ? "bg-[#dde3ea] border border-sky-400"
+              : "bg-[#1b1410]"
           }`}
         >
           {loading ? (
-            <ActivityIndicator size="small" color="#0b1120" />
+            <ActivityIndicator size="small" color="#ffffff" />
           ) : (
             <>
               <Text
-                className={`font-bold text-xs mr-1.5 ${
+                className={`font-mono font-bold text-xs mr-1.5 ${
                   !hasNext
-                    ? "text-background"
+                    ? "text-white"
                     : isCompleted
-                    ? "text-primary"
-                    : "text-background"
+                    ? "text-sky-900"
+                    : "text-white"
                 }`}
               >
                 {!hasNext
@@ -80,13 +80,7 @@ export const StickyNavigationFooter: React.FC<StickyNavigationFooterProps> = ({
                 name={!hasNext ? "SparklesIcon" : "ArrowRightIcon"}
                 variant={!hasNext ? "solid" : "outline"}
                 size={16}
-                color={
-                  !hasNext
-                    ? "#0b1120"
-                    : isCompleted
-                    ? "#38bdf8"
-                    : "#0b1120"
-                }
+                color={isCompleted ? "#0284c7" : "#ffffff"}
               />
             </>
           )}

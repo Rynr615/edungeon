@@ -16,18 +16,21 @@ export const CurriculumSummaryCard: React.FC<CurriculumSummaryCardProps> = ({
   progressPercentage,
 }) => {
   return (
-    <View className="bg-surface border border-border p-4 rounded-2xl mb-5 shadow-sm">
+    <View className="bg-white border border-gray-200 p-4 rounded-2xl mb-5 shadow-xs">
       <View className="flex-row items-center justify-between mb-2">
-        <Text className="text-text font-bold text-sm">
+        <Text
+          style={{ fontFamily: "DMSans_700Bold" }}
+          className="text-gray-900 font-bold text-sm"
+        >
           {COPY.home.summaryTitle}
         </Text>
-        <Text className="text-accent-gold font-bold text-xs">
+        <Text className="font-mono text-amber-700 font-bold text-xs">
           {COPY.home.summaryCount(completedCount, totalModules)}
         </Text>
       </View>
       <ModuleProgressBar
         progress={progressPercentage}
-        colorClass="bg-accent-gold"
+        colorClass="bg-amber-600"
         height={8}
       />
     </View>

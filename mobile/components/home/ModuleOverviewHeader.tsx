@@ -1,8 +1,10 @@
 // mobile/components/home/ModuleOverviewHeader.tsx
 import React from "react";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity, Platform } from "react-native";
 import { Icon } from "../ui/Icon";
 import { ModuleProgressBar } from "./ModuleProgressBar";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 interface ModuleOverviewHeaderProps {
   moduleTitle: string;
@@ -18,7 +20,6 @@ interface ModuleOverviewHeaderProps {
 export const ModuleOverviewHeader: React.FC<ModuleOverviewHeaderProps> = ({
   moduleTitle,
   subject,
-  subBabCount,
   estimatedMinutes = 35,
   progressPercent,
   objectives,
@@ -26,64 +27,135 @@ export const ModuleOverviewHeader: React.FC<ModuleOverviewHeaderProps> = ({
   onOpenFormulaModal,
 }) => {
   return (
-    <View className="mb-6">
+    <View style={{ marginBottom: 20 }}>
       {/* Kartu Header Utama */}
-      <View className="bg-[#dde3ea] border border-gray-200/80 p-5 rounded-2xl mb-4 shadow-xs">
-        <View className="flex-row items-center justify-between mb-2">
-          <View className="bg-sky-100 px-2.5 py-1 rounded-lg border border-sky-200">
-            <Text className="font-mono text-sky-800 font-bold text-xs uppercase tracking-wider">
-              {subject} • Kelas X
+      <View
+        style={{
+          backgroundColor: "#1E150D",
+          borderWidth: 1,
+          borderColor: "#B68E4C",
+          borderRadius: 12,
+          padding: 18,
+          marginBottom: 14,
+        }}
+      >
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginBottom: 10,
+          }}
+        >
+          <View
+            style={{
+              backgroundColor: "#251A10",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              paddingHorizontal: 10,
+              paddingVertical: 4,
+              borderRadius: 6,
+            }}
+          >
+            <Text
+              style={{
+                color: "#C89E55",
+                fontSize: 10,
+                fontWeight: "700",
+                letterSpacing: 1.5,
+                textTransform: "uppercase",
+              }}
+            >
+              {subject} • KELAS X
             </Text>
           </View>
-          <View className="flex-row items-center">
-            <Icon name="ClockIcon" size={13} color="#64748b" />
-            <Text className="font-mono text-gray-600 text-xs font-semibold ml-1">
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <Icon name="ClockIcon" size={13} color="#A89578" />
+            <Text style={{ color: "#A89578", fontSize: 11.5, fontWeight: "600", marginLeft: 4 }}>
               ~{estimatedMinutes} Menit
             </Text>
           </View>
         </View>
 
         <Text
-          style={{ fontFamily: "DMSans_700Bold" }}
-          className="text-gray-900 text-2xl mb-3"
+          style={{
+            fontFamily: SERIF_FONT,
+            color: "#F5EDE0",
+            fontSize: 23,
+            letterSpacing: 0.8,
+            marginBottom: 14,
+          }}
         >
           {moduleTitle}
         </Text>
 
-        <View className="pt-3 border-t border-gray-300/60">
-          <View className="flex-row items-center justify-between mb-1.5">
-            <Text className="font-mono text-gray-600 text-xs">
+        <View style={{ paddingTop: 12, borderTopWidth: 1, borderTopColor: "#332518" }}>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: 8,
+            }}
+          >
+            <Text style={{ color: "#A89578", fontSize: 11.5 }}>
               Status Penyelesaian Materi
             </Text>
-            <Text className="font-mono text-amber-700 font-bold text-xs">
+            <Text style={{ color: "#DFB463", fontSize: 12, fontWeight: "700" }}>
               {progressPercent}% Selesai
             </Text>
           </View>
-          <ModuleProgressBar
-            progress={progressPercent}
-            showPercentText={false}
-            colorClass="bg-amber-600"
-            height={7}
-          />
+          <View
+            style={{
+              height: 8,
+              borderRadius: 4,
+              backgroundColor: "#2C1F14",
+              overflow: "hidden",
+            }}
+          >
+            <View
+              style={{
+                height: "100%",
+                borderRadius: 4,
+                backgroundColor: "#DFB463",
+                width: `${Math.max(4, Math.min(100, progressPercent))}%`,
+              }}
+            />
+          </View>
         </View>
       </View>
 
       {/* Tujuan Pembelajaran */}
       {objectives && objectives.length > 0 && (
-        <View className="bg-white border border-gray-200 p-4 rounded-2xl mb-4 shadow-xs">
-          <View className="flex-row items-center mb-2">
-            <Icon name="AcademicCapIcon" size={18} color="#0284c7" />
+        <View
+          style={{
+            backgroundColor: "#1E150D",
+            borderWidth: 1,
+            borderColor: "#3D2E1E",
+            borderRadius: 12,
+            padding: 16,
+            marginBottom: 14,
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 8 }}>
+            <Icon name="AcademicCapIcon" size={18} color="#DFB463" />
             <Text
-              style={{ fontFamily: "DMSans_700Bold" }}
-              className="text-gray-900 text-sm font-bold ml-2"
+              style={{
+                fontFamily: SERIF_FONT,
+                color: "#F5EDE0",
+                fontSize: 14.5,
+                marginLeft: 8,
+              }}
             >
               Tujuan Petualangan Belajar
             </Text>
           </View>
           {objectives.map((obj, i) => (
-            <View key={i} className="flex-row items-start mt-1.5">
-              <Text className="text-sky-600 font-bold text-xs mr-2">•</Text>
-              <Text className="font-mono text-gray-600 text-xs flex-1 leading-relaxed">
+            <View key={i} style={{ flexDirection: "row", alignItems: "flex-start", marginTop: 6 }}>
+              <Text style={{ color: "#DFB463", fontWeight: "700", fontSize: 13, marginRight: 8 }}>
+                •
+              </Text>
+              <Text style={{ color: "#C8B9A6", fontSize: 12.5, flex: 1, lineHeight: 19 }}>
                 {obj}
               </Text>
             </View>
@@ -95,25 +167,50 @@ export const ModuleOverviewHeader: React.FC<ModuleOverviewHeaderProps> = ({
       {ringkasanRumusCount > 0 && onOpenFormulaModal && (
         <TouchableOpacity
           onPress={onOpenFormulaModal}
-          className="bg-white border border-gray-200 p-3.5 rounded-2xl flex-row items-center justify-between mb-4 shadow-xs active:opacity-80"
+          activeOpacity={0.85}
+          style={{
+            backgroundColor: "#1E150D",
+            borderWidth: 1,
+            borderColor: "#5E482C",
+            borderRadius: 12,
+            padding: 14,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
         >
-          <View className="flex-row items-center flex-1 mr-3">
-            <View className="w-8 h-8 rounded-xl bg-sky-50 items-center justify-center mr-3 border border-sky-100">
-              <Icon name="DocumentTextIcon" size={16} color="#0284c7" />
+          <View style={{ flexDirection: "row", alignItems: "center", flex: 1, marginRight: 12 }}>
+            <View
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 8,
+                backgroundColor: "#251A10",
+                borderWidth: 1,
+                borderColor: "#5E482C",
+                alignItems: "center",
+                justifyContent: "center",
+                marginRight: 12,
+              }}
+            >
+              <Icon name="DocumentTextIcon" size={18} color="#DFB463" />
             </View>
-            <View className="flex-1">
+            <View style={{ flex: 1 }}>
               <Text
-                style={{ fontFamily: "DMSans_700Bold" }}
-                className="text-gray-900 text-xs font-bold"
+                style={{
+                  fontFamily: SERIF_FONT,
+                  color: "#F5EDE0",
+                  fontSize: 13.5,
+                }}
               >
                 Kartu Rumus Kunci (Cheat Sheet)
               </Text>
-              <Text className="font-mono text-gray-500 text-xs">
+              <Text style={{ color: "#A89578", fontSize: 11.5, marginTop: 2 }}>
                 Tersedia {ringkasanRumusCount} formula penting bab ini
               </Text>
             </View>
           </View>
-          <Icon name="ArrowRightIcon" size={16} color="#64748b" />
+          <Icon name="ArrowRightIcon" size={16} color="#C89E55" />
         </TouchableOpacity>
       )}
     </View>

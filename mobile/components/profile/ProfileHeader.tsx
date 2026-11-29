@@ -1,8 +1,10 @@
 // mobile/components/profile/ProfileHeader.tsx
 import React from "react";
-import { View, Text, TouchableOpacity, Image } from "react-native";
+import { View, Text, TouchableOpacity, Image, Platform } from "react-native";
+import Svg, { Path, Circle } from "react-native-svg";
 import { UserProfile } from "../../types/profile";
-import { Icon } from "../ui/Icon";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 interface ProfileHeaderProps {
   profile: UserProfile | null;
@@ -12,13 +14,9 @@ interface ProfileHeaderProps {
 
 export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   profile,
-  onPressSettings,
   onPressEdit,
 }) => {
   const level = profile?.level ?? 1;
-  const expInLevel = profile?.exp_in_level ?? (profile?.total_exp ? profile.total_exp % 100 : 0);
-  const nextLevelExp = profile?.next_level_exp || 100;
-  const expPercentage = Math.min(Math.round((expInLevel / nextLevelExp) * 100), 100);
 
   const hasCustomPhoto =
     profile?.avatar &&
@@ -27,80 +25,145 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({
       profile.avatar.startsWith("file:"));
 
   return (
-    <View className="bg-[#dde3ea] rounded-2xl p-4 mb-5">
-      {/* Top Row: Avatar, Name & Level, Settings Gear */}
-      <View className="flex-row items-center justify-between mb-4">
-        {/* Left: Avatar & Identity */}
-        <View className="flex-row items-center flex-1">
-          {/* Avatar Circle */}
-          <TouchableOpacity
-            onPress={onPressEdit}
-            activeOpacity={0.8}
-            className="w-16 h-16 rounded-full bg-white items-center justify-center mr-4 overflow-hidden border border-gray-300 shadow-xs"
-          >
-            {hasCustomPhoto ? (
-              <Image
-                source={{ uri: profile!.avatar }}
-                className="w-full h-full rounded-full"
-                resizeMode="cover"
-              />
-            ) : (
-              <Image
-                source={require("../../assets/challenge/arena/knight.png")}
-                style={{ width: 42, height: 42 }}
-                resizeMode="contain"
-              />
-            )}
-          </TouchableOpacity>
-
-          {/* Name, Class & Level */}
-          <View className="flex-1">
-            <Text className="font-mono text-gray-900 font-bold text-base" numberOfLines={1}>
-              {profile?.nama || "Pahlawan Edungeon"}
-            </Text>
-            <Text className="font-mono text-gray-600 text-xs mt-0.5">
-              {profile?.kelas || "Siswa Edungeon"} • @{profile?.username || "petualang"}
-            </Text>
-            <View className="flex-row items-center mt-1.5">
-              <Icon name="StarIcon" variant="solid" size={14} color="#eab308" />
-              <Text className="font-mono text-gray-900 font-bold text-xs ml-1">
-                Level {level}
-              </Text>
-            </View>
-          </View>
-        </View>
-
-        {/* Right: Settings Gear Button */}
-        {onPressSettings && (
-          <TouchableOpacity
-            onPress={onPressSettings}
-            activeOpacity={0.7}
-            className="w-10 h-10 rounded-full border border-gray-300 bg-white items-center justify-center shadow-xs ml-2"
-            accessibilityLabel="Pengaturan"
-          >
-            <Icon name="Cog6ToothIcon" variant="solid" size={20} color="#111827" />
-          </TouchableOpacity>
-        )}
-      </View>
-
-      {/* EXP Percentage & Progress Bar */}
-      <View className="w-full">
-        <View className="flex-row items-center justify-between mb-1 px-0.5">
-          <Text className="font-mono font-semibold text-slate-700 text-xs">
-            Progres Level {level}
-          </Text>
-          <Text className="font-mono font-bold text-slate-800 text-xs">
-            {expInLevel} / {nextLevelExp} EXP ({expPercentage}%)
-          </Text>
-        </View>
-        <View className="h-3 w-full bg-white/80 rounded-full overflow-hidden border border-gray-300/40">
-          <View
-            className="h-full bg-slate-900 rounded-full"
-            style={{ width: `${expPercentage}%` }}
+    <View
+      style={{
+        backgroundColor: "#1E150D",
+        borderWidth: 1.2,
+        borderColor: "#B68E4C",
+        borderRadius: 14,
+        padding: 20,
+        marginBottom: 24,
+        alignItems: "center",
+      }}
+    >
+      {/* Avatar Crest Box */}
+      <TouchableOpacity
+        onPress={onPressEdit}
+        activeOpacity={0.8}
+        accessibilityLabel="Ubah Foto Profil"
+        style={{
+          width: 64,
+          height: 64,
+          borderRadius: 12,
+          backgroundColor: "#2A1E13",
+          borderWidth: 1,
+          borderColor: "#5E482C",
+          alignItems: "center",
+          justifyContent: "center",
+          overflow: "hidden",
+        }}
+      >
+        {hasCustomPhoto ? (
+          <Image
+            source={{ uri: profile!.avatar }}
+            style={{ width: "100%", height: "100%" }}
+            resizeMode="cover"
           />
-        </View>
+        ) : (
+          <Svg width={30} height={30} viewBox="0 0 24 24" fill="none">
+            <Path
+              d="M12 2.5L4.5 5.5V11.5C4.5 16.5 7.7 20.6 12 21.8C16.3 20.6 19.5 16.5 19.5 11.5V5.5L12 2.5Z"
+              stroke="#C89E55"
+              strokeWidth={1.5}
+              strokeLinejoin="round"
+            />
+            <Circle cx="12" cy="10" r="2.3" stroke="#C89E55" strokeWidth={1.4} />
+            <Path
+              d="M8.5 16C9.2 14.3 10.5 13.5 12 13.5C13.5 13.5 14.8 14.3 15.5 16"
+              stroke="#C89E55"
+              strokeWidth={1.4}
+              strokeLinecap="round"
+            />
+          </Svg>
+        )}
+      </TouchableOpacity>
+
+      {/* Nama Petualang */}
+      <Text
+        numberOfLines={1}
+        style={{
+          fontFamily: SERIF_FONT,
+          color: "#F5EDE0",
+          fontSize: 21,
+          letterSpacing: 1.5,
+          marginTop: 14,
+          textAlign: "center",
+        }}
+      >
+        {(profile?.nama || "Pahlawan Edungeon").toUpperCase()}
+      </Text>
+
+      {/* Kelas & Username */}
+      <Text
+        numberOfLines={1}
+        style={{
+          color: "#A89578",
+          fontSize: 11,
+          letterSpacing: 1.8,
+          marginTop: 4,
+          textAlign: "center",
+        }}
+      >
+        {(profile?.kelas || "KELAS X").toUpperCase()} · @{(profile?.username || "petualang").toUpperCase()}
+      </Text>
+
+      {/* Badge Level Crimson */}
+      <View
+        style={{
+          backgroundColor: "#521B20",
+          borderWidth: 1,
+          borderColor: "#B68943",
+          borderRadius: 6,
+          paddingHorizontal: 14,
+          paddingVertical: 5,
+          marginTop: 12,
+        }}
+      >
+        <Text
+          style={{
+            color: "#F3D38D",
+            fontSize: 11.5,
+            fontWeight: "700",
+            letterSpacing: 1.2,
+          }}
+        >
+          LVL {level}
+        </Text>
       </View>
+
+      {/* Ornamental Divider */}
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          width: "100%",
+          marginVertical: 16,
+        }}
+      >
+        <View style={{ flex: 1, height: 1, backgroundColor: "#3D2F20" }} />
+        <View
+          style={{
+            width: 6,
+            height: 6,
+            backgroundColor: "#C89E55",
+            transform: [{ rotate: "45deg" }],
+            marginHorizontal: 12,
+          }}
+        />
+        <View style={{ flex: 1, height: 1, backgroundColor: "#3D2F20" }} />
+      </View>
+
+      {/* Flavor Quote */}
+      <Text
+        style={{
+          fontFamily: SERIF_FONT,
+          color: "#B5A895",
+          fontSize: 13.5,
+          textAlign: "center",
+        }}
+      >
+        “Setiap jawaban membuka jalan.”
+      </Text>
     </View>
   );
 };
-

@@ -1,9 +1,11 @@
 // mobile/components/home/StepExampleCard.tsx
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity, Platform } from "react-native";
 import { ContohSoal } from "../../types/module";
 import { Icon } from "../ui/Icon";
 import { FontSizeLevel } from "./FontSizeAdjuster";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 interface StepExampleCardProps {
   example: ContohSoal;
@@ -23,39 +25,68 @@ export const StepExampleCard: React.FC<StepExampleCardProps> = ({
       ? { fontSize: 18, lineHeight: 28 }
       : fontSizeLevel === "medium"
       ? { fontSize: 16, lineHeight: 25 }
-      : { fontSize: 14, lineHeight: 22 };
+      : { fontSize: 14.5, lineHeight: 22 };
 
   const langkahStyle =
     fontSizeLevel === "large"
       ? { fontSize: 16, lineHeight: 25 }
       : fontSizeLevel === "medium"
       ? { fontSize: 15, lineHeight: 23 }
-      : { fontSize: 13, lineHeight: 20 };
+      : { fontSize: 13.5, lineHeight: 20 };
 
   const hasilStyle =
     fontSizeLevel === "large"
       ? { fontSize: 18 }
       : fontSizeLevel === "medium"
       ? { fontSize: 16 }
-      : { fontSize: 14 };
+      : { fontSize: 14.5 };
 
   return (
-    <View className="bg-white border border-gray-200 rounded-2xl p-4 mb-4 shadow-xs">
+    <View
+      style={{
+        backgroundColor: "#1E150D",
+        borderWidth: 1,
+        borderColor: "#3D2E1E",
+        borderRadius: 12,
+        padding: 16,
+        marginBottom: 16,
+      }}
+    >
       {/* Header Contoh Soal */}
       <TouchableOpacity
-        activeOpacity={0.7}
+        activeOpacity={0.75}
         onPress={() => setExpanded(!expanded)}
-        className="flex-row items-center justify-between pb-3 border-b border-gray-200"
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingBottom: 12,
+          borderBottomWidth: 1,
+          borderBottomColor: "#332518",
+        }}
       >
-        <View className="flex-row items-center flex-1 mr-2">
-          <View className="bg-sky-50 px-2 py-0.5 rounded-md mr-2 border border-sky-200">
-            <Text className="font-mono text-sky-800 font-bold text-xs">
+        <View style={{ flexDirection: "row", alignItems: "center", flex: 1, marginRight: 8 }}>
+          <View
+            style={{
+              backgroundColor: "#251A10",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              paddingHorizontal: 8,
+              paddingVertical: 3,
+              borderRadius: 6,
+              marginRight: 10,
+            }}
+          >
+            <Text style={{ color: "#DFB463", fontWeight: "700", fontSize: 11 }}>
               Contoh #{index + 1}
             </Text>
           </View>
           <Text
-            style={{ fontFamily: "DMSans_700Bold" }}
-            className="text-gray-900 font-bold text-sm"
+            style={{
+              fontFamily: SERIF_FONT,
+              color: "#F5EDE0",
+              fontSize: 14.5,
+            }}
             numberOfLines={1}
           >
             Contoh Soal & Pembahasan
@@ -65,15 +96,20 @@ export const StepExampleCard: React.FC<StepExampleCardProps> = ({
         <Icon
           name={expanded ? "ChevronUpIcon" : "ChevronDownIcon"}
           size={18}
-          color="#64748b"
+          color="#C89E55"
         />
       </TouchableOpacity>
 
       {/* Pertanyaan Soal */}
-      <View className="py-3">
+      <View style={{ paddingVertical: 12 }}>
         <Text
-          className="text-gray-800 font-semibold leading-relaxed"
-          style={soalStyle}
+          style={[
+            {
+              color: "#EFE6D5",
+              fontWeight: "600",
+            },
+            soalStyle,
+          ]}
         >
           {example.soal}
         </Text>
@@ -81,21 +117,48 @@ export const StepExampleCard: React.FC<StepExampleCardProps> = ({
 
       {/* Langkah-Langkah Penyelesaian (Expandable) */}
       {expanded && (
-        <View className="pt-2 border-t border-gray-200">
-          <Text className="font-mono text-sky-800 font-bold text-xs uppercase tracking-wider mb-2.5">
+        <View style={{ paddingTop: 10, borderTopWidth: 1, borderTopColor: "#332518" }}>
+          <Text
+            style={{
+              color: "#C89E55",
+              fontWeight: "700",
+              fontSize: 10.5,
+              letterSpacing: 1.5,
+              textTransform: "uppercase",
+              marginBottom: 10,
+            }}
+          >
             Langkah Penyelesaian:
           </Text>
 
           {example.langkah_penyelesaian.map((langkah, lIdx) => (
-            <View key={lIdx} className="flex-row items-start mb-2.5">
-              <View className="w-5 h-5 rounded-full bg-slate-100 border border-gray-200 items-center justify-center mr-2.5 mt-0.5">
-                <Text className="font-mono text-gray-600 font-bold text-xs">
+            <View key={lIdx} style={{ flexDirection: "row", alignItems: "flex-start", marginBottom: 10 }}>
+              <View
+                style={{
+                  width: 22,
+                  height: 22,
+                  borderRadius: 11,
+                  backgroundColor: "#251A10",
+                  borderWidth: 1,
+                  borderColor: "#5E482C",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginRight: 10,
+                  marginTop: 2,
+                }}
+              >
+                <Text style={{ color: "#DFB463", fontWeight: "700", fontSize: 11 }}>
                   {lIdx + 1}
                 </Text>
               </View>
               <Text
-                className="text-gray-700 flex-1 leading-relaxed"
-                style={langkahStyle}
+                style={[
+                  {
+                    color: "#D8CCB8",
+                    flex: 1,
+                  },
+                  langkahStyle,
+                ]}
               >
                 {langkah}
               </Text>
@@ -103,13 +166,30 @@ export const StepExampleCard: React.FC<StepExampleCardProps> = ({
           ))}
 
           {/* Hasil Akhir yang Ditegaskan */}
-          <View className="mt-2 bg-sky-50 border border-sky-200 p-3 rounded-xl flex-row items-center justify-between">
-            <Text className="font-mono text-gray-600 text-xs font-semibold">
+          <View
+            style={{
+              marginTop: 8,
+              backgroundColor: "#160F09",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              padding: 12,
+              borderRadius: 8,
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <Text style={{ color: "#A89578", fontSize: 12, fontWeight: "600" }}>
               Hasil Akhir:
             </Text>
             <Text
-              className="font-mono font-bold text-sky-900"
-              style={hasilStyle}
+              style={[
+                {
+                  color: "#DFB463",
+                  fontWeight: "700",
+                },
+                hasilStyle,
+              ]}
             >
               {example.hasil_akhir}
             </Text>

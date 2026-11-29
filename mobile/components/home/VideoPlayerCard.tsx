@@ -1,8 +1,10 @@
 // mobile/components/home/VideoPlayerCard.tsx
 import React from "react";
-import { View, Text, TouchableOpacity, Linking, Alert } from "react-native";
+import { View, Text, TouchableOpacity, Linking, Alert, Platform } from "react-native";
 import { Icon } from "../ui/Icon";
 import { COPY } from "../../constants/copy";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 interface VideoPlayerCardProps {
   title?: string;
@@ -17,7 +19,6 @@ export const VideoPlayerCard: React.FC<VideoPlayerCardProps> = ({
   videoId,
   videoUrl,
   durationMinutes = 8,
-  className = "",
 }) => {
   const targetUrl =
     videoUrl ||
@@ -44,49 +45,121 @@ export const VideoPlayerCard: React.FC<VideoPlayerCardProps> = ({
 
   return (
     <View
-      className={`bg-white border border-gray-200 rounded-2xl overflow-hidden mb-5 shadow-xs ${className}`}
+      style={{
+        backgroundColor: "#1E150D",
+        borderWidth: 1,
+        borderColor: "#3D2E1E",
+        borderRadius: 12,
+        overflow: "hidden",
+        marginBottom: 18,
+      }}
     >
       {/* Wadah Video Rasio 16:9 */}
-      <View className="h-44 bg-slate-100 items-center justify-center relative">
-        {/* Latar Belakang Desain Siluet */}
-        <View className="absolute inset-0 bg-sky-50/50 items-center justify-center">
-          <View className="w-16 h-16 rounded-full bg-red-600 items-center justify-center shadow-md">
-            <Icon name="PlayIcon" variant="solid" size={28} color="#ffffff" />
-          </View>
-        </View>
+      <View
+        style={{
+          height: 168,
+          backgroundColor: "#160F09",
+          alignItems: "center",
+          justifyContent: "center",
+          position: "relative",
+          borderBottomWidth: 1,
+          borderBottomColor: "#332518",
+        }}
+      >
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={handleOpenVideo}
+          style={{
+            width: 60,
+            height: 60,
+            borderRadius: 30,
+            backgroundColor: "#251A10",
+            borderWidth: 1.5,
+            borderColor: "#DFB463",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Icon name="PlayIcon" variant="solid" size={26} color="#DFB463" />
+        </TouchableOpacity>
 
         {/* Badge Durasi di Pojok Kanan Bawah */}
-        <View className="absolute bottom-3 right-3 bg-black/80 px-2 py-1 rounded-md flex-row items-center">
-          <Icon name="ClockIcon" size={11} color="#f8fafc" />
-          <Text className="text-white text-[10px] font-bold ml-1 font-mono">
+        <View
+          style={{
+            position: "absolute",
+            bottom: 10,
+            right: 10,
+            backgroundColor: "rgba(24, 17, 10, 0.9)",
+            borderWidth: 1,
+            borderColor: "#5E482C",
+            paddingHorizontal: 8,
+            paddingVertical: 4,
+            borderRadius: 6,
+            flexDirection: "row",
+            alignItems: "center",
+          }}
+        >
+          <Icon name="ClockIcon" size={11} color="#DFB463" />
+          <Text style={{ color: "#EFE6D5", fontSize: 10.5, fontWeight: "700", marginLeft: 4 }}>
             ~{durationMinutes} Menit
           </Text>
         </View>
       </View>
 
       {/* Bagian Deskripsi & Tombol Aksi */}
-      <View className="p-4">
-        <View className="flex-row items-center mb-1">
-          <Icon name="VideoCameraIcon" size={14} color="#ef4444" />
-          <Text className="font-mono text-red-600 font-bold text-xs uppercase tracking-wider ml-1.5">
+      <View style={{ padding: 16 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 4 }}>
+          <Icon name="VideoCameraIcon" size={14} color="#C89E55" />
+          <Text
+            style={{
+              color: "#C89E55",
+              fontWeight: "700",
+              fontSize: 10.5,
+              letterSpacing: 1.5,
+              textTransform: "uppercase",
+              marginLeft: 6,
+            }}
+          >
             {COPY.module.reader.youtubeTitle}
           </Text>
         </View>
         <Text
-          style={{ fontFamily: "DMSans_700Bold" }}
-          className="text-gray-900 font-bold text-sm mb-3"
+          style={{
+            fontFamily: SERIF_FONT,
+            color: "#F5EDE0",
+            fontSize: 15,
+            marginBottom: 14,
+          }}
           numberOfLines={2}
         >
           {title}
         </Text>
 
         <TouchableOpacity
-          activeOpacity={0.8}
+          activeOpacity={0.85}
           onPress={handleOpenVideo}
-          className="bg-red-600 py-3 rounded-xl flex-row items-center justify-center active:opacity-90"
+          style={{
+            backgroundColor: "#160F09",
+            borderWidth: 1,
+            borderColor: "#8C6F3E",
+            paddingVertical: 12,
+            borderRadius: 8,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
         >
-          <Icon name="PlayIcon" variant="solid" size={16} color="#ffffff" />
-          <Text className="font-mono text-white font-bold text-xs ml-2">
+          <Icon name="PlayIcon" variant="outline" size={16} color="#DFB463" />
+          <Text
+            style={{
+              color: "#EFE6D5",
+              fontWeight: "700",
+              fontSize: 12,
+              letterSpacing: 1.2,
+              marginLeft: 8,
+              textTransform: "uppercase",
+            }}
+          >
             {COPY.module.reader.youtubeButton}
           </Text>
         </TouchableOpacity>

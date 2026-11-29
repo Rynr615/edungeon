@@ -1,6 +1,8 @@
 import React from "react";
-import { Pressable, Text } from "react-native";
-import { s, colors } from "./styles";
+import { Platform, Pressable, Text } from "react-native";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
+
 export function StageNode({
   stage,
   current,
@@ -14,6 +16,32 @@ export function StageNode({
   locked: boolean;
   onPress: () => void;
 }) {
+  const isBoss = stage % 5 === 0;
+
+  const backgroundColor = completed
+    ? "#251A10"
+    : current
+      ? "#DFB463"
+      : isBoss
+        ? "#521B20"
+        : "#1B130C";
+
+  const borderColor = completed
+    ? "#8C6F3E"
+    : current
+      ? "#F5EDE0"
+      : isBoss
+        ? "#B68943"
+        : "#33261A";
+
+  const textColor = current
+    ? "#18110A"
+    : completed
+      ? "#DFB463"
+      : isBoss
+        ? "#F3D38D"
+        : "#7A6A55";
+
   return (
     <Pressable
       accessibilityLabel={`Stage ${stage}${stage === 5 ? " Mid-Boss" : stage === 10 ? " Last Boss" : ""}${locked ? " terkunci" : ""}`}
@@ -24,24 +52,28 @@ export function StageNode({
         width: 75,
         height: 75,
         borderRadius: 38,
-        backgroundColor: completed
-          ? "#d5efdf"
-          : stage % 5 === 0
-            ? colors.yellow
-            : "#f2f2f7",
-        borderWidth: current ? 3 : 0,
-        borderColor: colors.ink,
+        backgroundColor,
+        borderWidth: current ? 2.5 : 1.2,
+        borderColor,
         alignItems: "center",
         justifyContent: "center",
-        elevation: 3,
-        opacity: locked && !completed ? 0.8 : 1,
+        elevation: current ? 6 : 2,
+        opacity: locked && !completed ? 0.85 : 1,
       }}
     >
-      <Text style={[s.text, { fontWeight: "800", fontSize: 20 }]}>
+      <Text style={{ fontFamily: SERIF_FONT, fontWeight: "700", fontSize: 20, color: textColor }}>
         {completed ? `✓ ${stage}` : stage}
       </Text>
-      {stage % 5 === 0 && (
-        <Text style={{ fontSize: 8, color: colors.ink }}>
+      {isBoss && (
+        <Text
+          style={{
+            fontSize: 7.5,
+            fontWeight: "700",
+            letterSpacing: 0.6,
+            color: current ? "#18110A" : "#F3D38D",
+            marginTop: 1,
+          }}
+        >
           {stage === 5 ? "MID-BOSS" : "LAST BOSS"}
         </Text>
       )}

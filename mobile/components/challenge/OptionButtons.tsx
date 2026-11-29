@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Animated, Text, Pressable } from "react-native";
 import { Option, Question, BattleResult } from "../../types/battle";
 import { s, colors } from "./styles";
+
 export function OptionButtons({
   question,
   selected,
@@ -33,6 +34,7 @@ export function OptionButtons({
     animation.start();
     return () => animation.stop();
   }, [result, flash]);
+
   return (
     <Animated.View
       style={{
@@ -46,6 +48,26 @@ export function OptionButtons({
         const hidden = question.hidden.includes(o.key);
         const marked = question.marked.includes(o.key);
         const active = selected === o.key;
+        const backgroundColor =
+          active && result
+            ? result.correct
+              ? "#2A1F12"
+              : "#3A191C"
+            : active
+              ? "#2E2216"
+              : "#1E150D";
+
+        const borderColor =
+          active && result
+            ? result.correct
+              ? "#DFB463"
+              : "#B94A4E"
+            : marked
+              ? "#B94A4E"
+              : active
+                ? "#DFB463"
+                : "#3D2E1E";
+
         return (
           <Pressable
             key={o.key}
@@ -60,26 +82,20 @@ export function OptionButtons({
               width: "48%",
               minHeight: 60,
               padding: 13,
-              borderRadius: 16,
+              borderRadius: 12,
               justifyContent: "center",
-              backgroundColor:
-                active && result
-                  ? result.correct
-                    ? colors.green
-                    : colors.red
-                  : active
-                    ? colors.ink
-                    : colors.option,
+              backgroundColor,
               opacity: hidden ? 0.3 : 1,
-              borderWidth: marked ? 2 : 0,
-              borderColor: colors.red,
+              borderWidth: active || marked ? 1.5 : 1,
+              borderColor,
             }}
           >
             <Text
               style={[
                 s.text,
                 {
-                  color: active ? "white" : colors.ink,
+                  color: active ? "#DFB463" : "#EFE6D5",
+                  fontWeight: active ? "700" : "500",
                   textDecorationLine: marked ? "line-through" : "none",
                 },
               ]}

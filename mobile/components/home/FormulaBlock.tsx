@@ -1,7 +1,9 @@
 // mobile/components/home/FormulaBlock.tsx
 import React from "react";
-import { View, Text, ScrollView } from "react-native";
+import { View, Text, ScrollView, Platform } from "react-native";
 import { Icon } from "../ui/Icon";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 interface FormulaBlockProps {
   formula: string;
@@ -14,21 +16,55 @@ export const FormulaBlock: React.FC<FormulaBlockProps> = ({
   formula,
   title = "Rumus Kunci",
   note,
-  className = "",
 }) => {
   return (
     <View
-      className={`bg-[#dde3ea] border border-gray-300 rounded-2xl p-4 mb-4 shadow-xs ${className}`}
+      style={{
+        backgroundColor: "#160F09",
+        borderWidth: 1,
+        borderColor: "#3D2E1E",
+        borderLeftWidth: 3,
+        borderLeftColor: "#C89E55",
+        borderRadius: 10,
+        padding: 15,
+        marginBottom: 16,
+      }}
     >
       {/* Header Rumus */}
-      <View className="flex-row items-center justify-between mb-2 pb-2 border-b border-gray-300">
-        <View className="flex-row items-center">
-          <View className="w-2 h-2 rounded-full bg-sky-600 mr-2" />
-          <Text className="font-mono text-sky-800 font-bold text-xs uppercase tracking-wider">
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          marginBottom: 8,
+          paddingBottom: 8,
+          borderBottomWidth: 1,
+          borderBottomColor: "#2C1F14",
+        }}
+      >
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          <View
+            style={{
+              width: 7,
+              height: 7,
+              borderRadius: 4,
+              backgroundColor: "#DFB463",
+              marginRight: 8,
+            }}
+          />
+          <Text
+            style={{
+              color: "#C89E55",
+              fontWeight: "700",
+              fontSize: 11,
+              letterSpacing: 1.5,
+              textTransform: "uppercase",
+            }}
+          >
             {title}
           </Text>
         </View>
-        <Icon name="DocumentTextIcon" size={14} color="#0284c7" />
+        <Icon name="DocumentTextIcon" size={14} color="#C89E55" />
       </View>
 
       {/* Kontainer Rumus dengan Scroll Horizontal Mandiri */}
@@ -36,11 +72,16 @@ export const FormulaBlock: React.FC<FormulaBlockProps> = ({
         horizontal
         showsHorizontalScrollIndicator={false}
         nestedScrollEnabled={true}
-        className="py-2"
+        style={{ paddingVertical: 6 }}
       >
         <Text
           selectable
-          className="text-gray-900 font-mono font-bold text-base tracking-wide"
+          style={{
+            fontFamily: SERIF_FONT,
+            color: "#F5EDE0",
+            fontSize: 18,
+            letterSpacing: 0.6,
+          }}
         >
           {formula}
         </Text>
@@ -48,8 +89,15 @@ export const FormulaBlock: React.FC<FormulaBlockProps> = ({
 
       {/* Catatan / Keterangan Variabel */}
       {note && (
-        <View className="mt-2 pt-2 border-t border-gray-300">
-          <Text className="font-mono text-gray-600 text-xs italic leading-relaxed">
+        <View
+          style={{
+            marginTop: 8,
+            paddingTop: 8,
+            borderTopWidth: 1,
+            borderTopColor: "#2C1F14",
+          }}
+        >
+          <Text style={{ color: "#A89578", fontSize: 12, fontStyle: "italic", lineHeight: 18 }}>
             {note}
           </Text>
         </View>

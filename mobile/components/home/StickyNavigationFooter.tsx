@@ -23,8 +23,26 @@ export const StickyNavigationFooter: React.FC<StickyNavigationFooterProps> = ({
   loading = false,
 }) => {
   return (
-    <SafeAreaView edges={["bottom"]} className="bg-white border-t border-gray-200">
-      <View className="flex-row items-center justify-between px-4 py-3 max-w-3xl w-full mx-auto">
+    <SafeAreaView
+      edges={["bottom"]}
+      style={{
+        backgroundColor: "#140E08",
+        borderTopWidth: 1,
+        borderTopColor: "#332518",
+      }}
+    >
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingHorizontal: 16,
+          paddingVertical: 12,
+          maxWidth: 768,
+          width: "100%",
+          alignSelf: "center",
+        }}
+      >
         {/* Tombol Sub-Bab Sebelumnya */}
         {hasPrev ? (
           <TouchableOpacity
@@ -32,55 +50,76 @@ export const StickyNavigationFooter: React.FC<StickyNavigationFooterProps> = ({
             accessibilityLabel="Kembali ke sub-bab sebelumnya"
             onPress={onPrev}
             disabled={loading}
-            className="flex-row items-center bg-slate-100 px-4 py-3.5 rounded-xl border border-gray-200 mr-2 min-h-[48px] active:opacity-75"
+            activeOpacity={0.8}
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              backgroundColor: "#251A10",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              paddingHorizontal: 14,
+              paddingVertical: 13,
+              borderRadius: 8,
+              marginRight: 10,
+              minHeight: 48,
+            }}
           >
-            <Icon name="ArrowLeftIcon" size={16} color="#64748b" />
-            <Text className="font-mono text-gray-700 font-bold text-xs ml-1.5">
+            <Icon name="ArrowLeftIcon" size={16} color="#DFB463" />
+            <Text style={{ color: "#EFE6D5", fontWeight: "700", fontSize: 12, marginLeft: 6 }}>
               {COPY.module.reader.prevSubBab}
             </Text>
           </TouchableOpacity>
-        ) : (
-          <View className="w-10" />
-        )}
+        ) : null}
 
         {/* Tombol Aksi Utama (Tandai Selesai / Selanjutnya) */}
         <TouchableOpacity
           accessibilityRole="button"
-          accessibilityLabel={!hasNext ? "Tuntaskan seluruh materi bab ini" : isCompleted ? "Lanjut ke sub-bab berikutnya" : "Tandai sub-bab selesai dan lanjutkan"}
+          accessibilityLabel={
+            !hasNext
+              ? "Tuntaskan seluruh materi bab ini"
+              : isCompleted
+              ? "Lanjut ke sub-bab berikutnya"
+              : "Tandai sub-bab selesai dan lanjutkan"
+          }
           onPress={onNextOrComplete}
           disabled={loading}
-          className={`flex-1 flex-row items-center justify-center py-3.5 px-4 rounded-xl ml-2 shadow-xs min-h-[48px] active:opacity-80 ${
-            !hasNext
-              ? "bg-[#1b1410]"
-              : isCompleted
-              ? "bg-[#dde3ea] border border-sky-400"
-              : "bg-[#1b1410]"
-          }`}
+          activeOpacity={0.85}
+          style={{
+            flex: 1,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            paddingVertical: 13,
+            paddingHorizontal: 16,
+            borderRadius: 8,
+            minHeight: 48,
+            backgroundColor: "#DFB463",
+          }}
         >
           {loading ? (
-            <ActivityIndicator size="small" color="#ffffff" />
+            <ActivityIndicator size="small" color="#18110A" />
           ) : (
             <>
               <Text
-                className={`font-mono font-bold text-xs mr-1.5 ${
-                  !hasNext
-                    ? "text-white"
-                    : isCompleted
-                    ? "text-sky-900"
-                    : "text-white"
-                }`}
+                style={{
+                  color: "#18110A",
+                  fontWeight: "700",
+                  fontSize: 12.5,
+                  letterSpacing: 0.8,
+                  marginRight: 6,
+                }}
               >
                 {!hasNext
-                  ? "Tuntaskan Seluruh Materi"
+                  ? "TUNTASKAN MATERI"
                   : isCompleted
-                  ? "Lanjut ke Sub-Bab Berikutnya"
-                  : "Tandai Selesai & Lanjut"}
+                  ? "LANJUT SUB-BAB"
+                  : "TANDAI SELESAI & LANJUT"}
               </Text>
               <Icon
                 name={!hasNext ? "SparklesIcon" : "ArrowRightIcon"}
                 variant={!hasNext ? "solid" : "outline"}
                 size={16}
-                color={isCompleted ? "#0284c7" : "#ffffff"}
+                color="#18110A"
               />
             </>
           )}

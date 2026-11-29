@@ -5,7 +5,8 @@ import { HeroClass } from "../../types/battle";
 import { battleService } from "../../services/battleService";
 import { ChallengeHeader } from "../../components/challenge/ChallengeHeader";
 import { Sprite } from "../../components/challenge/Sprite";
-import { s, colors } from "../../components/challenge/styles";
+import { s } from "../../components/challenge/styles";
+
 const heroes: {
   id: HeroClass;
   name: string;
@@ -34,6 +35,7 @@ const heroes: {
       "Dodge otomatis: 30% di Stage 1–2, meningkat hingga 70% di Stage 9–10.",
   },
 ];
+
 export default function SelectClass() {
   const { moduleId, restart } = useLocalSearchParams<{
     moduleId: string;
@@ -43,6 +45,7 @@ export default function SelectClass() {
   const [hero, setHero] = useState<HeroClass>("knight");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+
   async function start() {
     if (busy) return;
     setBusy(true);
@@ -60,6 +63,7 @@ export default function SelectClass() {
       setBusy(false);
     }
   }
+
   return (
     <View style={s.screen}>
       <ChallengeHeader back />
@@ -69,32 +73,35 @@ export default function SelectClass() {
         <Text style={s.muted}>
           HP 3 • Attack 10 • Class terkunci sampai run berakhir.
         </Text>
-        {heroes.map((h) => (
-          <Pressable
-            key={h.id}
-            accessibilityRole="radio"
-            accessibilityState={{ selected: hero === h.id }}
-            disabled={busy}
-            onPress={() => setHero(h.id)}
-            style={[
-              s.panel,
-              {
-                borderWidth: 2,
-                borderColor: hero === h.id ? colors.ink : "transparent",
-                backgroundColor: hero === h.id ? "#fff4ca" : colors.panel,
-              },
-            ]}
-          >
-            <View style={s.row}>
-              <View style={{ flex: 1, gap: 6 }}>
-                <Text style={s.label}>{h.role}</Text>
-                <Text style={s.title}>{h.name}</Text>
-                <Text style={s.text}>{h.description}</Text>
+        {heroes.map((h) => {
+          const isSelected = hero === h.id;
+          return (
+            <Pressable
+              key={h.id}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: isSelected }}
+              disabled={busy}
+              onPress={() => setHero(h.id)}
+              style={[
+                s.panel,
+                {
+                  borderWidth: 1.5,
+                  borderColor: isSelected ? "#DFB463" : "#3D2E1E",
+                  backgroundColor: isSelected ? "#251A10" : "#1E150D",
+                },
+              ]}
+            >
+              <View style={s.row}>
+                <View style={{ flex: 1, gap: 6 }}>
+                  <Text style={s.label}>{h.role}</Text>
+                  <Text style={s.title}>{h.name}</Text>
+                  <Text style={s.text}>{h.description}</Text>
+                </View>
+                <Sprite hero={h.id} size={56} />
               </View>
-              <Sprite hero={h.id} size={56} />
-            </View>
-          </Pressable>
-        ))}
+            </Pressable>
+          );
+        })}
         {!!error && <Text style={s.error}>{error}</Text>}
         <Pressable
           disabled={busy}
@@ -102,7 +109,7 @@ export default function SelectClass() {
           style={[s.button, { opacity: busy ? 0.5 : 1 }]}
         >
           <Text style={s.buttonText}>
-            {busy ? "Menyiapkan dungeon…" : "Masuki dungeon →"}
+            {busy ? "MENYIAPKAN DUNGEON…" : "MASUKI DUNGEON →"}
           </Text>
         </Pressable>
       </ScrollView>

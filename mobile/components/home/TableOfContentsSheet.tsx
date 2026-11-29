@@ -7,11 +7,13 @@ import {
   TouchableOpacity,
   ScrollView,
   TouchableWithoutFeedback,
+  Platform,
 } from "react-native";
 import { Icon } from "../ui/Icon";
 import { SubBab } from "../../types/module";
 import { SubBabStatusIcon } from "./SubBabStatusIcon";
-import { ModuleProgressBar } from "./ModuleProgressBar";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 interface TableOfContentsSheetProps {
   visible: boolean;
@@ -47,23 +49,60 @@ export const TableOfContentsSheet: React.FC<TableOfContentsSheetProps> = ({
       onRequestClose={onClose}
     >
       <TouchableWithoutFeedback onPress={onClose}>
-        <View className="flex-1 bg-black/50 justify-end">
+        <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.65)", justifyContent: "flex-end" }}>
           <TouchableWithoutFeedback>
-            <View className="bg-white border-t-2 border-gray-200 rounded-t-3xl max-h-[80%] p-5 pb-8 shadow-2xl">
+            <View
+              style={{
+                backgroundColor: "#1E150D",
+                borderTopWidth: 1.5,
+                borderTopColor: "#B68E4C",
+                borderTopLeftRadius: 24,
+                borderTopRightRadius: 24,
+                maxHeight: "80%",
+                padding: 20,
+                paddingBottom: 32,
+              }}
+            >
               {/* Drag Handle Bar */}
-              <View className="items-center mb-4">
-                <View className="w-12 h-1.5 bg-gray-200 rounded-full" />
+              <View style={{ alignItems: "center", marginBottom: 14 }}>
+                <View
+                  style={{
+                    width: 44,
+                    height: 4,
+                    backgroundColor: "#5E482C",
+                    borderRadius: 2,
+                  }}
+                />
               </View>
 
               {/* Header Sheet */}
-              <View className="flex-row items-center justify-between mb-3">
-                <View className="flex-1 mr-3">
-                  <Text className="font-mono text-sky-800 font-bold text-xs uppercase tracking-wider">
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  marginBottom: 14,
+                }}
+              >
+                <View style={{ flex: 1, marginRight: 12 }}>
+                  <Text
+                    style={{
+                      color: "#C89E55",
+                      fontWeight: "700",
+                      fontSize: 10,
+                      letterSpacing: 1.8,
+                      textTransform: "uppercase",
+                    }}
+                  >
                     Daftar Isi Modul
                   </Text>
                   <Text
-                    style={{ fontFamily: "DMSans_700Bold" }}
-                    className="text-gray-900 font-bold text-lg"
+                    style={{
+                      fontFamily: SERIF_FONT,
+                      color: "#F5EDE0",
+                      fontSize: 18,
+                      marginTop: 2,
+                    }}
                     numberOfLines={1}
                   >
                     {moduleTitle}
@@ -71,34 +110,67 @@ export const TableOfContentsSheet: React.FC<TableOfContentsSheetProps> = ({
                 </View>
                 <TouchableOpacity
                   onPress={onClose}
-                  className="w-8 h-8 rounded-full bg-slate-100 items-center justify-center border border-gray-200"
+                  style={{
+                    width: 34,
+                    height: 34,
+                    borderRadius: 17,
+                    backgroundColor: "#251A10",
+                    borderWidth: 1,
+                    borderColor: "#5E482C",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
                 >
-                  <Icon name="XMarkIcon" size={18} color="#64748b" />
+                  <Icon name="XMarkIcon" size={18} color="#DFB463" />
                 </TouchableOpacity>
               </View>
 
               {/* Progress Ringkas */}
-              <View className="bg-slate-50 p-3 rounded-xl border border-gray-200 mb-4">
-                <View className="flex-row justify-between mb-1">
-                  <Text className="font-mono text-gray-500 text-xs">
+              <View
+                style={{
+                  backgroundColor: "#160F09",
+                  borderWidth: 1,
+                  borderColor: "#332518",
+                  padding: 12,
+                  borderRadius: 10,
+                  marginBottom: 16,
+                }}
+              >
+                <View
+                  style={{
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    marginBottom: 6,
+                  }}
+                >
+                  <Text style={{ color: "#A89578", fontSize: 11.5 }}>
                     {completedCount} dari {totalSub} Sub-Bab Tuntas
                   </Text>
-                  <Text className="font-mono text-sky-700 font-bold text-xs">
+                  <Text style={{ color: "#DFB463", fontWeight: "700", fontSize: 11.5 }}>
                     {progressPercent}%
                   </Text>
                 </View>
-                <ModuleProgressBar
-                  progress={progressPercent}
-                  showPercentText={false}
-                  height={5}
-                />
+                <View
+                  style={{
+                    height: 6,
+                    borderRadius: 3,
+                    backgroundColor: "#2C1F14",
+                    overflow: "hidden",
+                  }}
+                >
+                  <View
+                    style={{
+                      height: "100%",
+                      borderRadius: 3,
+                      backgroundColor: "#DFB463",
+                      width: `${Math.max(4, Math.min(100, progressPercent))}%`,
+                    }}
+                  />
+                </View>
               </View>
 
               {/* List Sub-Bab Scrollable */}
-              <ScrollView
-                className="space-y-2 mb-4"
-                showsVerticalScrollIndicator={false}
-              >
+              <ScrollView style={{ marginBottom: 14 }} showsVerticalScrollIndicator={false}>
                 {subBabs.map((sub, idx) => {
                   const isDone = completedSubBabIds.includes(sub.id_sub_bab);
                   const isActive = sub.id_sub_bab === activeSubBabId;
@@ -115,63 +187,66 @@ export const TableOfContentsSheet: React.FC<TableOfContentsSheetProps> = ({
                         onSelectSubBab(sub.id_sub_bab);
                         onClose();
                       }}
-                      className={`p-3.5 rounded-xl flex-row items-center justify-between border mb-2 ${
-                        isActive
-                          ? "bg-sky-50 border-sky-400 shadow-xs"
-                          : isDone
-                          ? "bg-white border-green-200"
-                          : "bg-white border-gray-200"
-                      }`}
+                      activeOpacity={0.8}
+                      style={{
+                        backgroundColor: isActive ? "#251A10" : "#160F09",
+                        borderWidth: 1,
+                        borderColor: isActive ? "#DFB463" : "#332518",
+                        borderRadius: 10,
+                        padding: 13,
+                        flexDirection: "row",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        marginBottom: 8,
+                      }}
                     >
-                      <View className="flex-row items-center flex-1 mr-3">
-                        <SubBabStatusIcon
-                          status={status}
-                          indexNumber={idx + 1}
-                        />
-                        <View className="ml-3 flex-1">
+                      <View style={{ flexDirection: "row", alignItems: "center", flex: 1, marginRight: 8 }}>
+                        <SubBabStatusIcon status={status} indexNumber={idx + 1} />
+                        <View style={{ marginLeft: 12, flex: 1 }}>
                           <Text
-                            style={{ fontFamily: "DMSans_700Bold" }}
-                            className={`text-sm font-bold ${
-                              isActive
-                                ? "text-sky-900"
-                                : isDone
-                                ? "text-gray-900"
-                                : "text-gray-600"
-                            }`}
+                            style={{
+                              fontFamily: SERIF_FONT,
+                              fontSize: 14,
+                              color: isActive ? "#DFB463" : "#F5EDE0",
+                            }}
                             numberOfLines={1}
                           >
                             {sub.judul}
                           </Text>
-                          <Text className="font-mono text-gray-500 text-xs mt-0.5">
-                            ~{sub.estimasi_menit || 8} Menit Membaca
+                          <Text style={{ color: "#A89578", fontSize: 11.5, marginTop: 2 }}>
+                            ~{sub.estimasi_menit || 8} Menit •{" "}
+                            {isDone ? "Selesai" : isActive ? "Sedang Dibaca" : "Belum Dibaca"}
                           </Text>
                         </View>
                       </View>
-
-                      {isDone && (
-                        <View className="bg-green-100 px-2 py-0.5 rounded-md">
-                          <Text className="font-mono text-green-700 font-bold text-xs">
-                            Selesai
-                          </Text>
-                        </View>
-                      )}
+                      {isActive && <Icon name="PlayIcon" variant="solid" size={14} color="#DFB463" />}
                     </TouchableOpacity>
                   );
                 })}
               </ScrollView>
 
-              {/* Tombol Akses Kartu Rumus Cepat */}
+              {/* Tombol Glosarium di Bagian Bawah Sheet */}
               {onOpenFormulaCheatSheet && (
                 <TouchableOpacity
                   onPress={() => {
                     onClose();
                     onOpenFormulaCheatSheet();
                   }}
-                  className="bg-slate-100 border border-gray-200 py-3 rounded-xl flex-row items-center justify-center active:opacity-80"
+                  activeOpacity={0.85}
+                  style={{
+                    backgroundColor: "#251A10",
+                    borderWidth: 1,
+                    borderColor: "#5E482C",
+                    borderRadius: 8,
+                    paddingVertical: 12,
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
                 >
-                  <Icon name="DocumentTextIcon" size={18} color="#0284c7" />
-                  <Text className="font-mono text-gray-800 font-bold text-xs ml-2">
-                    Buka Kartu Rumus Kunci
+                  <Icon name="BookOpenIcon" size={16} color="#DFB463" />
+                  <Text style={{ color: "#EFE6D5", fontWeight: "700", fontSize: 12, marginLeft: 8 }}>
+                    Buka Glosarium Istilah
                   </Text>
                 </TouchableOpacity>
               )}

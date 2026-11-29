@@ -23,7 +23,7 @@ export function CardDraftModal({
       <ScrollView
         contentContainerStyle={[
           s.content,
-          { paddingTop: 60, flexGrow: 1, backgroundColor: "#faf5e9" },
+          { paddingTop: 60, flexGrow: 1, backgroundColor: "#18110A" },
         ]}
       >
         <Text style={s.label}>MID-BOSS DIKALAHKAN</Text>
@@ -41,9 +41,9 @@ export function CardDraftModal({
             style={[
               s.panel,
               {
-                borderWidth: 1,
+                borderWidth: 1.5,
                 borderColor: card.heroClass === "mage" ? "#81659b" : card.heroClass === "archer" ? "#60836b" : card.heroClass === "knight" ? "#637b98" : colors.yellow,
-                backgroundColor: "#fffdf6",
+                backgroundColor: "#1E150D",
                 opacity: busy ? 0.5 : 1,
               },
             ]}
@@ -55,7 +55,7 @@ export function CardDraftModal({
             </View>
             <Text style={[s.title, { fontSize: 19 }]}>{card.name}</Text>
             <Text style={s.text}>{card.description}</Text>
-            <Text style={{ color: "#795b00", fontWeight: "700" }}>
+            <Text style={{ color: "#DFB463", fontWeight: "700" }}>
               Pilih kartu →
             </Text>
           </Pressable>

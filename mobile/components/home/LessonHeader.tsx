@@ -1,9 +1,10 @@
 // mobile/components/home/LessonHeader.tsx
 import React from "react";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity, Platform } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Icon } from "../ui/Icon";
-import { ModuleProgressBar } from "./ModuleProgressBar";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 interface LessonHeaderProps {
   title: string;
@@ -21,28 +22,70 @@ export const LessonHeader: React.FC<LessonHeaderProps> = ({
   onOpenTOC,
 }) => {
   return (
-    <SafeAreaView edges={["top"]} className="bg-white border-b border-gray-200">
-      <View className="flex-row items-center justify-between px-4 py-2.5 max-w-3xl w-full mx-auto">
+    <SafeAreaView
+      edges={["top"]}
+      style={{
+        backgroundColor: "#140E08",
+        borderBottomWidth: 1,
+        borderBottomColor: "#332518",
+      }}
+    >
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingHorizontal: 16,
+          paddingVertical: 10,
+          maxWidth: 768,
+          width: "100%",
+          alignSelf: "center",
+        }}
+      >
         {/* Tombol Back */}
         <TouchableOpacity
           accessibilityRole="button"
           accessibilityLabel="Kembali ke Ringkasan Modul"
           onPress={onBack}
-          className="w-10 h-10 rounded-xl bg-slate-100 border border-gray-200 items-center justify-center mr-2 active:opacity-75"
+          activeOpacity={0.75}
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: 8,
+            backgroundColor: "#251A10",
+            borderWidth: 1,
+            borderColor: "#5E482C",
+            alignItems: "center",
+            justifyContent: "center",
+            marginRight: 10,
+          }}
         >
-          <Icon name="ArrowLeftIcon" size={18} color="#111827" />
+          <Icon name="ArrowLeftIcon" size={18} color="#DFB463" />
         </TouchableOpacity>
 
         {/* Info Judul Sub-Bab */}
-        <View className="flex-1 mr-2">
+        <View style={{ flex: 1, marginRight: 10 }}>
           {subTitle && (
-            <Text className="font-mono text-gray-500 font-bold text-xs" numberOfLines={1}>
+            <Text
+              style={{
+                color: "#C89E55",
+                fontSize: 10,
+                fontWeight: "600",
+                letterSpacing: 1.5,
+                textTransform: "uppercase",
+              }}
+              numberOfLines={1}
+            >
               {subTitle}
             </Text>
           )}
           <Text
-            style={{ fontFamily: "DMSans_700Bold" }}
-            className="text-gray-900 text-sm font-bold"
+            style={{
+              fontFamily: SERIF_FONT,
+              color: "#F5EDE0",
+              fontSize: 15,
+              marginTop: 1,
+            }}
             numberOfLines={1}
           >
             {title}
@@ -54,20 +97,34 @@ export const LessonHeader: React.FC<LessonHeaderProps> = ({
           accessibilityRole="button"
           accessibilityLabel="Buka Daftar Isi Sub-Bab"
           onPress={onOpenTOC}
-          className="bg-slate-100 px-3.5 py-2 rounded-xl border border-gray-200 flex-row items-center active:opacity-75 min-h-[44px]"
+          activeOpacity={0.75}
+          style={{
+            backgroundColor: "#251A10",
+            borderWidth: 1,
+            borderColor: "#5E482C",
+            paddingHorizontal: 12,
+            paddingVertical: 8,
+            borderRadius: 8,
+            flexDirection: "row",
+            alignItems: "center",
+            minHeight: 40,
+          }}
         >
-          <Icon name="QueueListIcon" size={16} color="#0284c7" />
-          <Text className="font-mono text-gray-800 font-bold text-xs ml-1.5">Daftar Isi</Text>
+          <Icon name="QueueListIcon" size={16} color="#DFB463" />
+          <Text style={{ color: "#EFE6D5", fontWeight: "600", fontSize: 11.5, marginLeft: 6 }}>
+            Daftar Isi
+          </Text>
         </TouchableOpacity>
       </View>
 
       {/* Progress Bar Tipis di Bawah Header */}
-      <View className="w-full">
-        <ModuleProgressBar
-          progress={progressPercent}
-          showPercentText={false}
-          colorClass="bg-sky-600"
-          height={3}
+      <View style={{ width: "100%", height: 3, backgroundColor: "#2C1F14" }}>
+        <View
+          style={{
+            height: "100%",
+            backgroundColor: "#DFB463",
+            width: `${Math.max(4, Math.min(100, progressPercent))}%`,
+          }}
         />
       </View>
     </SafeAreaView>

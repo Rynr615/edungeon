@@ -14,23 +14,60 @@ export const SubBabStatusIcon: React.FC<SubBabStatusIconProps> = ({
 }) => {
   if (status === "selesai") {
     return (
-      <View className="w-8 h-8 rounded-full bg-green-100 border border-green-300 items-center justify-center">
-        <Icon name="CheckCircleIcon" variant="solid" size={18} color="#16a34a" />
+      <View
+        style={{
+          width: 34,
+          height: 34,
+          borderRadius: 17,
+          backgroundColor: "rgba(223, 180, 99, 0.14)",
+          borderWidth: 1,
+          borderColor: "#B68E4C",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Icon name="CheckCircleIcon" variant="solid" size={18} color="#DFB463" />
       </View>
     );
   }
 
   if (status === "aktif") {
     return (
-      <View className="w-8 h-8 rounded-full bg-sky-100 border-2 border-sky-600 items-center justify-center">
-        <Text className="font-mono text-sky-800 font-bold text-xs">{indexNumber}</Text>
+      <View
+        style={{
+          width: 34,
+          height: 34,
+          borderRadius: 17,
+          backgroundColor: "#251A10",
+          borderWidth: 1.5,
+          borderColor: "#DFB463",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Text style={{ color: "#DFB463", fontWeight: "700", fontSize: 12.5 }}>
+          {indexNumber}
+        </Text>
       </View>
     );
   }
 
   return (
-    <View className="w-8 h-8 rounded-full bg-slate-100 border border-gray-300 items-center justify-center">
-      <Text className="font-mono text-gray-500 font-medium text-xs">{indexNumber}</Text>
+    <View
+      style={{
+        width: 34,
+        height: 34,
+        borderRadius: 17,
+        backgroundColor: "#251A10",
+        borderWidth: 1,
+        borderColor: "#5E482C",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <Text style={{ color: "#C89E55", fontWeight: "700", fontSize: 12.5 }}>
+        {indexNumber}
+      </Text>
     </View>
   );
 };

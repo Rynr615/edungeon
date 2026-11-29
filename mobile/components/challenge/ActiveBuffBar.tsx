@@ -5,7 +5,7 @@ import { BuffCard } from "../../types/battle";
 import { s } from "./styles";
 export function ActiveBuffBar({ card }: { card: BuffCard | null }) {
   return (
-    <View style={[s.panel, { backgroundColor: "#faf1db", padding: 12 }]}>
+    <View style={[s.panel, { backgroundColor: "#1E150D", borderColor: "#5E482C", padding: 12 }]}>
       {card && <CardEmblem heroClass={card.heroClass} />}
       <Text accessibilityRole="header" style={s.label}>KARTU BUFF</Text>
       <Text style={[s.text, { fontWeight: "700" }]}>

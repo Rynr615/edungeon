@@ -1,6 +1,13 @@
 // mobile/app/module/[moduleId]/[subBabId].tsx
-import React, { useState, useEffect } from "react";
-import { View, ScrollView, ActivityIndicator } from "react-native";
+import React, { useState, useEffect, useRef } from "react";
+import {
+  View,
+  ScrollView,
+  ActivityIndicator,
+  StatusBar,
+  Animated,
+  Easing,
+} from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LessonHeader } from "../../../components/home/LessonHeader";
@@ -26,6 +33,9 @@ export default function SubBabReaderScreen() {
   const [glossaryVisible, setGlossaryVisible] = useState(false);
   const [completionModalVisible, setCompletionModalVisible] = useState(false);
   const [fontSizeLevel, setFontSizeLevel] = useState<FontSizeLevel>("normal");
+
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(8)).current;
 
   useEffect(() => {
     AsyncStorage.getItem(FONT_SIZE_STORAGE_KEY)
@@ -64,17 +74,40 @@ export default function SubBabReaderScreen() {
     refetch,
   } = useModuleProgress(moduleId || "", subBabId);
 
+  useEffect(() => {
+    if (!loading && currentSubBab) {
+      fadeAnim.setValue(0);
+      slideAnim.setValue(8);
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 1,
+          duration: 320,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.timing(slideAnim, {
+          toValue: 0,
+          duration: 320,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]).start();
+    }
+  }, [loading, currentSubBab, fadeAnim, slideAnim]);
+
   if (loading) {
     return (
-      <View className="flex-1 bg-white justify-center items-center">
-        <ActivityIndicator size="large" color="#0284c7" />
+      <View style={{ flex: 1, backgroundColor: "#18110A", justifyContent: "center", alignItems: "center" }}>
+        <StatusBar barStyle="light-content" backgroundColor="#18110A" />
+        <ActivityIndicator size="large" color="#DFB463" />
       </View>
     );
   }
 
   if (error || !modul || !currentSubBab) {
     return (
-      <View className="flex-1 bg-white">
+      <View style={{ flex: 1, backgroundColor: "#18110A" }}>
+        <StatusBar barStyle="light-content" backgroundColor="#140E08" />
         <LessonHeader
           title="Reader Materi"
           progressPercent={0}
@@ -120,7 +153,9 @@ export default function SubBabReaderScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white">
+    <View style={{ flex: 1, backgroundColor: "#18110A" }}>
+      <StatusBar barStyle="light-content" backgroundColor="#140E08" />
+
       {/* 1. Header Reader Sub-Bab */}
       <LessonHeader
         title={currentSubBab.judul}
@@ -132,26 +167,39 @@ export default function SubBabReaderScreen() {
 
       {/* 2. Konten Membaca Scrollable */}
       <ScrollView
-        className="flex-1 px-5 pt-3 bg-white"
-        contentContainerStyle={{ maxWidth: 768, width: "100%", alignSelf: "center" }}
+        style={{ flex: 1, backgroundColor: "#18110A" }}
+        contentContainerStyle={{
+          paddingHorizontal: 20,
+          paddingTop: 14,
+          maxWidth: 768,
+          width: "100%",
+          alignSelf: "center",
+        }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Kontrol Aksesibilitas: Pengatur Ukuran Huruf */}
-        <FontSizeAdjuster
-          fontSizeLevel={fontSizeLevel}
-          onChangeFontSize={handleFontSizeChange}
-        />
+        <Animated.View
+          style={{
+            opacity: fadeAnim,
+            transform: [{ translateY: slideAnim }],
+          }}
+        >
+          {/* Kontrol Aksesibilitas: Pengatur Ukuran Huruf */}
+          <FontSizeAdjuster
+            fontSizeLevel={fontSizeLevel}
+            onChangeFontSize={handleFontSizeChange}
+          />
 
-        {/* Blok Konten Pembelajaran Lengkap */}
-        <LessonContentView
-          subBabList={[currentSubBab]}
-          ringkasanRumus={[]}
-          onCompleteSubBab={completeSubBab}
-          subBabSelesai={subBabSelesai}
-          fontSizeLevel={fontSizeLevel}
-        />
+          {/* Blok Konten Pembelajaran Lengkap */}
+          <LessonContentView
+            subBabList={[currentSubBab]}
+            ringkasanRumus={[]}
+            onCompleteSubBab={completeSubBab}
+            subBabSelesai={subBabSelesai}
+            fontSizeLevel={fontSizeLevel}
+          />
 
-        <View className="h-14" />
+          <View style={{ height: 40 }} />
+        </Animated.View>
       </ScrollView>
 
       {/* 3. Bar Navigasi Bawah Menempel */}

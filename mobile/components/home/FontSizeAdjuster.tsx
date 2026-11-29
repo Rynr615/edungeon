@@ -14,22 +14,43 @@ export const FontSizeAdjuster: React.FC<FontSizeAdjusterProps> = ({
   fontSizeLevel,
   onChangeFontSize,
 }) => {
-  const levels: { key: FontSizeLevel; label: string; textStyle: string; accessibility: string }[] = [
-    { key: "normal", label: "A", textStyle: "text-xs", accessibility: "Ukuran teks normal" },
-    { key: "medium", label: "A+", textStyle: "text-sm", accessibility: "Ukuran teks sedang" },
-    { key: "large", label: "A++", textStyle: "text-base", accessibility: "Ukuran teks besar" },
+  const levels: { key: FontSizeLevel; label: string; size: number; accessibility: string }[] = [
+    { key: "normal", label: "A", size: 12, accessibility: "Ukuran teks normal" },
+    { key: "medium", label: "A+", size: 14, accessibility: "Ukuran teks sedang" },
+    { key: "large", label: "A++", size: 16, accessibility: "Ukuran teks besar" },
   ];
 
   return (
-    <View className="bg-white border border-gray-200 p-2.5 rounded-xl flex-row items-center justify-between mb-4 shadow-xs">
-      <View className="flex-row items-center ml-1">
-        <Icon name="AdjustmentsHorizontalIcon" size={16} color="#64748b" />
-        <Text className="font-mono text-gray-600 text-xs font-semibold ml-1.5">
+    <View
+      style={{
+        backgroundColor: "#1E150D",
+        borderWidth: 1,
+        borderColor: "#3D2E1E",
+        borderRadius: 10,
+        padding: 10,
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        marginBottom: 16,
+      }}
+    >
+      <View style={{ flexDirection: "row", alignItems: "center", marginLeft: 4 }}>
+        <Icon name="AdjustmentsHorizontalIcon" size={16} color="#C89E55" />
+        <Text style={{ color: "#A89578", fontSize: 12, fontWeight: "600", marginLeft: 6 }}>
           Ukuran Teks Bacaan:
         </Text>
       </View>
 
-      <View className="flex-row bg-slate-100 p-1 rounded-lg border border-gray-200">
+      <View
+        style={{
+          flexDirection: "row",
+          backgroundColor: "#110C07",
+          padding: 3,
+          borderRadius: 8,
+          borderWidth: 1,
+          borderColor: "#261C12",
+        }}
+      >
         {levels.map((item) => {
           const isActive = fontSizeLevel === item.key;
           return (
@@ -38,17 +59,25 @@ export const FontSizeAdjuster: React.FC<FontSizeAdjusterProps> = ({
               accessibilityRole="button"
               accessibilityLabel={item.accessibility}
               accessibilityState={{ selected: isActive }}
-              activeOpacity={0.7}
+              activeOpacity={0.75}
               onPress={() => onChangeFontSize(item.key)}
               hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
-              className={`px-3.5 py-1.5 rounded-md min-w-[36px] items-center justify-center ${
-                isActive ? "bg-[#1b1410] shadow-xs" : "bg-transparent"
-              }`}
+              style={{
+                paddingHorizontal: 12,
+                paddingVertical: 6,
+                borderRadius: 6,
+                minWidth: 36,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: isActive ? "#DFB463" : "transparent",
+              }}
             >
               <Text
-                className={`font-mono font-bold ${item.textStyle} ${
-                  isActive ? "text-white" : "text-gray-600"
-                }`}
+                style={{
+                  fontWeight: "700",
+                  fontSize: item.size,
+                  color: isActive ? "#18110A" : "#A89578",
+                }}
               >
                 {item.label}
               </Text>

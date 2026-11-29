@@ -45,7 +45,7 @@ export function SkillActionPanel({
             },
           ]}
         >
-          <Text style={s.buttonText}>{skill.name}</Text>
+          <Text style={[s.buttonText, { color: "#F5EDE0" }]}>{skill.name}</Text>
         </Pressable>
       ))}
       {run.heroClass === "knight" && (

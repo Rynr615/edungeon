@@ -7,8 +7,11 @@ import {
   TouchableOpacity,
   ScrollView,
   TextInput,
+  Platform,
 } from "react-native";
 import { Icon } from "../ui/Icon";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 export interface GlossaryTerm {
   istilah: string;
@@ -81,83 +84,135 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
       visible={visible}
       onRequestClose={onClose}
     >
-      <View className="flex-1 bg-black/50 justify-end">
-        <View className="bg-white border-t-2 border-gray-200 rounded-t-3xl max-h-[85%] p-5 pb-8 shadow-2xl">
+      <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.65)", justifyContent: "flex-end" }}>
+        <View
+          style={{
+            backgroundColor: "#1E150D",
+            borderTopWidth: 1.5,
+            borderTopColor: "#B68E4C",
+            borderTopLeftRadius: 24,
+            borderTopRightRadius: 24,
+            maxHeight: "85%",
+            padding: 20,
+            paddingBottom: 32,
+          }}
+        >
           {/* Header Glosarium */}
-          <View className="flex-row items-center justify-between mb-4">
-            <View className="flex-row items-center flex-1 mr-3">
-              <View className="w-8 h-8 rounded-xl bg-sky-50 items-center justify-center mr-2.5 border border-sky-200">
-                <Icon name="BookOpenIcon" size={18} color="#0284c7" />
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: 14,
+            }}
+          >
+            <View style={{ flexDirection: "row", alignItems: "center", flex: 1, marginRight: 12 }}>
+              <View
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 8,
+                  backgroundColor: "#251A10",
+                  borderWidth: 1,
+                  borderColor: "#5E482C",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginRight: 10,
+                }}
+              >
+                <Icon name="BookOpenIcon" size={18} color="#DFB463" />
               </View>
-              <View className="flex-1">
-                <Text
-                  style={{ fontFamily: "DMSans_700Bold" }}
-                  className="text-gray-900 font-bold text-base"
-                >
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: SERIF_FONT, color: "#F5EDE0", fontSize: 16 }}>
                   Glosarium Matematika
                 </Text>
-                <Text className="font-mono text-gray-500 text-xs">
+                <Text style={{ color: "#A89578", fontSize: 11.5 }}>
                   Kamus istilah cepat & konsep penting
                 </Text>
               </View>
             </View>
-
             <TouchableOpacity
               onPress={onClose}
-              className="w-8 h-8 rounded-full bg-slate-100 items-center justify-center border border-gray-200"
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 17,
+                backgroundColor: "#251A10",
+                borderWidth: 1,
+                borderColor: "#5E482C",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
             >
-              <Icon name="XMarkIcon" size={18} color="#64748b" />
+              <Icon name="XMarkIcon" size={18} color="#DFB463" />
             </TouchableOpacity>
           </View>
 
-          {/* Kotak Pencarian Istilah */}
-          <View className="bg-slate-50 border border-gray-200 rounded-xl px-3 py-2 flex-row items-center mb-4">
-            <Icon name="MagnifyingGlassIcon" size={16} color="#64748b" />
+          {/* Kolom Pencarian */}
+          <View
+            style={{
+              backgroundColor: "#160F09",
+              borderWidth: 1,
+              borderColor: "#3D2E1E",
+              borderRadius: 8,
+              paddingHorizontal: 12,
+              paddingVertical: 10,
+              flexDirection: "row",
+              alignItems: "center",
+              marginBottom: 14,
+            }}
+          >
+            <Icon name="MagnifyingGlassIcon" size={16} color="#A89578" />
             <TextInput
               value={search}
               onChangeText={setSearch}
-              placeholder="Cari istilah matematika..."
-              placeholderTextColor="#94a3b8"
-              className="flex-1 text-gray-900 font-mono text-xs ml-2 py-0"
+              placeholder="Cari istilah..."
+              placeholderTextColor="#7A6A55"
+              style={{
+                flex: 1,
+                color: "#F5EDE0",
+                fontSize: 13,
+                marginLeft: 8,
+              }}
             />
           </View>
 
-          {/* Daftar Istilah Scrollable */}
-          <ScrollView
-            className="space-y-3 mb-2"
-            showsVerticalScrollIndicator={false}
-          >
-            {filteredTerms.length === 0 ? (
-              <View className="py-8 items-center">
-                <Text className="font-mono text-gray-500 text-xs">
-                  Istilah "{search}" tidak ditemukan.
+          {/* Daftar Istilah */}
+          <ScrollView showsVerticalScrollIndicator={false}>
+            {filteredTerms.map((item, idx) => (
+              <View
+                key={idx}
+                style={{
+                  backgroundColor: "#160F09",
+                  borderWidth: 1,
+                  borderColor: "#332518",
+                  borderRadius: 10,
+                  padding: 14,
+                  marginBottom: 10,
+                }}
+              >
+                <Text style={{ fontFamily: SERIF_FONT, color: "#DFB463", fontSize: 14.5, marginBottom: 4 }}>
+                  {item.istilah}
                 </Text>
-              </View>
-            ) : (
-              filteredTerms.map((t, idx) => (
-                <View
-                  key={idx}
-                  className="bg-slate-50 border border-gray-200 p-3.5 rounded-xl mb-2.5"
-                >
-                  <Text
-                    style={{ fontFamily: "DMSans_700Bold" }}
-                    className="text-sky-900 font-bold text-sm mb-1"
+                <Text style={{ color: "#D8CCB8", fontSize: 12.5, lineHeight: 19 }}>
+                  {item.definisi}
+                </Text>
+                {item.contoh && (
+                  <View
+                    style={{
+                      marginTop: 8,
+                      paddingTop: 8,
+                      borderTopWidth: 1,
+                      borderTopColor: "#2C1F14",
+                    }}
                   >
-                    {t.istilah}
-                  </Text>
-                  <Text className="text-gray-700 text-xs leading-relaxed mb-2">
-                    {t.definisi}
-                  </Text>
-                  {t.contoh && (
-                    <View className="bg-white p-2 rounded-lg border border-gray-200">
-                      <Text className="font-mono text-amber-700 text-[11px]">
-                        💡 Contoh: {t.contoh}
-                      </Text>
-                    </View>
-                  )}
-                </View>
-              ))
-            )}
+                    <Text style={{ color: "#C89E55", fontSize: 11.5 }}>
+                      Contoh: {item.contoh}
+                    </Text>
+                  </View>
+                )}
+              </View>
+            ))}
           </ScrollView>
         </View>
       </View>

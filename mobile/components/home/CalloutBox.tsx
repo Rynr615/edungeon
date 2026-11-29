@@ -18,36 +18,29 @@ export const CalloutBox: React.FC<CalloutBoxProps> = ({
   type,
   title,
   content,
-  className = "",
   fontSizeLevel = "normal",
 }) => {
   const configs = {
     tip: {
       defaultTitle: "Tips Cerdas Petualang",
-      borderColor: "border-l-sky-500",
-      bgClass: "bg-sky-50",
-      borderBoxClass: "border-sky-200",
-      textColor: "text-sky-800",
+      accentColor: "#DFB463",
+      bgColor: "#1E150D",
+      borderColor: "#3D2E1E",
       iconName: "LightBulbIcon" as const,
-      iconColor: "#0284c7",
     },
     warning: {
       defaultTitle: "Hati-Hati! Kesalahan Umum",
-      borderColor: "border-l-amber-500",
-      bgClass: "bg-amber-50",
-      borderBoxClass: "border-amber-200",
-      textColor: "text-amber-800",
+      accentColor: "#F59E0B",
+      bgColor: "#1E150D",
+      borderColor: "#5E421B",
       iconName: "ExclamationTriangleIcon" as const,
-      iconColor: "#d97706",
     },
     info: {
       defaultTitle: "Konsep Kunci Penting",
-      borderColor: "border-l-indigo-500",
-      bgClass: "bg-indigo-50",
-      borderBoxClass: "border-indigo-200",
-      textColor: "text-indigo-800",
+      accentColor: "#C89E55",
+      bgColor: "#160F09",
+      borderColor: "#3D2E1E",
       iconName: "InformationCircleIcon" as const,
-      iconColor: "#6366f1",
     },
   };
 
@@ -58,26 +51,49 @@ export const CalloutBox: React.FC<CalloutBoxProps> = ({
       ? { fontSize: 16, lineHeight: 25 }
       : fontSizeLevel === "medium"
       ? { fontSize: 14, lineHeight: 22 }
-      : { fontSize: 12, lineHeight: 18 };
+      : { fontSize: 13, lineHeight: 20 };
 
   return (
     <View
-      className={`rounded-2xl p-4 mb-4 border border-l-4 ${config.borderColor} ${config.bgClass} ${config.borderBoxClass} ${className}`}
+      style={{
+        backgroundColor: config.bgColor,
+        borderWidth: 1,
+        borderColor: config.borderColor,
+        borderLeftWidth: 3,
+        borderLeftColor: config.accentColor,
+        borderRadius: 10,
+        padding: 15,
+        marginBottom: 16,
+      }}
     >
-      <View className="flex-row items-center mb-1.5">
+      <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 6 }}>
         <Icon
           name={config.iconName}
           variant="solid"
           size={16}
-          color={config.iconColor}
+          color={config.accentColor}
         />
-        <Text className={`font-mono font-bold text-xs uppercase tracking-wider ml-2 ${config.textColor}`}>
+        <Text
+          style={{
+            color: config.accentColor,
+            fontWeight: "700",
+            fontSize: 11,
+            letterSpacing: 1.4,
+            textTransform: "uppercase",
+            marginLeft: 8,
+          }}
+        >
           {title || config.defaultTitle}
         </Text>
       </View>
       <Text
-        className="text-gray-700 leading-relaxed pl-6"
-        style={contentStyle}
+        style={[
+          {
+            color: "#D8CCB8",
+            paddingLeft: 24,
+          },
+          contentStyle,
+        ]}
       >
         {content}
       </Text>

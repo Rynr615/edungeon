@@ -221,14 +221,29 @@ export default function BattleScreen() {
               <View
                 style={[
                   s.panel,
-                  { backgroundColor: result.correct ? "#d5efdf" : "#ffebed" },
+                  {
+                    backgroundColor: result.correct ? "#251A10" : "#2B1416",
+                    borderWidth: 1.2,
+                    borderColor: result.correct ? "#B68E4C" : "#8C3438",
+                  },
                 ]}
               >
-                <Text accessibilityLiveRegion="polite" style={s.text}>
+                <Text
+                  accessibilityLiveRegion="polite"
+                  style={[
+                    s.text,
+                    {
+                      color: result.correct ? "#DFB463" : "#FCA5A5",
+                      fontWeight: "700",
+                    },
+                  ]}
+                >
                   {result.message}
                 </Text>
                 {result.hint && (
-                  <Text style={s.text}>Petunjuk: {result.hint}</Text>
+                  <Text style={[s.text, { color: "#EFE6D5" }]}>
+                    Petunjuk: {result.hint}
+                  </Text>
                 )}
                 <Pressable disabled={busy} onPress={next} style={s.button}>
                   <Text style={s.buttonText}>

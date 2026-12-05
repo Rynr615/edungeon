@@ -6,7 +6,7 @@ export default function ModuleLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        contentStyle: { backgroundColor: "#ffffff" },
+        contentStyle: { backgroundColor: "#18110A" },
         animation: "slide_from_right",
       }}
     >

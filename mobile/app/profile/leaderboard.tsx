@@ -5,13 +5,18 @@ import {
   Text,
   TouchableOpacity,
   ActivityIndicator,
+  StatusBar,
+  Platform,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { profileService } from "../../services/profileService";
 import { LeaderboardUser } from "../../types/profile";
 import { useAuth } from "../../context/AuthContext";
 import { Icon } from "../../components/ui/Icon";
 import { LeaderboardTable } from "../../components/profile/LeaderboardTable";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 export default function LeaderboardScreen() {
   const router = useRouter();
@@ -40,29 +45,65 @@ export default function LeaderboardScreen() {
   }, []);
 
   return (
-    <View className="flex-1 bg-white">
+    <View style={{ flex: 1, backgroundColor: "#18110A" }}>
+      <StatusBar barStyle="light-content" backgroundColor="#140E08" />
+
       {/* Top Header Bar */}
-      <View className="pt-12 pb-3 px-6 flex-row items-center justify-between border-b border-gray-100 bg-white">
-        <TouchableOpacity
-          onPress={() => router.back()}
-          className="p-1.5 rounded-full bg-slate-100 border border-gray-200"
-          accessibilityLabel="Kembali"
+      <SafeAreaView
+        edges={["top"]}
+        style={{
+          backgroundColor: "#140E08",
+          borderBottomWidth: 1,
+          borderBottomColor: "#332518",
+        }}
+      >
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            paddingHorizontal: 20,
+            paddingVertical: 12,
+            maxWidth: 768,
+            width: "100%",
+            alignSelf: "center",
+          }}
         >
-          <Icon name="ChevronLeftIcon" variant="outline" size={20} color="#111827" />
-        </TouchableOpacity>
-        <Text
-          style={{ fontFamily: "DMSans_700Bold" }}
-          className="text-gray-900 text-xl tracking-tight"
-        >
-          Papan Peringkat
-        </Text>
-        <View className="w-8" />
-      </View>
+          <TouchableOpacity
+            onPress={() => router.back()}
+            activeOpacity={0.75}
+            accessibilityLabel="Kembali"
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 8,
+              backgroundColor: "#251A10",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Icon name="ChevronLeftIcon" variant="outline" size={20} color="#DFB463" />
+          </TouchableOpacity>
+          <Text
+            style={{
+              fontFamily: SERIF_FONT,
+              color: "#F5EDE0",
+              fontSize: 17,
+              letterSpacing: 1.2,
+            }}
+          >
+            PAPAN PERINGKAT
+          </Text>
+          <View style={{ width: 38 }} />
+        </View>
+      </SafeAreaView>
 
       {loading && !refreshing ? (
-        <View className="flex-1 py-20 items-center justify-center">
-          <ActivityIndicator size="large" color="#0284c7" />
-          <Text className="text-gray-500 font-mono text-xs mt-3">
+        <View style={{ flex: 1, paddingVertical: 80, alignItems: "center", justifyContent: "center" }}>
+          <ActivityIndicator size="large" color="#DFB463" />
+          <Text style={{ color: "#A89578", fontSize: 12.5, marginTop: 12 }}>
             Memuat Papan Peringkat...
           </Text>
         </View>
@@ -81,20 +122,60 @@ export default function LeaderboardScreen() {
 
       {/* Floating User Rank Banner */}
       {userRank && (
-        <View className="absolute bottom-5 left-5 right-5 bg-gray-900 border border-gray-800 p-4 rounded-2xl shadow-xl flex-row items-center justify-between">
-          <View className="flex-row items-center">
-            <View className="w-10 h-10 rounded-full bg-white/20 items-center justify-center mr-3 border border-white/30">
-              <Text className="text-white font-mono font-bold text-base">#{userRank}</Text>
+        <View
+          style={{
+            position: "absolute",
+            bottom: 20,
+            left: 20,
+            right: 20,
+            backgroundColor: "#1E150D",
+            borderWidth: 1.5,
+            borderColor: "#B68E4C",
+            padding: 14,
+            borderRadius: 12,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", flex: 1, marginRight: 10 }}>
+            <View
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 20,
+                backgroundColor: "#521B20",
+                borderWidth: 1,
+                borderColor: "#B68943",
+                alignItems: "center",
+                justifyContent: "center",
+                marginRight: 12,
+              }}
+            >
+              <Text style={{ color: "#F3D38D", fontWeight: "700", fontSize: 14 }}>
+                #{userRank}
+              </Text>
             </View>
-            <View>
-              <Text className="text-white font-bold text-sm">Posisi Peringkat Kamu</Text>
-              <Text className="text-gray-300 font-mono text-xs">
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontFamily: SERIF_FONT, color: "#F5EDE0", fontSize: 14 }}>
+                Posisi Peringkat Kamu
+              </Text>
+              <Text style={{ color: "#A89578", fontSize: 11.5, marginTop: 2 }}>
                 Total {userProfile?.total_exp || 0} EXP terkumpul
               </Text>
             </View>
           </View>
-          <View className="bg-amber-400 px-3 py-1 rounded-full">
-            <Text className="text-amber-950 font-bold text-xs">Top Siswa</Text>
+          <View
+            style={{
+              backgroundColor: "#DFB463",
+              paddingHorizontal: 10,
+              paddingVertical: 5,
+              borderRadius: 6,
+            }}
+          >
+            <Text style={{ color: "#18110A", fontWeight: "700", fontSize: 11 }}>
+              Top Siswa
+            </Text>
           </View>
         </View>
       )}

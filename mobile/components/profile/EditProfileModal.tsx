@@ -8,8 +8,11 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   Alert,
+  Platform,
 } from "react-native";
 import { Icon } from "../ui/Icon";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 interface EditProfileModalProps {
   visible: boolean;
@@ -72,68 +75,160 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <View className="flex-1 bg-black/50 justify-end">
-        <View className="bg-white rounded-t-3xl p-6 shadow-2xl">
-          <View className="flex-row justify-between items-center mb-4">
-            <Text className="font-mono font-bold text-lg text-gray-900">
+      <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)", justifyContent: "flex-end" }}>
+        <View
+          style={{
+            backgroundColor: "#1E150D",
+            borderTopWidth: 1.5,
+            borderTopColor: "#B68E4C",
+            borderTopLeftRadius: 24,
+            borderTopRightRadius: 24,
+            padding: 24,
+            paddingBottom: 32,
+          }}
+        >
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: 18,
+            }}
+          >
+            <Text style={{ fontFamily: SERIF_FONT, fontSize: 18, color: "#F5EDE0" }}>
               Ubah Informasi Pribadi
             </Text>
-            <TouchableOpacity onPress={onClose}>
-              <Icon name="XMarkIcon" variant="outline" size={22} color="#6b7280" />
+            <TouchableOpacity
+              onPress={onClose}
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 17,
+                backgroundColor: "#251A10",
+                borderWidth: 1,
+                borderColor: "#5E482C",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <Icon name="XMarkIcon" variant="outline" size={18} color="#DFB463" />
             </TouchableOpacity>
           </View>
 
           {/* Input Nama Lengkap */}
-          <Text className="font-mono text-gray-700 text-xs font-semibold mb-1">Nama Lengkap</Text>
+          <Text style={{ color: "#EFE6D5", fontSize: 12.5, fontWeight: "500", marginBottom: 6 }}>
+            Nama Lengkap
+          </Text>
           <TextInput
             value={nama}
             onChangeText={setNama}
             placeholder="Masukkan nama lengkap"
-            placeholderTextColor="#9ca3af"
-            className="bg-gray-100 border border-gray-300 rounded-xl px-4 py-2.5 font-mono text-sm mb-3 text-gray-900"
+            placeholderTextColor="#7A6A55"
+            style={{
+              backgroundColor: "#160F09",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              borderRadius: 8,
+              paddingHorizontal: 14,
+              paddingVertical: 11,
+              fontSize: 13.5,
+              marginBottom: 14,
+              color: "#F5EDE0",
+            }}
           />
 
           {/* Input Nama Panggilan */}
-          <Text className="font-mono text-gray-700 text-xs font-semibold mb-1">Nama Panggilan</Text>
+          <Text style={{ color: "#EFE6D5", fontSize: 12.5, fontWeight: "500", marginBottom: 6 }}>
+            Nama Panggilan
+          </Text>
           <TextInput
             value={namaPanggilan}
             onChangeText={setNamaPanggilan}
             placeholder="Masukkan nama panggilan"
-            placeholderTextColor="#9ca3af"
-            className="bg-gray-100 border border-gray-300 rounded-xl px-4 py-2.5 font-mono text-sm mb-3 text-gray-900"
+            placeholderTextColor="#7A6A55"
+            style={{
+              backgroundColor: "#160F09",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              borderRadius: 8,
+              paddingHorizontal: 14,
+              paddingVertical: 11,
+              fontSize: 13.5,
+              marginBottom: 14,
+              color: "#F5EDE0",
+            }}
           />
 
           {/* Input Kelas */}
-          <Text className="font-mono text-gray-700 text-xs font-semibold mb-1">Kelas</Text>
+          <Text style={{ color: "#EFE6D5", fontSize: 12.5, fontWeight: "500", marginBottom: 6 }}>
+            Kelas
+          </Text>
           <TextInput
             value={kelas}
             onChangeText={setKelas}
             placeholder="Contoh: X IPA 1"
-            placeholderTextColor="#9ca3af"
-            className="bg-gray-100 border border-gray-300 rounded-xl px-4 py-2.5 font-mono text-sm mb-3 text-gray-900"
+            placeholderTextColor="#7A6A55"
+            style={{
+              backgroundColor: "#160F09",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              borderRadius: 8,
+              paddingHorizontal: 14,
+              paddingVertical: 11,
+              fontSize: 13.5,
+              marginBottom: 14,
+              color: "#F5EDE0",
+            }}
           />
 
           {/* Input No HP */}
-          <Text className="font-mono text-gray-700 text-xs font-semibold mb-1">No. HP / WhatsApp</Text>
+          <Text style={{ color: "#EFE6D5", fontSize: 12.5, fontWeight: "500", marginBottom: 6 }}>
+            No. HP / WhatsApp
+          </Text>
           <TextInput
             value={noHp}
             onChangeText={setNoHp}
             placeholder="08xxxxxxxxxx"
-            placeholderTextColor="#9ca3af"
+            placeholderTextColor="#7A6A55"
             keyboardType="phone-pad"
-            className="bg-gray-100 border border-gray-300 rounded-xl px-4 py-2.5 font-mono text-sm mb-6 text-gray-900"
+            style={{
+              backgroundColor: "#160F09",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              borderRadius: 8,
+              paddingHorizontal: 14,
+              paddingVertical: 11,
+              fontSize: 13.5,
+              marginBottom: 22,
+              color: "#F5EDE0",
+            }}
           />
 
           {/* Save Button */}
           <TouchableOpacity
             onPress={handleSave}
             disabled={saving}
-            className="bg-gray-900 py-3.5 rounded-xl items-center mb-4"
+            activeOpacity={0.85}
+            style={{
+              backgroundColor: "#DFB463",
+              paddingVertical: 14,
+              borderRadius: 8,
+              alignItems: "center",
+            }}
           >
             {saving ? (
-              <ActivityIndicator color="#ffffff" />
+              <ActivityIndicator color="#18110A" />
             ) : (
-              <Text className="font-mono text-white font-bold text-base">Simpan Perubahan</Text>
+              <Text
+                style={{
+                  color: "#18110A",
+                  fontWeight: "700",
+                  fontSize: 13.5,
+                  letterSpacing: 1.2,
+                }}
+              >
+                SIMPAN PERUBAHAN
+              </Text>
             )}
           </TouchableOpacity>
         </View>

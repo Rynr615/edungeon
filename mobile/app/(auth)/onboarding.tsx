@@ -1,26 +1,71 @@
 // mobile/app/(auth)/onboarding.tsx
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
-  TextInput,
   TouchableOpacity,
   Alert,
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  StatusBar,
+  Animated,
+  Easing,
 } from "react-native";
-import Svg, { Path, Circle } from "react-native-svg";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Svg, { Path } from "react-native-svg";
 import { useAuth } from "../../context/AuthContext";
+import { AuthInput } from "../../components/auth/AuthInput";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 export default function OnboardingScreen() {
   const [nama, setNama] = useState("");
   const [username, setUsername] = useState("");
   const [kelas, setKelas] = useState("X IPA 1");
-  const [focusedField, setFocusedField] = useState<"nama" | "username" | "kelas" | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { submitOnboardingData } = useAuth();
+
+  const entranceOpacity = useRef(new Animated.Value(0)).current;
+  const entranceTranslateY = useRef(new Animated.Value(10)).current;
+  const crestFloatY = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(entranceOpacity, {
+        toValue: 1,
+        duration: 420,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+      Animated.timing(entranceTranslateY, {
+        toValue: 0,
+        duration: 420,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+    ]).start();
+
+    const floatLoop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(crestFloatY, {
+          toValue: -3,
+          duration: 1800,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: true,
+        }),
+        Animated.timing(crestFloatY, {
+          toValue: 2,
+          duration: 1800,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: true,
+        }),
+      ])
+    );
+    floatLoop.start();
+    return () => floatLoop.stop();
+  }, [entranceOpacity, entranceTranslateY, crestFloatY]);
 
   const handleSubmit = async () => {
     if (!nama.trim() || !username.trim() || !kelas.trim()) {
@@ -38,144 +83,217 @@ export default function OnboardingScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white">
-      {/* Decorative SVG Background Curves matching auth theme */}
-      <View className="absolute top-0 left-0 right-0 bottom-0 pointer-events-none">
-        <Svg width="100%" height="100%" viewBox="0 0 400 800">
-          <Circle cx="200" cy="-60" r="320" stroke="#E8ECF4" strokeWidth="2" fill="none" />
-          <Circle cx="160" cy="-90" r="280" stroke="#F1F4FF" strokeWidth="1.5" fill="none" />
-          <Path d="M-50 620 L150 780" stroke="#F1F4FF" strokeWidth="1.5" />
-          <Path d="M60 580 L60 850" stroke="#F1F4FF" strokeWidth="1.5" />
-          <Path d="M-20 700 L140 600" stroke="#F1F4FF" strokeWidth="1" />
-        </Svg>
-      </View>
-
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#18110A" }} edges={["top", "bottom"]}>
+      <StatusBar barStyle="light-content" backgroundColor="#18110A" />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
-        className="flex-1"
+        style={{ flex: 1 }}
       >
         <ScrollView
-          contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}
-          className="flex-1 px-8"
+          contentContainerStyle={{
+            flexGrow: 1,
+            paddingHorizontal: 24,
+            paddingTop: 18,
+            paddingBottom: 16,
+            justifyContent: "space-between",
+          }}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          {/* Header Title: Lengkapi Biodata */}
-          <View className="items-center mb-8 mt-12">
+          <Animated.View
+            style={{
+              opacity: entranceOpacity,
+              transform: [{ translateY: entranceTranslateY }],
+            }}
+          >
+            {/* Top Tagline */}
             <Text
-              style={{ fontFamily: "Poppins_700Bold", color: "#1F41BB" }}
-              className="text-3xl text-center mb-2"
-            >
-              Lengkapi Biodata
-            </Text>
-            <Text
-              style={{ fontFamily: "Poppins_500Medium", color: "#494949" }}
-              className="text-sm text-center px-4"
-            >
-              Lengkapi data diri kamu untuk memulai petualangan di Edungeon
-            </Text>
-          </View>
-
-          {/* Form Input: Nama Lengkap */}
-          <View className="mb-5">
-            <TextInput
               style={{
-                fontFamily: "Poppins_500Medium",
-                fontSize: 14,
-                color: "#000000",
-                backgroundColor: focusedField === "nama" ? "#FFFFFF" : "#F1F4FF",
-                borderColor: focusedField === "nama" ? "#1F41BB" : "#F1F4FF",
-                borderWidth: 2,
-                borderRadius: 10,
-                height: 58,
-                paddingHorizontal: 16,
+                color: "#C89E55",
+                fontSize: 10.5,
+                letterSpacing: 3.5,
+                fontWeight: "600",
+                textAlign: "center",
               }}
-              placeholder="Nama Lengkap"
-              placeholderTextColor="#626262"
+            >
+              REGISTRASI PETUALANG
+            </Text>
+
+            {/* Emblem Perisai Petualang */}
+            <View style={{ alignItems: "center", marginTop: 18, marginBottom: 18 }}>
+              <View
+                style={{
+                  width: 96,
+                  height: 96,
+                  borderRadius: 48,
+                  borderWidth: 1,
+                  borderColor: "rgba(200, 158, 85, 0.35)",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <View
+                  style={{
+                    width: 84,
+                    height: 84,
+                    borderRadius: 42,
+                    borderWidth: 1,
+                    borderColor: "rgba(200, 158, 85, 0.85)",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Animated.View style={{ transform: [{ translateY: crestFloatY }] }}>
+                    <Svg width={32} height={32} viewBox="0 0 24 24" fill="none">
+                      <Path
+                        d="M12 2.5L4.5 5.5V11.5C4.5 16.5 7.7 20.6 12 21.8C16.3 20.6 19.5 16.5 19.5 11.5V5.5L12 2.5Z"
+                        stroke="#DFB463"
+                        strokeWidth={1.5}
+                        strokeLinejoin="round"
+                      />
+                      <Path
+                        d="M9 12l2 2 4-4"
+                        stroke="#DFB463"
+                        strokeWidth={1.6}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </Svg>
+                  </Animated.View>
+                </View>
+              </View>
+            </View>
+
+            {/* Header Title & Subtitle */}
+            <Text
+              style={{
+                fontFamily: SERIF_FONT,
+                color: "#F5EDE0",
+                fontSize: 25,
+                letterSpacing: 2.2,
+                textAlign: "center",
+              }}
+            >
+              LENGKAPI BIODATA
+            </Text>
+            <Text
+              style={{
+                fontFamily: SERIF_FONT,
+                color: "#B5A895",
+                fontSize: 13.5,
+                textAlign: "center",
+                marginTop: 8,
+                paddingHorizontal: 8,
+                lineHeight: 20,
+              }}
+            >
+              Lengkapi data diri kamu untuk memulai petualangan di Edungeon.
+            </Text>
+
+            {/* Ornamental Divider */}
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                marginTop: 22,
+                marginBottom: 22,
+              }}
+            >
+              <View style={{ flex: 1, height: 1, backgroundColor: "#3D2F20" }} />
+              <View
+                style={{
+                  width: 6,
+                  height: 6,
+                  backgroundColor: "#C89E55",
+                  transform: [{ rotate: "45deg" }],
+                  marginHorizontal: 14,
+                }}
+              />
+              <View style={{ flex: 1, height: 1, backgroundColor: "#3D2F20" }} />
+            </View>
+
+            {/* Form Inputs */}
+            <AuthInput
+              label="Nama Lengkap"
+              icon="user"
+              placeholder="Masukkan nama lengkap"
               value={nama}
               onChangeText={setNama}
-              onFocus={() => setFocusedField("nama")}
-              onBlur={() => setFocusedField(null)}
             />
-          </View>
 
-          {/* Form Input: Username */}
-          <View className="mb-5">
-            <TextInput
-              style={{
-                fontFamily: "Poppins_500Medium",
-                fontSize: 14,
-                color: "#000000",
-                backgroundColor: focusedField === "username" ? "#FFFFFF" : "#F1F4FF",
-                borderColor: focusedField === "username" ? "#1F41BB" : "#F1F4FF",
-                borderWidth: 2,
-                borderRadius: 10,
-                height: 58,
-                paddingHorizontal: 16,
-              }}
-              placeholder="Username"
-              placeholderTextColor="#626262"
+            <AuthInput
+              label="Username"
+              icon="at"
+              placeholder="Masukkan username"
               value={username}
               onChangeText={setUsername}
-              onFocus={() => setFocusedField("username")}
-              onBlur={() => setFocusedField(null)}
               autoCapitalize="none"
             />
-          </View>
 
-          {/* Form Input: Kelas */}
-          <View className="mb-8">
-            <TextInput
-              style={{
-                fontFamily: "Poppins_500Medium",
-                fontSize: 14,
-                color: "#000000",
-                backgroundColor: focusedField === "kelas" ? "#FFFFFF" : "#F1F4FF",
-                borderColor: focusedField === "kelas" ? "#1F41BB" : "#F1F4FF",
-                borderWidth: 2,
-                borderRadius: 10,
-                height: 58,
-                paddingHorizontal: 16,
-              }}
+            <AuthInput
+              label="Kelas"
+              icon="school"
               placeholder="Kelas (contoh: X IPA 1)"
-              placeholderTextColor="#626262"
               value={kelas}
               onChangeText={setKelas}
-              onFocus={() => setFocusedField("kelas")}
-              onBlur={() => setFocusedField(null)}
             />
-          </View>
 
-          {/* Primary Button: Mulai Berpetualang */}
-          <TouchableOpacity
-            style={{
-              backgroundColor: "#1F41BB",
-              height: 58,
-              borderRadius: 10,
-              shadowColor: "#1F41BB",
-              shadowOffset: { width: 0, height: 8 },
-              shadowOpacity: 0.35,
-              shadowRadius: 10,
-              elevation: 8,
-            }}
-            className="items-center justify-center mb-10"
-            onPress={handleSubmit}
-            disabled={isSubmitting}
-            activeOpacity={0.8}
-          >
-            {isSubmitting ? (
-              <ActivityIndicator color="#ffffff" size="small" />
-            ) : (
-              <Text
-                style={{ fontFamily: "Poppins_700Bold" }}
-                className="text-white text-lg"
-              >
-                Mulai Berpetualang
-              </Text>
-            )}
-          </TouchableOpacity>
+            {/* Primary Gold Button: MULAI BERPETUALANG */}
+            <TouchableOpacity
+              onPress={handleSubmit}
+              disabled={isSubmitting}
+              activeOpacity={0.85}
+              style={{
+                backgroundColor: "#DFB463",
+                height: 50,
+                borderRadius: 8,
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                marginTop: 8,
+              }}
+            >
+              {isSubmitting ? (
+                <ActivityIndicator color="#18110A" size="small" />
+              ) : (
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                  <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
+                    <Path
+                      d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"
+                      fill="#18110A"
+                    />
+                  </Svg>
+                  <Text
+                    style={{
+                      color: "#18110A",
+                      fontSize: 13.5,
+                      fontWeight: "700",
+                      letterSpacing: 1.5,
+                    }}
+                  >
+                    MULAI BERPETUALANG
+                  </Text>
+                </View>
+              )}
+            </TouchableOpacity>
+          </Animated.View>
+
+          {/* Bottom Footer */}
+          <View style={{ paddingTop: 28, paddingBottom: 8 }}>
+            <Text
+              style={{
+                color: "#8C7144",
+                fontSize: 10,
+                letterSpacing: 3,
+                fontWeight: "600",
+                textAlign: "center",
+              }}
+            >
+              ILMU ADALAH KEKUATAN
+            </Text>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </View>
+    </SafeAreaView>
   );
 }

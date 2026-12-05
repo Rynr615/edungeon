@@ -15,7 +15,10 @@ export const getProfile = async (req: AuthRequest, res: Response): Promise<void>
       return;
     }
 
-    const userDoc = await db.collection("tb_user").doc(uid).get();
+    const [userDoc, battleDoc] = await Promise.all([
+      db.collection("tb_user").doc(uid).get(),
+      db.collection("tb_progres_siswa").doc(`battle_${uid}`).get(),
+    ]);
 
     if (!userDoc.exists) {
       res.status(200).json({
@@ -39,6 +42,16 @@ export const getProfile = async (req: AuthRequest, res: Response): Promise<void>
     // Hitung Akurasi %
     const akurasi = jumlahJawaban > 0 ? Math.round((jumlahBenar / jumlahJawaban) * 100) : 0;
 
+    // Hitung Current Stage dari run aktif di tb_progres_siswa/battle_${uid}
+    let highestStage = typeof userData.highest_stage === "string" ? userData.highest_stage : "1-1";
+    const battleRun = battleDoc.exists ? battleDoc.data()?.battle : undefined;
+    if (battleRun && battleRun.moduleId) {
+      const modMatch = String(battleRun.moduleId).match(/\d+/);
+      const modNum = modMatch ? Number(modMatch[0]) : 1;
+      const stageNum = Number(battleRun.stage || 1);
+      highestStage = `${modNum}-${stageNum}`;
+    }
+
     const computedProfile = {
       ...userData,
       total_exp: totalExp,
@@ -46,6 +59,7 @@ export const getProfile = async (req: AuthRequest, res: Response): Promise<void>
       exp_in_level: expInLevel,
       next_level_exp: nextLevelExp,
       akurasi,
+      highest_stage: highestStage,
       monster_dikalahkan: Number(userData.monster_dikalahkan || 0),
       boss_dikalahkan: Number(userData.boss_dikalahkan || 0),
       avatar: userData.avatar || "knight",

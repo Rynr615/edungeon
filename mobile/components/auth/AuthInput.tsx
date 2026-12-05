@@ -5,7 +5,7 @@ import Svg, { Path, Rect, Circle } from "react-native-svg";
 
 interface AuthInputProps extends Omit<TextInputProps, "style"> {
   label: string;
-  icon: "email" | "key";
+  icon: "email" | "key" | "user" | "at" | "school";
   isPassword?: boolean;
 }
 
@@ -63,11 +63,48 @@ export function AuthInput({
                 strokeLinejoin="round"
               />
             </Svg>
-          ) : (
+          ) : icon === "key" ? (
             <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
               <Circle cx="7.5" cy="15.5" r="4.5" stroke="#B89352" strokeWidth={1.6} />
               <Path
                 d="M10.8 12.2L20 3M17 6l2.5 2.5M14.5 8.5L17 11"
+                stroke="#B89352"
+                strokeWidth={1.6}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </Svg>
+          ) : icon === "user" ? (
+            <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
+              <Circle cx="12" cy="8" r="4" stroke="#B89352" strokeWidth={1.6} />
+              <Path
+                d="M4.5 20c1.4-3.6 4.2-5 7.5-5s6.1 1.4 7.5 5"
+                stroke="#B89352"
+                strokeWidth={1.6}
+                strokeLinecap="round"
+              />
+            </Svg>
+          ) : icon === "at" ? (
+            <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
+              <Circle cx="12" cy="12" r="4" stroke="#B89352" strokeWidth={1.6} />
+              <Path
+                d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"
+                stroke="#B89352"
+                strokeWidth={1.6}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </Svg>
+          ) : (
+            <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
+              <Path
+                d="M2 10l10-5 10 5-10 5-10-5Z"
+                stroke="#B89352"
+                strokeWidth={1.6}
+                strokeLinejoin="round"
+              />
+              <Path
+                d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"
                 stroke="#B89352"
                 strokeWidth={1.6}
                 strokeLinecap="round"

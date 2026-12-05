@@ -1,5 +1,5 @@
 // mobile/app/profile/cards.tsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -8,11 +8,18 @@ import {
   ActivityIndicator,
   Modal,
   RefreshControl,
+  StatusBar,
+  Animated,
+  Easing,
+  Platform,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { profileService } from "../../services/profileService";
 import { CardCollectionItem } from "../../types/profile";
 import { Icon } from "../../components/ui/Icon";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 export default function CardsCatalogScreen() {
   const router = useRouter();
@@ -21,6 +28,9 @@ export default function CardsCatalogScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [activeModalCard, setActiveModalCard] = useState<CardCollectionItem | null>(null);
+
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(8)).current;
 
   const fetchCards = async () => {
     try {
@@ -38,6 +48,27 @@ export default function CardsCatalogScreen() {
   useEffect(() => {
     fetchCards();
   }, []);
+
+  useEffect(() => {
+    if (!loading) {
+      fadeAnim.setValue(0);
+      slideAnim.setValue(8);
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 1,
+          duration: 320,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.timing(slideAnim, {
+          toValue: 0,
+          duration: 320,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]).start();
+    }
+  }, [loading, fadeAnim, slideAnim]);
 
   const classFilters = [
     { id: "semua", label: "Semua" },
@@ -59,27 +90,71 @@ export default function CardsCatalogScreen() {
   const unlockedCount = cards.filter((c) => c.unlocked).length;
 
   return (
-    <View className="flex-1 bg-white">
+    <View style={{ flex: 1, backgroundColor: "#18110A" }}>
+      <StatusBar barStyle="light-content" backgroundColor="#140E08" />
+
       {/* Top Header Bar */}
-      <View className="pt-12 pb-3 px-6 flex-row items-center justify-between border-b border-gray-100 bg-white">
-        <TouchableOpacity
-          onPress={() => router.back()}
-          className="p-1.5 rounded-full bg-slate-100 border border-gray-200"
-          accessibilityLabel="Kembali"
+      <SafeAreaView
+        edges={["top"]}
+        style={{
+          backgroundColor: "#140E08",
+          borderBottomWidth: 1,
+          borderBottomColor: "#332518",
+        }}
+      >
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            paddingHorizontal: 20,
+            paddingVertical: 12,
+            maxWidth: 768,
+            width: "100%",
+            alignSelf: "center",
+          }}
         >
-          <Icon name="ChevronLeftIcon" variant="outline" size={20} color="#111827" />
-        </TouchableOpacity>
-        <Text
-          style={{ fontFamily: "DMSans_700Bold" }}
-          className="text-gray-900 text-xl tracking-tight"
-        >
-          Koleksi Kartu Buff
-        </Text>
-        <View className="w-8" />
-      </View>
+          <TouchableOpacity
+            onPress={() => router.back()}
+            activeOpacity={0.75}
+            accessibilityLabel="Kembali"
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 8,
+              backgroundColor: "#251A10",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Icon name="ChevronLeftIcon" variant="outline" size={20} color="#DFB463" />
+          </TouchableOpacity>
+          <Text
+            style={{
+              fontFamily: SERIF_FONT,
+              color: "#F5EDE0",
+              fontSize: 17,
+              letterSpacing: 1.2,
+            }}
+          >
+            KOLEKSI KARTU BUFF
+          </Text>
+          <View style={{ width: 38 }} />
+        </View>
+      </SafeAreaView>
 
       <ScrollView
-        className="flex-1 px-6 pt-4"
+        style={{ flex: 1, backgroundColor: "#18110A" }}
+        contentContainerStyle={{
+          paddingHorizontal: 20,
+          paddingTop: 16,
+          paddingBottom: 32,
+          maxWidth: 768,
+          width: "100%",
+          alignSelf: "center",
+        }}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
@@ -88,16 +163,34 @@ export default function CardsCatalogScreen() {
               setRefreshing(true);
               fetchCards();
             }}
-            tintColor="#0284c7"
+            tintColor="#DFB463"
+            colors={["#DFB463"]}
           />
         }
       >
-        {/* Banner Summary (Matching Mockup style #dde3ea) */}
-        <View className="bg-[#dde3ea] rounded-2xl p-4 mb-4">
-          <Text className="text-gray-900 font-bold text-base mb-0.5">
+        {/* Banner Summary */}
+        <View
+          style={{
+            backgroundColor: "#1E150D",
+            borderWidth: 1.2,
+            borderColor: "#B68E4C",
+            borderRadius: 12,
+            padding: 16,
+            marginBottom: 16,
+          }}
+        >
+          <Text
+            style={{
+              fontFamily: SERIF_FONT,
+              color: "#F5EDE0",
+              fontSize: 17,
+              letterSpacing: 0.8,
+              marginBottom: 4,
+            }}
+          >
             Katalog 12 Kartu Roguelike
           </Text>
-          <Text className="font-mono text-gray-700 text-xs">
+          <Text style={{ color: "#A89578", fontSize: 12 }}>
             {unlockedCount} dari {cards.length || 12} Kartu Buff Terbuka untuk Pertarungan
           </Text>
         </View>
@@ -106,7 +199,7 @@ export default function CardsCatalogScreen() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          className="flex-row mb-4 pb-1"
+          contentContainerStyle={{ gap: 8, paddingBottom: 16 }}
         >
           {classFilters.map((f) => {
             const isSelected = selectedClass === f.id;
@@ -114,16 +207,22 @@ export default function CardsCatalogScreen() {
               <TouchableOpacity
                 key={f.id}
                 onPress={() => setSelectedClass(f.id)}
-                className={`px-3.5 py-1.5 rounded-xl mr-2 border ${
-                  isSelected
-                    ? "bg-gray-900 border-gray-900"
-                    : "bg-[#dde1e6] border-transparent"
-                }`}
+                activeOpacity={0.8}
+                style={{
+                  paddingHorizontal: 14,
+                  paddingVertical: 8,
+                  borderRadius: 8,
+                  backgroundColor: isSelected ? "#DFB463" : "#1E150D",
+                  borderWidth: 1,
+                  borderColor: isSelected ? "#DFB463" : "#3D2E1E",
+                }}
               >
                 <Text
-                  className={`font-mono text-xs font-semibold ${
-                    isSelected ? "text-white" : "text-gray-800"
-                  }`}
+                  style={{
+                    fontSize: 12,
+                    fontWeight: isSelected ? "700" : "600",
+                    color: isSelected ? "#18110A" : "#A89578",
+                  }}
                 >
                   {f.label}
                 </Text>
@@ -134,14 +233,22 @@ export default function CardsCatalogScreen() {
 
         {/* 2-Column Grid */}
         {loading && !refreshing ? (
-          <View className="py-20 items-center justify-center">
-            <ActivityIndicator size="large" color="#0284c7" />
-            <Text className="text-gray-500 font-mono text-xs mt-3">
+          <View style={{ paddingVertical: 80, alignItems: "center", justifyContent: "center" }}>
+            <ActivityIndicator size="large" color="#DFB463" />
+            <Text style={{ color: "#A89578", fontSize: 12.5, marginTop: 12 }}>
               Memuat Koleksi Kartu...
             </Text>
           </View>
         ) : (
-          <View className="flex-row flex-wrap justify-between mb-16">
+          <Animated.View
+            style={{
+              opacity: fadeAnim,
+              transform: [{ translateY: slideAnim }],
+              flexDirection: "row",
+              flexWrap: "wrap",
+              justifyContent: "space-between",
+            }}
+          >
             {filteredCards.map((card) => {
               const isUnlocked = card.unlocked;
 
@@ -149,55 +256,97 @@ export default function CardsCatalogScreen() {
                 <TouchableOpacity
                   key={card.id_kartu}
                   onPress={() => setActiveModalCard(card)}
-                  activeOpacity={0.8}
-                  className={`w-[48%] h-48 rounded-2xl p-3.5 mb-3 flex-col justify-between border ${
-                    isUnlocked
-                      ? "bg-white border-gray-200 shadow-xs"
-                      : "bg-gray-100 border-gray-200 opacity-60"
-                  }`}
+                  activeOpacity={0.82}
+                  style={{
+                    width: "48.2%",
+                    height: 186,
+                    borderRadius: 12,
+                    padding: 14,
+                    marginBottom: 12,
+                    justifyContent: "space-between",
+                    backgroundColor: isUnlocked ? "#1E150D" : "#160F09",
+                    borderWidth: 1,
+                    borderColor: isUnlocked ? "#B68E4C" : "#33261A",
+                  }}
                 >
-                  <View className="flex-row justify-between items-center">
-                    <View className="bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
-                      <Text className="text-sky-700 font-mono font-bold text-[10px] uppercase">
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
+                  >
+                    <View
+                      style={{
+                        backgroundColor: isUnlocked ? "#251A10" : "#1E150D",
+                        borderWidth: 1,
+                        borderColor: isUnlocked ? "#5E482C" : "#33261A",
+                        paddingHorizontal: 8,
+                        paddingVertical: 3,
+                        borderRadius: 6,
+                      }}
+                    >
+                      <Text
+                        style={{
+                          color: isUnlocked ? "#DFB463" : "#7A6A55",
+                          fontWeight: "700",
+                          fontSize: 9.5,
+                          letterSpacing: 0.8,
+                          textTransform: "uppercase",
+                        }}
+                      >
                         {card.class_kartu}
                       </Text>
                     </View>
                     <Icon
                       name={isUnlocked ? "SparklesIcon" : "LockClosedIcon"}
                       variant="solid"
-                      size={13}
-                      color={isUnlocked ? "#eab308" : "#9ca3af"}
+                      size={14}
+                      color={isUnlocked ? "#DFB463" : "#6E5F4D"}
                     />
                   </View>
 
-                  <View className="items-center justify-center my-2">
+                  <View style={{ alignItems: "center", justifyContent: "center", marginVertical: 6 }}>
                     <View
-                      className={`w-14 h-14 rounded-2xl items-center justify-center ${
-                        isUnlocked
-                          ? "bg-sky-50 border border-sky-200"
-                          : "bg-gray-200"
-                      }`}
+                      style={{
+                        width: 54,
+                        height: 54,
+                        borderRadius: 12,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        backgroundColor: isUnlocked ? "#251A10" : "#1E150D",
+                        borderWidth: 1,
+                        borderColor: isUnlocked ? "#5E482C" : "#33261A",
+                      }}
                     >
                       <Icon
                         name={isUnlocked ? "BoltIcon" : "QuestionMarkCircleIcon"}
                         variant="solid"
-                        size={28}
-                        color={isUnlocked ? "#0284c7" : "#9ca3af"}
+                        size={26}
+                        color={isUnlocked ? "#DFB463" : "#6E5F4D"}
                       />
                     </View>
                   </View>
 
                   <View>
                     <Text
-                      className={`font-mono font-bold text-xs text-center mb-0.5 ${
-                        isUnlocked ? "text-gray-900" : "text-gray-400"
-                      }`}
+                      style={{
+                        fontFamily: SERIF_FONT,
+                        fontSize: 13,
+                        textAlign: "center",
+                        marginBottom: 2,
+                        color: isUnlocked ? "#F5EDE0" : "#7A6A55",
+                      }}
                       numberOfLines={1}
                     >
                       {isUnlocked ? card.nama_kartu : "Terkunci"}
                     </Text>
                     <Text
-                      className="font-mono text-gray-500 text-[10px] text-center"
+                      style={{
+                        color: isUnlocked ? "#A89578" : "#5E4F3E",
+                        fontSize: 10.5,
+                        textAlign: "center",
+                      }}
                       numberOfLines={1}
                     >
                       {card.tipe_efek || "Buff Roguelike"}
@@ -206,7 +355,7 @@ export default function CardsCatalogScreen() {
                 </TouchableOpacity>
               );
             })}
-          </View>
+          </Animated.View>
         )}
       </ScrollView>
 
@@ -217,39 +366,120 @@ export default function CardsCatalogScreen() {
         animationType="fade"
         onRequestClose={() => setActiveModalCard(null)}
       >
-        <View className="flex-1 bg-black/50 justify-center items-center px-6">
-          <View className="bg-white border border-gray-200 rounded-3xl p-6 w-full max-w-sm items-center shadow-2xl">
-            <View className="w-18 h-18 rounded-2xl border-2 border-sky-200 bg-sky-50 items-center justify-center mb-4">
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: "rgba(0,0,0,0.72)",
+            justifyContent: "center",
+            alignItems: "center",
+            paddingHorizontal: 24,
+          }}
+        >
+          <View
+            style={{
+              backgroundColor: "#1E150D",
+              borderWidth: 1.5,
+              borderColor: "#B68E4C",
+              borderRadius: 16,
+              padding: 24,
+              width: "100%",
+              maxWidth: 360,
+              alignItems: "center",
+            }}
+          >
+            <View
+              style={{
+                width: 68,
+                height: 68,
+                borderRadius: 14,
+                borderWidth: 1.5,
+                borderColor: activeModalCard?.unlocked ? "#DFB463" : "#5E482C",
+                backgroundColor: "#251A10",
+                alignItems: "center",
+                justifyContent: "center",
+                marginBottom: 14,
+              }}
+            >
               <Icon
                 name={activeModalCard?.unlocked ? "BoltIcon" : "QuestionMarkCircleIcon"}
                 variant="solid"
-                size={34}
-                color={activeModalCard?.unlocked ? "#0284c7" : "#9ca3af"}
+                size={32}
+                color={activeModalCard?.unlocked ? "#DFB463" : "#7A6A55"}
               />
             </View>
 
-            <View className="bg-sky-50 px-3 py-1 rounded-full border border-sky-200 mb-2">
-              <Text className="text-sky-700 font-mono font-bold text-xs uppercase tracking-wider">
+            <View
+              style={{
+                backgroundColor: "#251A10",
+                borderWidth: 1,
+                borderColor: "#5E482C",
+                paddingHorizontal: 12,
+                paddingVertical: 4,
+                borderRadius: 12,
+                marginBottom: 10,
+              }}
+            >
+              <Text
+                style={{
+                  color: "#C89E55",
+                  fontWeight: "700",
+                  fontSize: 10.5,
+                  letterSpacing: 1.2,
+                  textTransform: "uppercase",
+                }}
+              >
                 {activeModalCard?.class_kartu} • {activeModalCard?.tipe_efek || "Buff"}
               </Text>
             </View>
 
-            <Text className="text-gray-900 font-bold text-xl text-center mb-2">
-              {activeModalCard?.nama_kartu}
+            <Text
+              style={{
+                fontFamily: SERIF_FONT,
+                color: "#F5EDE0",
+                fontSize: 20,
+                textAlign: "center",
+                marginBottom: 8,
+              }}
+            >
+              {activeModalCard?.unlocked ? activeModalCard?.nama_kartu : "Kartu Terkunci"}
             </Text>
 
-            <Text className="font-mono text-gray-600 text-center text-xs leading-5 mb-5">
+            <Text
+              style={{
+                color: "#D8CCB8",
+                textAlign: "center",
+                fontSize: 12.5,
+                lineHeight: 19,
+                marginBottom: 20,
+              }}
+            >
               {activeModalCard?.deskripsi ||
                 (activeModalCard?.unlocked
                   ? "Kartu buff ini memperkuat karakter Anda selama ekspedisi dungeon."
-                  : "Buka kartu ini dengan mengalahkan musuh di stage dungeon.")}
+                  : "Buka kartu ini dengan mengalahkan Mid-Boss di stage dungeon.")}
             </Text>
 
             <TouchableOpacity
               onPress={() => setActiveModalCard(null)}
-              className="bg-gray-900 w-full py-3.5 rounded-xl items-center shadow-sm"
+              activeOpacity={0.85}
+              style={{
+                backgroundColor: "#DFB463",
+                width: "100%",
+                paddingVertical: 13,
+                borderRadius: 8,
+                alignItems: "center",
+              }}
             >
-              <Text className="text-white font-bold text-base">Tutup</Text>
+              <Text
+                style={{
+                  color: "#18110A",
+                  fontWeight: "700",
+                  fontSize: 13,
+                  letterSpacing: 1.2,
+                }}
+              >
+                TUTUP
+              </Text>
             </TouchableOpacity>
           </View>
         </View>

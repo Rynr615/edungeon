@@ -1,8 +1,10 @@
 // mobile/components/home/ModuleLockedModal.tsx
 import React from "react";
-import { View, Text, Modal, TouchableOpacity } from "react-native";
+import { View, Text, Modal, TouchableOpacity, Platform } from "react-native";
 import { Icon } from "../ui/Icon";
 import { COPY } from "../../constants/copy";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 interface ModuleLockedModalProps {
   visible: boolean;
@@ -24,34 +26,101 @@ export const ModuleLockedModal: React.FC<ModuleLockedModalProps> = ({
       visible={visible}
       onRequestClose={onClose}
     >
-      <View className="flex-1 bg-black/50 justify-center items-center px-6">
-        <View className="bg-white border border-gray-200 p-6 rounded-3xl w-full max-w-sm shadow-xl items-center">
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: "rgba(0,0,0,0.72)",
+          justifyContent: "center",
+          alignItems: "center",
+          paddingHorizontal: 24,
+        }}
+      >
+        <View
+          style={{
+            backgroundColor: "#1E150D",
+            borderWidth: 1.5,
+            borderColor: "#B68E4C",
+            padding: 24,
+            borderRadius: 16,
+            width: "100%",
+            maxWidth: 360,
+            alignItems: "center",
+          }}
+        >
           {/* Ikon Gembok Dungeon */}
-          <View className="w-16 h-16 rounded-full bg-amber-50 border border-amber-200 items-center justify-center mb-4">
-            <Icon name="LockClosedIcon" variant="solid" size={32} color="#d97706" />
+          <View
+            style={{
+              width: 66,
+              height: 66,
+              borderRadius: 33,
+              backgroundColor: "#251A10",
+              borderWidth: 1.5,
+              borderColor: "#B68E4C",
+              alignItems: "center",
+              justifyContent: "center",
+              marginBottom: 16,
+            }}
+          >
+            <Icon name="LockClosedIcon" variant="solid" size={30} color="#DFB463" />
           </View>
 
           <Text
-            style={{ fontFamily: "DMSans_700Bold" }}
-            className="text-gray-900 text-lg text-center mb-2"
+            style={{
+              fontFamily: SERIF_FONT,
+              color: "#F5EDE0",
+              fontSize: 19,
+              textAlign: "center",
+              marginBottom: 6,
+            }}
           >
             {COPY.home.lockedModal.title}
           </Text>
 
-          <Text className="font-mono text-sky-800 font-bold text-sm text-center mb-3">
+          <Text
+            style={{
+              color: "#DFB463",
+              fontWeight: "700",
+              fontSize: 14,
+              textAlign: "center",
+              marginBottom: 12,
+            }}
+          >
             {moduleTitle}
           </Text>
 
-          <Text className="font-mono text-gray-600 text-xs text-center leading-relaxed mb-6">
+          <Text
+            style={{
+              color: "#A89578",
+              fontSize: 12.5,
+              textAlign: "center",
+              lineHeight: 19,
+              marginBottom: 22,
+            }}
+          >
             {COPY.home.lockedModal.desc(prerequisiteTitle)}
           </Text>
 
           <TouchableOpacity
             onPress={onClose}
-            className="w-full bg-[#1b1410] py-3.5 rounded-xl items-center justify-center active:opacity-80"
+            activeOpacity={0.85}
+            style={{
+              width: "100%",
+              backgroundColor: "#DFB463",
+              paddingVertical: 13,
+              borderRadius: 8,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
           >
-            <Text className="font-mono text-white font-bold text-xs">
-              {COPY.home.lockedModal.actionButton}
+            <Text
+              style={{
+                color: "#18110A",
+                fontWeight: "700",
+                fontSize: 13,
+                letterSpacing: 1.2,
+              }}
+            >
+              {COPY.home.lockedModal.actionButton.toUpperCase()}
             </Text>
           </TouchableOpacity>
         </View>

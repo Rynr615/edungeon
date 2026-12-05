@@ -49,18 +49,26 @@ function RootLayoutNav() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-white justify-center items-center">
-        <ActivityIndicator size="large" color="#0284c7" />
+      <View style={{ flex: 1, backgroundColor: "#18110A", justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size="large" color="#DFB463" />
       </View>
     );
   }
 
   if (user && profileError && !userProfile) {
     return (
-      <View className="flex-1 justify-center px-6 gap-4 bg-white">
-        <Text accessibilityRole="alert">{profileError}</Text>
-        <Pressable accessibilityRole="button" onPress={fetchProfile} className="p-4 bg-gray-900 rounded-lg">
-          <Text className="text-center text-white">Coba lagi</Text>
+      <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: 24, gap: 16, backgroundColor: "#18110A" }}>
+        <Text accessibilityRole="alert" style={{ color: "#FCA5A5", textAlign: "center", fontSize: 14 }}>
+          {profileError}
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          onPress={fetchProfile}
+          style={{ padding: 14, backgroundColor: "#DFB463", borderRadius: 8 }}
+        >
+          <Text style={{ textAlign: "center", color: "#18110A", fontWeight: "700", letterSpacing: 1 }}>
+            COBA LAGI
+          </Text>
         </Pressable>
       </View>
     );
@@ -100,8 +108,8 @@ export default function RootLayout() {
 
   if (!fontsLoaded) {
     return (
-      <View className="flex-1 bg-white justify-center items-center">
-        <ActivityIndicator size="large" color="#111827" />
+      <View style={{ flex: 1, backgroundColor: "#18110A", justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size="large" color="#DFB463" />
       </View>
     );
   }

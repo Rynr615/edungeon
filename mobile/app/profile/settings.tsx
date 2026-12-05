@@ -1,5 +1,5 @@
 // mobile/app/profile/settings.tsx
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -8,12 +8,19 @@ import {
   Switch,
   ActivityIndicator,
   Alert,
+  StatusBar,
+  Animated,
+  Easing,
+  Platform,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { useAuth } from "../../context/AuthContext";
 import { profileService } from "../../services/profileService";
 import { Icon } from "../../components/ui/Icon";
 import { useAudio } from "../../context/AudioContext";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 export default function SettingsScreen() {
   const router = useRouter();
@@ -23,6 +30,26 @@ export default function SettingsScreen() {
   const [audioAktif, setAudioAktif] = useState(audioEnabled);
   const [volume, setVolume] = useState(ctxVolume);
   const [saving, setSaving] = useState(false);
+
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(8)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 320,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+      Animated.timing(slideAnim, {
+        toValue: 0,
+        duration: 320,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, [fadeAnim, slideAnim]);
 
   const volumePresets = [
     { label: "Mute", val: 0.0 },
@@ -65,132 +92,328 @@ export default function SettingsScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white">
-      {/* Top App Bar */}
-      <View className="pt-12 pb-4 px-6 flex-row items-center justify-between border-b border-gray-100 bg-white">
-        <TouchableOpacity
-          onPress={() => router.back()}
-          className="w-10 h-10 rounded-full bg-slate-50 items-center justify-center border border-gray-200"
-        >
-          <Icon name="ChevronLeftIcon" variant="outline" size={20} color="#111827" />
-        </TouchableOpacity>
-        <Text style={{ fontFamily: "DMSans_700Bold" }} className="text-gray-900 text-xl tracking-tight">Settings</Text>
-        <View className="w-10" />
-      </View>
+    <View style={{ flex: 1, backgroundColor: "#18110A" }}>
+      <StatusBar barStyle="light-content" backgroundColor="#140E08" />
 
-      <ScrollView className="flex-1 px-6 pt-6" showsVerticalScrollIndicator={false}>
-        {/* Audio Section */}
-        <View className="bg-white border border-gray-200 rounded-2xl p-5 mb-5 shadow-xs">
-          <View className="flex-row items-center mb-4">
-            <View className="w-10 h-10 rounded-full bg-indigo-50 items-center justify-center mr-3">
-              <Icon
-                name={audioAktif ? "SpeakerWaveIcon" : "SpeakerXMarkIcon"}
-                variant="solid"
-                size={20}
-                color="#6366f1"
+      {/* Top App Bar */}
+      <SafeAreaView
+        edges={["top"]}
+        style={{
+          backgroundColor: "#140E08",
+          borderBottomWidth: 1,
+          borderBottomColor: "#332518",
+        }}
+      >
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            paddingHorizontal: 20,
+            paddingVertical: 12,
+            maxWidth: 768,
+            width: "100%",
+            alignSelf: "center",
+          }}
+        >
+          <TouchableOpacity
+            onPress={() => router.back()}
+            activeOpacity={0.75}
+            accessibilityLabel="Kembali"
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 8,
+              backgroundColor: "#251A10",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Icon name="ChevronLeftIcon" variant="outline" size={20} color="#DFB463" />
+          </TouchableOpacity>
+          <Text
+            style={{
+              fontFamily: SERIF_FONT,
+              color: "#F5EDE0",
+              fontSize: 17,
+              letterSpacing: 1.2,
+            }}
+          >
+            PENGATURAN
+          </Text>
+          <View style={{ width: 38 }} />
+        </View>
+      </SafeAreaView>
+
+      <ScrollView
+        style={{ flex: 1, backgroundColor: "#18110A" }}
+        contentContainerStyle={{
+          paddingHorizontal: 20,
+          paddingTop: 18,
+          paddingBottom: 36,
+          maxWidth: 768,
+          width: "100%",
+          alignSelf: "center",
+        }}
+        showsVerticalScrollIndicator={false}
+      >
+        <Animated.View
+          style={{
+            opacity: fadeAnim,
+            transform: [{ translateY: slideAnim }],
+          }}
+        >
+          {/* Audio Section */}
+          <View
+            style={{
+              backgroundColor: "#1E150D",
+              borderWidth: 1.2,
+              borderColor: "#B68E4C",
+              borderRadius: 12,
+              padding: 18,
+              marginBottom: 18,
+            }}
+          >
+            <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 16 }}>
+              <View
+                style={{
+                  width: 42,
+                  height: 42,
+                  borderRadius: 10,
+                  backgroundColor: "#251A10",
+                  borderWidth: 1,
+                  borderColor: "#5E482C",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginRight: 12,
+                }}
+              >
+                <Icon
+                  name={audioAktif ? "SpeakerWaveIcon" : "SpeakerXMarkIcon"}
+                  variant="solid"
+                  size={20}
+                  color="#DFB463"
+                />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text
+                  style={{
+                    fontFamily: SERIF_FONT,
+                    color: "#F5EDE0",
+                    fontSize: 16,
+                  }}
+                >
+                  Suara & Audio Game
+                </Text>
+                <Text style={{ color: "#A89578", fontSize: 11.5, marginTop: 2 }}>
+                  Musik latar BGM dan efek suara pertarungan
+                </Text>
+              </View>
+            </View>
+
+            {/* Toggle Switch */}
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                paddingVertical: 14,
+                borderTopWidth: 1,
+                borderTopColor: "#332518",
+              }}
+            >
+              <View style={{ flex: 1, marginRight: 12 }}>
+                <Text style={{ color: "#EFE6D5", fontWeight: "600", fontSize: 13.5 }}>
+                  Aktifkan Suara
+                </Text>
+                <Text style={{ color: "#A89578", fontSize: 11.5, marginTop: 2 }}>
+                  Suara dungeon, tebasan, dan combo
+                </Text>
+              </View>
+              <Switch
+                value={audioAktif}
+                onValueChange={handleToggle}
+                trackColor={{ false: "#332518", true: "#B68E4C" }}
+                thumbColor={audioAktif ? "#DFB463" : "#7A6A55"}
               />
             </View>
-            <View>
-              <Text className="font-mono text-gray-900 font-bold text-base">Suara & Audio Game</Text>
-              <Text className="font-mono text-gray-400 text-xs">Musik latar BGM dan efek suara pertarungan</Text>
-            </View>
-          </View>
 
-          {/* Toggle Switch */}
-          <View className="flex-row items-center justify-between py-3 border-t border-gray-100">
-            <View>
-              <Text className="font-mono text-gray-900 font-semibold text-sm">Aktifkan Suara</Text>
-              <Text className="font-mono text-gray-400 text-xs">Suara dungeon, tebasan, dan combo</Text>
-            </View>
-            <Switch
-              value={audioAktif}
-              onValueChange={handleToggle}
-              trackColor={{ false: "#e5e7eb", true: "#6366f1" }}
-              thumbColor={audioAktif ? "#ffffff" : "#9ca3af"}
-            />
-          </View>
+            {/* Volume Presets */}
+            <View
+              style={{
+                paddingTop: 14,
+                borderTopWidth: 1,
+                borderTopColor: "#332518",
+              }}
+            >
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  marginBottom: 12,
+                }}
+              >
+                <Text style={{ color: "#EFE6D5", fontWeight: "600", fontSize: 13.5 }}>
+                  Tingkat Volume
+                </Text>
+                <Text style={{ color: "#DFB463", fontWeight: "700", fontSize: 12.5 }}>
+                  {Math.round(volume * 100)}%
+                </Text>
+              </View>
 
-          {/* Volume Presets */}
-          <View className="pt-4 border-t border-gray-100">
-            <View className="flex-row items-center justify-between mb-3">
-              <Text className="font-mono text-gray-900 font-semibold text-sm">Tingkat Volume</Text>
-              <Text className="font-mono text-indigo-600 font-bold text-xs">
-                {Math.round(volume * 100)}%
-              </Text>
-            </View>
-
-            <View className="flex-row justify-between">
-              {volumePresets.map((preset) => {
-                const isSelected = Math.abs(volume - preset.val) < 0.05;
-                return (
-                  <TouchableOpacity
-                    key={preset.label}
-                    disabled={!audioAktif}
-                    onPress={() => handleSelectVolume(preset.val)}
-                    className={`px-3 py-2 rounded-xl border ${
-                      !audioAktif
-                        ? "opacity-30 bg-gray-50 border-gray-200"
-                        : isSelected
-                        ? "bg-indigo-50 border-indigo-500"
-                        : "bg-white border-gray-200"
-                    }`}
-                  >
-                    <Text
-                      className={`font-mono font-bold text-xs ${
-                        isSelected && audioAktif ? "text-indigo-600" : "text-gray-600"
-                      }`}
+              <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 6 }}>
+                {volumePresets.map((preset) => {
+                  const isSelected = Math.abs(volume - preset.val) < 0.05;
+                  return (
+                    <TouchableOpacity
+                      key={preset.label}
+                      disabled={!audioAktif}
+                      onPress={() => handleSelectVolume(preset.val)}
+                      activeOpacity={0.8}
+                      style={{
+                        flex: 1,
+                        paddingVertical: 9,
+                        borderRadius: 8,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        opacity: !audioAktif ? 0.35 : 1,
+                        backgroundColor: isSelected && audioAktif ? "#DFB463" : "#160F09",
+                        borderWidth: 1,
+                        borderColor: isSelected && audioAktif ? "#DFB463" : "#3D2E1E",
+                      }}
                     >
-                      {preset.label}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
-          </View>
-        </View>
-
-        {/* Save Audio Button */}
-        <TouchableOpacity
-          onPress={handleSave}
-          disabled={saving}
-          className="bg-gray-900 p-4 rounded-xl items-center justify-center mb-6 shadow-xs active:opacity-90"
-        >
-          {saving ? (
-            <ActivityIndicator color="#ffffff" />
-          ) : (
-            <Text className="text-white font-bold text-sm tracking-wide">
-              Simpan Pengaturan
-            </Text>
-          )}
-        </TouchableOpacity>
-
-        {/* Application Information */}
-        <View className="bg-white border border-gray-200 rounded-2xl p-5 mb-12 shadow-xs">
-          <View className="flex-row items-center mb-3">
-            <View className="w-10 h-10 rounded-full bg-slate-100 items-center justify-center mr-3">
-              <Icon name="InformationCircleIcon" variant="solid" size={20} color="#64748b" />
-            </View>
-            <View>
-              <Text className="text-gray-900 font-bold text-base">Tentang Edungeon</Text>
-              <Text className="text-gray-400 text-xs">Gamified Roguelike Learning App</Text>
+                      <Text
+                        style={{
+                          fontWeight: "700",
+                          fontSize: 11.5,
+                          color: isSelected && audioAktif ? "#18110A" : "#A89578",
+                        }}
+                      >
+                        {preset.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
             </View>
           </View>
 
-          <View className="space-y-2 pt-2 border-t border-gray-100">
-            <View className="flex-row justify-between py-1.5">
-              <Text className="text-gray-500 text-xs">Versi Aplikasi</Text>
-              <Text className="font-mono text-gray-900 font-semibold text-xs">v1.0.0 (SDK 57)</Text>
+          {/* Save Audio Button */}
+          <TouchableOpacity
+            onPress={handleSave}
+            disabled={saving}
+            activeOpacity={0.85}
+            style={{
+              backgroundColor: "#DFB463",
+              paddingVertical: 14,
+              borderRadius: 8,
+              alignItems: "center",
+              justifyContent: "center",
+              marginBottom: 20,
+            }}
+          >
+            {saving ? (
+              <ActivityIndicator color="#18110A" />
+            ) : (
+              <Text
+                style={{
+                  color: "#18110A",
+                  fontWeight: "700",
+                  fontSize: 13.5,
+                  letterSpacing: 1.2,
+                }}
+              >
+                SIMPAN PENGATURAN
+              </Text>
+            )}
+          </TouchableOpacity>
+
+          {/* Application Information */}
+          <View
+            style={{
+              backgroundColor: "#1E150D",
+              borderWidth: 1,
+              borderColor: "#3D2E1E",
+              borderRadius: 12,
+              padding: 18,
+              marginBottom: 24,
+            }}
+          >
+            <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 14 }}>
+              <View
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 10,
+                  backgroundColor: "#251A10",
+                  borderWidth: 1,
+                  borderColor: "#5E482C",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginRight: 12,
+                }}
+              >
+                <Icon name="InformationCircleIcon" variant="solid" size={20} color="#DFB463" />
+              </View>
+              <View>
+                <Text
+                  style={{
+                    fontFamily: SERIF_FONT,
+                    color: "#F5EDE0",
+                    fontSize: 15.5,
+                  }}
+                >
+                  Tentang Edungeon
+                </Text>
+                <Text style={{ color: "#A89578", fontSize: 11.5, marginTop: 2 }}>
+                  Gamified Roguelike Learning App
+                </Text>
+              </View>
             </View>
-            <View className="flex-row justify-between py-1.5">
-              <Text className="text-gray-500 text-xs">Basis Database</Text>
-              <Text className="font-mono text-gray-900 font-semibold text-xs">Firebase Cloud Firestore</Text>
-            </View>
-            <View className="flex-row justify-between py-1.5">
-              <Text className="text-gray-500 text-xs">Arsitektur Game</Text>
-              <Text className="font-mono text-gray-900 font-semibold text-xs">Deterministic Roguelike</Text>
+
+            <View style={{ borderTopWidth: 1, borderTopColor: "#332518", paddingTop: 10 }}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  paddingVertical: 7,
+                }}
+              >
+                <Text style={{ color: "#A89578", fontSize: 12 }}>Versi Aplikasi</Text>
+                <Text style={{ color: "#F5EDE0", fontWeight: "600", fontSize: 12 }}>
+                  v1.0.0 (SDK 57)
+                </Text>
+              </View>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  paddingVertical: 7,
+                }}
+              >
+                <Text style={{ color: "#A89578", fontSize: 12 }}>Basis Database</Text>
+                <Text style={{ color: "#F5EDE0", fontWeight: "600", fontSize: 12 }}>
+                  Firebase Cloud Firestore
+                </Text>
+              </View>
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  paddingVertical: 7,
+                }}
+              >
+                <Text style={{ color: "#A89578", fontSize: 12 }}>Arsitektur Game</Text>
+                <Text style={{ color: "#DFB463", fontWeight: "600", fontSize: 12 }}>
+                  Deterministic Roguelike
+                </Text>
+              </View>
             </View>
           </View>
-        </View>
+        </Animated.View>
       </ScrollView>
     </View>
   );

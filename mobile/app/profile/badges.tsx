@@ -1,5 +1,5 @@
 // mobile/app/profile/badges.tsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -8,11 +8,18 @@ import {
   ActivityIndicator,
   Modal,
   RefreshControl,
+  StatusBar,
+  Animated,
+  Easing,
+  Platform,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { profileService } from "../../services/profileService";
 import { BadgeItem } from "../../types/profile";
 import { Icon, IconName } from "../../components/ui/Icon";
+
+const SERIF_FONT = Platform.OS === "ios" ? "Georgia" : "serif";
 
 export default function BadgesScreen() {
   const router = useRouter();
@@ -21,6 +28,9 @@ export default function BadgesScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [activeModalBadge, setActiveModalBadge] = useState<BadgeItem | null>(null);
+
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(8)).current;
 
   const fetchBadges = async () => {
     try {
@@ -38,6 +48,27 @@ export default function BadgesScreen() {
   useEffect(() => {
     fetchBadges();
   }, []);
+
+  useEffect(() => {
+    if (!loading) {
+      fadeAnim.setValue(0);
+      slideAnim.setValue(8);
+      Animated.parallel([
+        Animated.timing(fadeAnim, {
+          toValue: 1,
+          duration: 320,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.timing(slideAnim, {
+          toValue: 0,
+          duration: 320,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]).start();
+    }
+  }, [loading, fadeAnim, slideAnim]);
 
   const categories = [
     { id: "semua", label: "Semua" },
@@ -60,39 +91,103 @@ export default function BadgesScreen() {
     switch (tier?.toLowerCase()) {
       case "platinum":
       case "ruby":
-        return { text: "text-rose-700", border: "border-rose-300", bg: "bg-rose-50", iconColor: "#e11d48" };
+        return {
+          textColor: "#FCA5A5",
+          borderColor: "#8C3438",
+          bgColor: "#521B20",
+          iconColor: "#FCA5A5",
+        };
       case "gold":
-        return { text: "text-amber-800", border: "border-amber-300", bg: "bg-amber-50", iconColor: "#d97706" };
+        return {
+          textColor: "#DFB463",
+          borderColor: "#B68E4C",
+          bgColor: "#251A10",
+          iconColor: "#DFB463",
+        };
       case "silver":
-        return { text: "text-slate-700", border: "border-slate-300", bg: "bg-slate-100", iconColor: "#64748b" };
+        return {
+          textColor: "#D6CFC7",
+          borderColor: "#6B6258",
+          bgColor: "#26211B",
+          iconColor: "#D6CFC7",
+        };
       case "bronze":
       default:
-        return { text: "text-amber-900", border: "border-amber-700/40", bg: "bg-amber-100/50", iconColor: "#b45309" };
+        return {
+          textColor: "#C89E55",
+          borderColor: "#7A5B32",
+          bgColor: "#24190F",
+          iconColor: "#C89E55",
+        };
     }
   };
 
   return (
-    <View className="flex-1 bg-white">
+    <View style={{ flex: 1, backgroundColor: "#18110A" }}>
+      <StatusBar barStyle="light-content" backgroundColor="#140E08" />
+
       {/* Top Header Bar */}
-      <View className="pt-12 pb-3 px-6 flex-row items-center justify-between border-b border-gray-100 bg-white">
-        <TouchableOpacity
-          onPress={() => router.back()}
-          className="p-1.5 rounded-full bg-slate-100 border border-gray-200"
-          accessibilityLabel="Kembali"
+      <SafeAreaView
+        edges={["top"]}
+        style={{
+          backgroundColor: "#140E08",
+          borderBottomWidth: 1,
+          borderBottomColor: "#332518",
+        }}
+      >
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            paddingHorizontal: 20,
+            paddingVertical: 12,
+            maxWidth: 768,
+            width: "100%",
+            alignSelf: "center",
+          }}
         >
-          <Icon name="ChevronLeftIcon" variant="outline" size={20} color="#111827" />
-        </TouchableOpacity>
-        <Text
-          style={{ fontFamily: "DMSans_700Bold" }}
-          className="text-gray-900 text-xl tracking-tight"
-        >
-          Katalog 15 Badge
-        </Text>
-        <View className="w-8" />
-      </View>
+          <TouchableOpacity
+            onPress={() => router.back()}
+            activeOpacity={0.75}
+            accessibilityLabel="Kembali"
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 8,
+              backgroundColor: "#251A10",
+              borderWidth: 1,
+              borderColor: "#5E482C",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Icon name="ChevronLeftIcon" variant="outline" size={20} color="#DFB463" />
+          </TouchableOpacity>
+          <Text
+            style={{
+              fontFamily: SERIF_FONT,
+              color: "#F5EDE0",
+              fontSize: 17,
+              letterSpacing: 1.2,
+            }}
+          >
+            KATALOG 15 BADGE
+          </Text>
+          <View style={{ width: 38 }} />
+        </View>
+      </SafeAreaView>
 
       <ScrollView
-        className="flex-1 px-6 pt-4"
+        style={{ flex: 1, backgroundColor: "#18110A" }}
+        contentContainerStyle={{
+          paddingHorizontal: 20,
+          paddingTop: 16,
+          paddingBottom: 32,
+          maxWidth: 768,
+          width: "100%",
+          alignSelf: "center",
+        }}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
@@ -101,30 +196,77 @@ export default function BadgesScreen() {
               setRefreshing(true);
               fetchBadges();
             }}
-            tintColor="#0284c7"
+            tintColor="#DFB463"
+            colors={["#DFB463"]}
           />
         }
       >
-        {/* Progress Card (Matching Mockup #dde3ea) */}
-        <View className="bg-[#dde3ea] rounded-2xl p-4 mb-4">
-          <View className="flex-row items-center justify-between mb-2.5">
-            <View>
-              <Text className="text-gray-900 font-bold text-base">Prestasi Terkumpul</Text>
-              <Text className="font-mono text-gray-700 text-xs">
+        {/* Progress Card */}
+        <View
+          style={{
+            backgroundColor: "#1E150D",
+            borderWidth: 1.2,
+            borderColor: "#B68E4C",
+            borderRadius: 12,
+            padding: 16,
+            marginBottom: 16,
+          }}
+        >
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: 12,
+            }}
+          >
+            <View style={{ flex: 1, marginRight: 10 }}>
+              <Text
+                style={{
+                  fontFamily: SERIF_FONT,
+                  color: "#F5EDE0",
+                  fontSize: 17,
+                  letterSpacing: 0.8,
+                }}
+              >
+                Prestasi Terkumpul
+              </Text>
+              <Text style={{ color: "#A89578", fontSize: 12, marginTop: 2 }}>
                 {unlockedCount} dari {badges.length || 15} Lencana Berhasil Diraih
               </Text>
             </View>
-            <View className="bg-white px-2.5 py-1 rounded-full border border-gray-300 shadow-xs">
-              <Text className="text-amber-600 font-mono font-bold text-xs">
+            <View
+              style={{
+                backgroundColor: "#521B20",
+                borderWidth: 1,
+                borderColor: "#B68943",
+                paddingHorizontal: 10,
+                paddingVertical: 5,
+                borderRadius: 6,
+              }}
+            >
+              <Text style={{ color: "#F3D38D", fontWeight: "700", fontSize: 12 }}>
                 {progressPercent}%
               </Text>
             </View>
           </View>
 
-          <View className="h-2.5 w-full bg-white/70 rounded-full overflow-hidden border border-gray-300">
+          <View
+            style={{
+              height: 8,
+              width: "100%",
+              backgroundColor: "#2C1F14",
+              borderRadius: 4,
+              overflow: "hidden",
+            }}
+          >
             <View
-              className="h-full bg-amber-400 rounded-full"
-              style={{ width: `${progressPercent}%` }}
+              style={{
+                height: "100%",
+                backgroundColor: "#DFB463",
+                borderRadius: 4,
+                width: `${Math.max(4, progressPercent)}%`,
+              }}
             />
           </View>
         </View>
@@ -133,7 +275,7 @@ export default function BadgesScreen() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          className="flex-row mb-4 pb-1"
+          contentContainerStyle={{ gap: 8, paddingBottom: 16 }}
         >
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat.id;
@@ -141,16 +283,22 @@ export default function BadgesScreen() {
               <TouchableOpacity
                 key={cat.id}
                 onPress={() => setSelectedCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-xl mr-2 border ${
-                  isSelected
-                    ? "bg-gray-900 border-gray-900"
-                    : "bg-[#dde1e6] border-transparent"
-                }`}
+                activeOpacity={0.8}
+                style={{
+                  paddingHorizontal: 14,
+                  paddingVertical: 8,
+                  borderRadius: 8,
+                  backgroundColor: isSelected ? "#DFB463" : "#1E150D",
+                  borderWidth: 1,
+                  borderColor: isSelected ? "#DFB463" : "#3D2E1E",
+                }}
               >
                 <Text
-                  className={`font-mono text-xs font-semibold ${
-                    isSelected ? "text-white" : "text-gray-800"
-                  }`}
+                  style={{
+                    fontSize: 12,
+                    fontWeight: isSelected ? "700" : "600",
+                    color: isSelected ? "#18110A" : "#A89578",
+                  }}
                 >
                   {cat.label}
                 </Text>
@@ -161,14 +309,20 @@ export default function BadgesScreen() {
 
         {/* Badge List */}
         {loading && !refreshing ? (
-          <View className="py-20 items-center justify-center">
-            <ActivityIndicator size="large" color="#0284c7" />
-            <Text className="text-gray-500 font-mono text-xs mt-3">
+          <View style={{ paddingVertical: 80, alignItems: "center", justifyContent: "center" }}>
+            <ActivityIndicator size="large" color="#DFB463" />
+            <Text style={{ color: "#A89578", fontSize: 12.5, marginTop: 12 }}>
               Memuat Daftar Badge...
             </Text>
           </View>
         ) : (
-          <View className="space-y-3 mb-16">
+          <Animated.View
+            style={{
+              opacity: fadeAnim,
+              transform: [{ translateY: slideAnim }],
+              marginBottom: 24,
+            }}
+          >
             {filteredBadges.map((badge) => {
               const tierStyle = getTierStyles(badge.tier);
               const isUnlocked = badge.unlocked;
@@ -177,20 +331,32 @@ export default function BadgesScreen() {
                 <TouchableOpacity
                   key={badge.id_badge}
                   onPress={() => setActiveModalBadge(badge)}
-                  activeOpacity={0.7}
-                  className={`border rounded-2xl p-3.5 flex-row items-center justify-between mb-3 ${
-                    isUnlocked
-                      ? "bg-white border-gray-200 shadow-xs"
-                      : "bg-gray-50 border-gray-200 opacity-60"
-                  }`}
+                  activeOpacity={0.8}
+                  style={{
+                    backgroundColor: isUnlocked ? "#1E150D" : "#160F09",
+                    borderWidth: 1,
+                    borderColor: isUnlocked ? "#B68E4C" : "#33261A",
+                    borderRadius: 12,
+                    padding: 14,
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: 12,
+                  }}
                 >
-                  <View className="flex-row items-center flex-1 mr-3">
+                  <View style={{ flexDirection: "row", alignItems: "center", flex: 1, marginRight: 10 }}>
                     <View
-                      className={`w-13 h-13 rounded-2xl border ${
-                        isUnlocked ? tierStyle.border : "border-gray-300"
-                      } ${
-                        isUnlocked ? tierStyle.bg : "bg-gray-200"
-                      } items-center justify-center mr-3`}
+                      style={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 12,
+                        borderWidth: 1,
+                        borderColor: isUnlocked ? tierStyle.borderColor : "#33261A",
+                        backgroundColor: isUnlocked ? tierStyle.bgColor : "#1E150D",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        marginRight: 12,
+                      }}
                     >
                       <Icon
                         name={
@@ -199,41 +365,69 @@ export default function BadgesScreen() {
                             : "LockClosedIcon"
                         }
                         variant="solid"
-                        size={24}
-                        color={isUnlocked ? tierStyle.iconColor : "#9ca3af"}
+                        size={22}
+                        color={isUnlocked ? tierStyle.iconColor : "#6E5F4D"}
                       />
                     </View>
 
-                    <View className="flex-1">
-                      <View className="flex-row items-center mb-0.5">
+                    <View style={{ flex: 1 }}>
+                      <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 4 }}>
                         <Text
-                          className={`font-mono font-bold text-sm mr-2 ${
-                            isUnlocked ? "text-gray-900" : "text-gray-400"
-                          }`}
+                          style={{
+                            fontFamily: SERIF_FONT,
+                            fontSize: 14.5,
+                            marginRight: 8,
+                            color: isUnlocked ? "#F5EDE0" : "#8A7A65",
+                            flexShrink: 1,
+                          }}
                           numberOfLines={1}
                         >
                           {badge.nama}
                         </Text>
                         <View
-                          className={`px-1.5 py-0.5 rounded ${tierStyle.bg} border ${tierStyle.border}`}
+                          style={{
+                            paddingHorizontal: 6,
+                            paddingVertical: 2,
+                            borderRadius: 5,
+                            backgroundColor: isUnlocked ? tierStyle.bgColor : "#1E150D",
+                            borderWidth: 1,
+                            borderColor: isUnlocked ? tierStyle.borderColor : "#3D2E1E",
+                          }}
                         >
-                          <Text className={`font-mono font-bold text-[9px] uppercase ${tierStyle.text}`}>
+                          <Text
+                            style={{
+                              fontWeight: "700",
+                              fontSize: 9,
+                              letterSpacing: 0.6,
+                              textTransform: "uppercase",
+                              color: isUnlocked ? tierStyle.textColor : "#7A6A55",
+                            }}
+                          >
                             {badge.tier}
                           </Text>
                         </View>
                       </View>
 
-                      <Text className="font-mono text-gray-500 text-xs leading-4" numberOfLines={2}>
+                      <Text
+                        style={{
+                          color: isUnlocked ? "#A89578" : "#6E5F4D",
+                          fontSize: 11.5,
+                          lineHeight: 17,
+                        }}
+                        numberOfLines={2}
+                      >
                         {badge.deskripsi}
                       </Text>
                     </View>
                   </View>
 
-                  <View className="items-end">
+                  <View style={{ alignItems: "flex-end" }}>
                     <Text
-                      className={`text-[11px] font-mono font-bold ${
-                        isUnlocked ? "text-emerald-600" : "text-gray-400"
-                      }`}
+                      style={{
+                        fontSize: 11,
+                        fontWeight: "700",
+                        color: isUnlocked ? "#DFB463" : "#6E5F4D",
+                      }}
                     >
                       {isUnlocked ? "Terbuka" : "Terkunci"}
                     </Text>
@@ -241,7 +435,7 @@ export default function BadgesScreen() {
                 </TouchableOpacity>
               );
             })}
-          </View>
+          </Animated.View>
         )}
       </ScrollView>
 
@@ -252,9 +446,40 @@ export default function BadgesScreen() {
         animationType="fade"
         onRequestClose={() => setActiveModalBadge(null)}
       >
-        <View className="flex-1 bg-black/50 justify-center items-center px-6">
-          <View className="bg-white border border-gray-200 rounded-3xl p-6 w-full max-w-sm items-center shadow-2xl">
-            <View className="w-20 h-20 rounded-full border-4 border-amber-300 bg-amber-50 items-center justify-center mb-4">
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: "rgba(0,0,0,0.72)",
+            justifyContent: "center",
+            alignItems: "center",
+            paddingHorizontal: 24,
+          }}
+        >
+          <View
+            style={{
+              backgroundColor: "#1E150D",
+              borderWidth: 1.5,
+              borderColor: "#B68E4C",
+              borderRadius: 16,
+              padding: 24,
+              width: "100%",
+              maxWidth: 360,
+              alignItems: "center",
+            }}
+          >
+            <View
+              style={{
+                width: 72,
+                height: 72,
+                borderRadius: 36,
+                borderWidth: 1.5,
+                borderColor: activeModalBadge?.unlocked ? "#DFB463" : "#5E482C",
+                backgroundColor: "#251A10",
+                alignItems: "center",
+                justifyContent: "center",
+                marginBottom: 14,
+              }}
+            >
               <Icon
                 name={
                   activeModalBadge?.unlocked && activeModalBadge.icon_name
@@ -262,32 +487,77 @@ export default function BadgesScreen() {
                     : "LockClosedIcon"
                 }
                 variant="solid"
-                size={38}
-                color={activeModalBadge?.unlocked ? "#d97706" : "#9ca3af"}
+                size={34}
+                color={activeModalBadge?.unlocked ? "#DFB463" : "#7A6A55"}
               />
             </View>
 
-            <View className="bg-amber-50 px-3 py-1 rounded-full border border-amber-200 mb-2">
-              <Text className="text-amber-800 font-mono font-bold text-xs uppercase tracking-wider">
+            <View
+              style={{
+                backgroundColor: "#251A10",
+                borderWidth: 1,
+                borderColor: "#5E482C",
+                paddingHorizontal: 12,
+                paddingVertical: 4,
+                borderRadius: 12,
+                marginBottom: 10,
+              }}
+            >
+              <Text
+                style={{
+                  color: "#C89E55",
+                  fontWeight: "700",
+                  fontSize: 10.5,
+                  letterSpacing: 1.2,
+                  textTransform: "uppercase",
+                }}
+              >
                 {activeModalBadge?.tier} • {activeModalBadge?.kategori}
               </Text>
             </View>
 
-            <Text className="text-gray-900 font-bold text-xl text-center mb-2">
+            <Text
+              style={{
+                fontFamily: SERIF_FONT,
+                color: "#F5EDE0",
+                fontSize: 20,
+                textAlign: "center",
+                marginBottom: 8,
+              }}
+            >
               {activeModalBadge?.nama}
             </Text>
 
-            <Text className="font-mono text-gray-600 text-center text-xs leading-5 mb-5">
+            <Text
+              style={{
+                color: "#D8CCB8",
+                textAlign: "center",
+                fontSize: 12.5,
+                lineHeight: 19,
+                marginBottom: 18,
+              }}
+            >
               {activeModalBadge?.deskripsi}
             </Text>
 
-            <View className="w-full bg-slate-50 p-3 rounded-2xl border border-gray-200 mb-5">
-              <Text className="text-gray-600 font-mono text-xs text-center">
+            <View
+              style={{
+                width: "100%",
+                backgroundColor: "#160F09",
+                padding: 12,
+                borderRadius: 10,
+                borderWidth: 1,
+                borderColor: "#332518",
+                marginBottom: 20,
+              }}
+            >
+              <Text style={{ color: "#A89578", fontSize: 12, textAlign: "center" }}>
                 Status:{" "}
                 <Text
-                  className={`font-bold ${
-                    activeModalBadge?.unlocked ? "text-emerald-600" : "text-gray-400"
-                  }`}
+                  style={{
+                    fontWeight: "700",
+                    color: activeModalBadge?.unlocked ? "#DFB463" : "#7A6A55",
+                  }}
                 >
                   {activeModalBadge?.unlocked
                     ? `Terbuka (${activeModalBadge.tgl_perolehan?.slice(0, 10) || "Tercapai"})`
@@ -298,9 +568,25 @@ export default function BadgesScreen() {
 
             <TouchableOpacity
               onPress={() => setActiveModalBadge(null)}
-              className="bg-gray-900 w-full py-3.5 rounded-xl items-center shadow-sm"
+              activeOpacity={0.85}
+              style={{
+                backgroundColor: "#DFB463",
+                width: "100%",
+                paddingVertical: 13,
+                borderRadius: 8,
+                alignItems: "center",
+              }}
             >
-              <Text className="text-white font-bold text-base">Tutup</Text>
+              <Text
+                style={{
+                  color: "#18110A",
+                  fontWeight: "700",
+                  fontSize: 13,
+                  letterSpacing: 1.2,
+                }}
+              >
+                TUTUP
+              </Text>
             </TouchableOpacity>
           </View>
         </View>

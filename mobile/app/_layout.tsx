@@ -37,12 +37,13 @@ function RootLayoutNav() {
     if (loading) return;
 
     const inAuthGroup = segments[0] === "(auth)";
+    const inRootIndex = (segments as string[]).length === 0 || (segments as string[])[0] === "index";
 
     if (!user) {
       if (!inAuthGroup) router.replace("/(auth)/login");
     } else if (isNewUser) {
       router.replace("/(auth)/onboarding");
-    } else if (userProfile && inAuthGroup) {
+    } else if (userProfile && (inAuthGroup || inRootIndex)) {
       router.replace("/(tabs)");
     }
   }, [user, userProfile, loading, isNewUser, segments, router]);

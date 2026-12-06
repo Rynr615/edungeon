@@ -5,23 +5,30 @@ import Svg, { Path } from "react-native-svg";
 import { useAuth } from "../../context/AuthContext";
 import { AuthShell } from "../../components/auth/AuthShell";
 import { AuthInput } from "../../components/auth/AuthInput";
+import { AuthErrorBanner } from "../../components/auth/AuthErrorBanner";
+import { getAuthErrorMessage } from "../../utils/authErrors";
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const { loginEmail } = useAuth();
 
   const handleLogin = async () => {
-    if (!email || !password) {
-      Alert.alert("Perhatian", "Email dan Password wajib diisi");
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !password) {
+      setErrorMessage("Alamat email dan kata sandi wajib diisi.");
       return;
     }
+    setErrorMessage("");
     setIsSubmitting(true);
     try {
-      await loginEmail(email.trim(), password);
-    } catch (err: any) {
-      Alert.alert("Gagal Login", err.message || "Email atau password salah");
+      await loginEmail(trimmedEmail, password);
+    } catch (err: unknown) {
+      setErrorMessage(
+        getAuthErrorMessage(err, "Email atau kata sandi salah. Silakan periksa kembali.")
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -41,7 +48,10 @@ export default function LoginScreen() {
         icon="email"
         placeholder="nama@email.com"
         value={email}
-        onChangeText={setEmail}
+        onChangeText={(text) => {
+          setEmail(text);
+          if (errorMessage) setErrorMessage("");
+        }}
         autoCapitalize="none"
         keyboardType="email-address"
       />
@@ -52,13 +62,16 @@ export default function LoginScreen() {
         isPassword
         placeholder="Masukkan kata sandi"
         value={password}
-        onChangeText={setPassword}
+        onChangeText={(text) => {
+          setPassword(text);
+          if (errorMessage) setErrorMessage("");
+        }}
       />
 
       {/* Lupa kata sandi? */}
       <TouchableOpacity
         onPress={handleForgotPassword}
-        style={{ alignSelf: "flex-end", marginTop: -2, marginBottom: 22 }}
+        style={{ alignSelf: "flex-end", marginTop: -2, marginBottom: 16 }}
         activeOpacity={0.7}
       >
         <Text
@@ -71,6 +84,8 @@ export default function LoginScreen() {
           Lupa kata sandi?
         </Text>
       </TouchableOpacity>
+
+      <AuthErrorBanner message={errorMessage} />
 
       {/* Primary Gold Button: LOGIN */}
       <TouchableOpacity

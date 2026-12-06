@@ -80,12 +80,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [fetchProfile]);
 
   const loginEmail = async (email: string, pass: string) => {
-    setLoading(true);
     await signInWithEmailAndPassword(auth, email, pass);
   };
 
   const registerEmail = async (email: string, pass: string) => {
-    setLoading(true);
     await createUserWithEmailAndPassword(auth, email, pass);
   };
 

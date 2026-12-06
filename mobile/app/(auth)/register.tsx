@@ -1,36 +1,43 @@
 // mobile/app/(auth)/register.tsx
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, Alert, ActivityIndicator } from "react-native";
+import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 import Svg, { Path, Circle } from "react-native-svg";
 import { useAuth } from "../../context/AuthContext";
 import { AuthShell } from "../../components/auth/AuthShell";
 import { AuthInput } from "../../components/auth/AuthInput";
+import { AuthErrorBanner } from "../../components/auth/AuthErrorBanner";
+import { getAuthErrorMessage } from "../../utils/authErrors";
 
 export default function RegisterScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const { registerEmail } = useAuth();
 
   const handleRegister = async () => {
-    if (!email || !password || !confirmPassword) {
-      Alert.alert("Perhatian", "Semua kolom wajib diisi");
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !password || !confirmPassword) {
+      setErrorMessage("Semua kolom wajib diisi.");
       return;
     }
     if (password !== confirmPassword) {
-      Alert.alert("Perhatian", "Konfirmasi password tidak cocok");
+      setErrorMessage("Konfirmasi kata sandi tidak cocok.");
       return;
     }
     if (password.length < 6) {
-      Alert.alert("Perhatian", "Password minimal harus 6 karakter");
+      setErrorMessage("Kata sandi minimal harus 6 karakter.");
       return;
     }
+    setErrorMessage("");
     setIsSubmitting(true);
     try {
-      await registerEmail(email.trim(), password);
-    } catch (err: any) {
-      Alert.alert("Gagal Pendaftaran", err.message || "Terjadi kesalahan saat membuat akun");
+      await registerEmail(trimmedEmail, password);
+    } catch (err: unknown) {
+      setErrorMessage(
+        getAuthErrorMessage(err, "Terjadi kesalahan saat membuat akun. Silakan coba lagi.")
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -43,7 +50,10 @@ export default function RegisterScreen() {
         icon="email"
         placeholder="nama@email.com"
         value={email}
-        onChangeText={setEmail}
+        onChangeText={(text) => {
+          setEmail(text);
+          if (errorMessage) setErrorMessage("");
+        }}
         autoCapitalize="none"
         keyboardType="email-address"
       />
@@ -54,7 +64,10 @@ export default function RegisterScreen() {
         isPassword
         placeholder="Minimal 6 karakter"
         value={password}
-        onChangeText={setPassword}
+        onChangeText={(text) => {
+          setPassword(text);
+          if (errorMessage) setErrorMessage("");
+        }}
       />
 
       <AuthInput
@@ -63,8 +76,13 @@ export default function RegisterScreen() {
         isPassword
         placeholder="Ulangi kata sandi"
         value={confirmPassword}
-        onChangeText={setConfirmPassword}
+        onChangeText={(text) => {
+          setConfirmPassword(text);
+          if (errorMessage) setErrorMessage("");
+        }}
       />
+
+      <AuthErrorBanner message={errorMessage} />
 
       {/* Primary Gold Button: REGISTER */}
       <TouchableOpacity
